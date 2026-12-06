@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Soutenir SawtVox</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--ink:#15222c;--muted:#5a6b78;--line:#d9e1e7;--accent:#1f6b7a;--accent-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1820;--surface:#16222c;--ink:#e8eef2;--muted:#9bacb8;--line:#27384a;--accent:#5cc0d0;--accent-ink:#0b1a20}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,'Segoe UI',system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:24px 18px 48px}
+a.back{color:var(--muted);text-decoration:none;font-size:14px}
+h1{font:700 28px/1.2 Sora,system-ui,sans-serif;margin:18px 0 8px}
+p.lead{color:var(--muted);margin:0 0 22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;margin:0 0 12px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font:700 17px Sora,system-ui,sans-serif;text-decoration:none}
+.btn.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
+.card small{color:var(--muted)}
+[hidden]{display:none!important}
+.foot{color:var(--muted);font-size:14px;margin-top:26px}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="/">← SawtVox</a>
+<h1>Soutenir SawtVox</h1>
+<p class="lead">SawtVox est le travail d’une personne qui s’efforce, avec sérieux et persévérance, de faciliter l’accès à l’islam et sa compréhension. L’écoute reste gratuite. Votre soutien, même modeste, permet d’ajouter de nouveaux audios et de faire vivre le projet. Qu’Allah vous récompense.</p>
+
+<a class="btn" id="kofi" href="https://ko-fi.com/sawtvox" target="_blank" rel="noopener">☕ Faire un don (carte, PayPal) — Ko-fi</a>
+<a class="btn alt" id="paypal" href="#" target="_blank" rel="noopener" hidden>Don direct par PayPal</a>
+<button class="btn alt" id="bankbtn" type="button" hidden>Faire un virement bancaire</button>
+<div class="card" id="bank" hidden>
+  <b>Virement bancaire</b><br>
+  <small>Titulaire : <span id="b-name"></span></small><br>
+  <small>IBAN : <span id="b-iban"></span></small>
+</div>
+<p class="foot">Merci de tout cœur. Pour toute question : <a href="mailto:contact@sawtvox.com" style="color:var(--accent)">contact@sawtvox.com</a></p>
+</div>
+<script>
+/* Coordonnées bancaires : encodées, affichées seulement au clic */
+var DON={paypal:"https://paypal.me/sawtvox",n:"V2lsbHkgQmVuIEFsaQ==",i:"RlI3NiAyODIzIDMwMDAgMDE3OSAwMTY3IDYyMTQgMzQ2"};
+if(DON.paypal){var p=document.getElementById('paypal');p.href=DON.paypal;p.hidden=false}
+if(DON.i){var bb=document.getElementById('bankbtn');bb.hidden=false;bb.onclick=function(){
+document.getElementById('b-name').textContent=atob(DON.n);document.getElementById('b-iban').textContent=atob(DON.i);
+document.getElementById('bank').hidden=false;bb.hidden=true}}
+</script>
+</body></html>

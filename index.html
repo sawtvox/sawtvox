@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SawtVox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: page sobre, fond bleu-gris très clair, encre ardoise, accent bleu pétrole. Colonne unique, lecteur au centre. Interface multilingue (RTL pris en charge). */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#15222c; --muted:#5a6b78; --line:#d9e1e7;
+  --accent:#1f6b7a; --accent-ink:#ffffff; --accent-soft:#e1eff2; --warn-soft:#fff4dc; --warn-ink:#6b4a00;
+  --font-display:'Sora','Segoe UI',system-ui,sans-serif; --font-body:'Manrope','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1820; --surface:#16222c; --ink:#e8eef2; --muted:#9bacb8; --line:#27384a;
+  --accent:#5cc0d0; --accent-ink:#0b1a20; --accent-soft:#183540; --warn-soft:#3a2f12; --warn-ink:#f1d48a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1820; --surface:#16222c; --ink:#e8eef2; --muted:#9bacb8; --line:#27384a;
+  --accent:#5cc0d0; --accent-ink:#0b1a20; --accent-soft:#183540; --warn-soft:#3a2f12; --warn-ink:#f1d48a; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);line-height:1.3;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:22px;color:var(--ink);text-decoration:none;direction:ltr}
+.logo b{font-weight:700}.logo .w{font-weight:500;color:var(--muted)}
+.logo svg{display:block}
+.right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav.links{display:flex;gap:18px;font-size:15px;font-weight:600;flex-wrap:wrap}
+nav.links a{color:var(--muted);text-decoration:none}
+nav.links a:hover{color:var(--accent)}
+#ui{width:auto;padding:7px 10px;font-size:15px}
+.badge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut" aria-label="SawtVox">
+      <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><g fill="var(--accent)"><rect x="1" y="9" width="3.5" height="6" rx="1.7"/><rect x="7" y="4" width="3.5" height="16" rx="1.7"/><rect x="13" y="0" width="3.5" height="24" rx="1.7"/><rect x="19" y="5" width="3.5" height="14" rx="1.7"/><rect x="25" y="9" width="3.5" height="6" rx="1.7"/></g></svg>
+      <span><span class="w">sawt</span><b>vox</b></span>
+    </a>
+    <div class="right">
+      <nav class="links" aria-label="Navigation">
+        <a href="#ecouter" data-i="nav_listen"></a><a href="#debuter" data-i="nav_start"></a><a href="#suivre" data-i="nav_follow"></a><a href="#contact" data-i="nav_contact"></a>
+      </nav>
+      <select id="ui" aria-label="Langue du site / Site language">
+        <option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option><option value="tr">Türkçe</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 36px}
+.hero h1{font-size:clamp(30px,6vw,48px);font-weight:700;max-width:18ch}
+.hero p{max-width:60ch;color:var(--muted);font-size:19px;margin:18px 0 0}
+.hero .badge{display:inline-block;margin-top:22px}
+</style>
+<section class="hero" id="haut">
+  <div class="wrap">
+    <h1 data-i="hero_h1"></h1>
+    <p data-i="hero_p"></p>
+    <span class="badge" data-i="badge"></span>
+  </div>
+</section>
+
+<style>
+.player{padding:8px 0 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.player h2{font-size:26px;margin-bottom:6px}
+.player .lead{color:var(--muted);margin:0 0 20px}
+.opts{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:720px){.opts{grid-template-columns:240px 1fr}}
+.field .t{display:block;font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.layers{display:grid;gap:8px}
+.layer{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.layer:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.layer input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.layer strong{display:block;font-size:16px}
+.layer small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);margin-inline-start:8px;vertical-align:1px;white-space:nowrap}
+.tag.ok{background:var(--accent);color:var(--accent-ink)}
+.notice{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn-ink);font-size:15px}
+.notice[hidden]{display:none}
+.now{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.now h3{font-size:20px}
+.now .sub{color:var(--muted);font-size:15px;margin:2px 0 12px}
+audio{width:100%;display:block}
+.speed{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.speed select{width:auto}
+.list{list-style:none;margin:20px 0 0;padding:6px;display:grid;gap:6px;max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.list button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer}
+.list button:hover{background:var(--accent-soft)}
+.list button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.list .n{font-variant-numeric:tabular-nums;font-weight:700;min-width:2.4em;opacity:.8}
+.list .nm{flex:1;min-width:0}
+.list .nm small{display:block;opacity:.75;font-size:13px}
+.list .d{font-variant-numeric:tabular-nums;font-size:14px;opacity:.8;direction:ltr}
+.list button:focus-visible{outline:3px solid var(--accent);outline-offset:-2px}
+</style>
+<section class="player" id="ecouter">
+  <div class="wrap">
+    <div class="card">
+      <h2 data-i="listen_h2"></h2>
+      <p class="lead" data-i="listen_lead"></p>
+
+      <div class="opts">
+        <div class="field">
+          <label class="t" for="lang" data-i="lang_label"></label>
+          <select id="lang"></select>
+          <p class="hint" data-i="lang_hint"></p>
+        </div>
+        <fieldset class="field">
+          <legend class="t" data-i="legend"></legend>
+          <div class="layers" id="layers"></div>
+        </fieldset>
+      </div>
+
+      <div class="notice" id="notice" role="status" hidden></div>
+
+      <div class="now">
+        <h3 id="nowTitle"></h3>
+        <p class="sub" id="nowSub"></p>
+        <audio id="audio" controls controlsList="nodownload noplaybackrate" preload="none" oncontextmenu="return false"></audio>
+        <div class="speed">
+          <label for="rate" data-i="speed"></label>
+          <select id="rate"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
+        </div>
+      </div>
+
+      <ul class="list" id="list"></ul>
+      <p class="hint" data-i="list_hint"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.start{padding:16px 0 48px}
+.start h2{font-size:26px;margin-bottom:18px}
+.three{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card h3{font-size:18px;margin-bottom:6px}
+.three .card p{margin:0;color:var(--muted);font-size:16px}
+</style>
+<section class="start" id="debuter">
+  <div class="wrap">
+    <h2 data-i="start_h2"></h2>
+    <div class="three">
+      <div class="card"><h3 data-i="c1_h"></h3><p data-i="c1_p"></p></div>
+      <div class="card"><h3 data-i="c2_h"></h3><p data-i="c2_p"></p></div>
+      <div class="card"><h3 data-i="c3_h"></h3><p data-i="c3_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.follow{padding:8px 0 48px}
+.follow h2{font-size:26px;margin-bottom:6px}
+.follow .lead{color:var(--muted);margin:0 0 18px}
+.nets{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:720px){.nets{grid-template-columns:repeat(4,1fr)}}
+.net{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.net b{font-family:var(--font-display)}.net span{color:var(--muted);font-size:14px}
+</style>
+<section class="follow" id="suivre">
+  <div class="wrap">
+    <h2 data-i="follow_h2"></h2>
+    <p class="lead" data-i="follow_lead"></p>
+    <div class="nets">
+      <div class="net"><b>YouTube</b><span><bdi>@sawtvox</bdi> · <span class="soonw"></span></span></div>
+      <div class="net"><b>TikTok</b><span><bdi>@sawtvox</bdi> · <span class="soonw"></span></span></div>
+      <div class="net"><b>Instagram</b><span><bdi>@sawtvox</bdi> · <span class="soonw"></span></span></div>
+      <div class="net"><b>Telegram</b><span><bdi>@sawtvox</bdi> · <span class="soonw"></span></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:8px 0 56px}
+.contact h2{font-size:26px;margin-bottom:8px}
+.contact p{margin:0;color:var(--muted)}
+.contact .addr{font-weight:700;color:var(--ink);font-size:19px;direction:ltr;unicode-bidi:isolate;text-align:start}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0;color:var(--muted);font-size:14px}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 data-i="contact_h2"></h2>
+    <p data-i="contact_p"></p>
+    <p class="addr">contact@sawtvox.com</p>
+    <p class="hint" data-i="contact_hint"></p>
+  </div>
+</section>
+<footer><div class="wrap"><div data-i="footer"></div><p style="margin:10px 0 0"><a href="/don" style="color:var(--accent);font-weight:700">♥ Soutenir SawtVox</a> · <a href="https://ko-fi.com/sawtvox" style="color:var(--accent)">Ko-fi</a></p></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+(function(){
+  /* ===== Textes de l'interface, par langue ===== */
+  var T={
+  fr:{nav_listen:"Écouter",nav_start:"Pour commencer",nav_follow:"Nous suivre",nav_contact:"Contact",
+    hero_h1:"Le Coran en français, à plusieurs voix.",
+    hero_p:"Chaque intervenant du texte a sa propre voix. On comprend qui parle, on suit le récit, et il n'y a besoin de rien connaître avant d'écouter.",
+    badge:"Voix générées par intelligence artificielle",
+    listen_h2:"Écouter",listen_lead:"Choisissez votre langue, puis ce que vous voulez entendre. Vous pouvez cocher autant de choix que vous voulez.",
+    lang_label:"Langue de l'audio",lang_hint:"D'autres langues arriveront au fur et à mesure.",legend:"Ce que je veux entendre",
+    ok:"disponible",soon:"bientôt",
+    l_complet:["La traduction complète","Tout le texte, dans votre langue."],
+    l_mots:["Quelques mots et expressions","Seulement les mots et expressions clés, sans le reste."],
+    l_noms:["Les noms d'Allah","Seulement les noms et attributs d'Allah."],
+    l_invoc:["Les invocations","Seulement les invocations et les prières."],
+    l_versets:["Traduction de chaque verset ou groupe de mots","Chaque verset, ou chaque groupe de mots, suivi de sa traduction."],
+    n_none:"Cochez au moins un choix pour lancer l'écoute.",
+    n_fallback:"Cette version n'est pas encore enregistrée. En attendant, vous écoutez la traduction complète.",
+    n_error:"Lecture momentanément indisponible. Réessayez dans un instant.",
+    now_t:"Choisissez une sourate",now_s:"Pour une première écoute, une sourate courte comme Al-Ikhlâs (moins d'une minute) est un bon départ.",
+    surah:"Sourate",speed:"Vitesse",list_label:"Sourates disponibles",list_hint:"Les autres sourates seront ajoutées régulièrement.",
+    start_h2:"Pour commencer",
+    c1_h:"Aucun prérequis",c1_p:"Le texte est lu en français, à voix claire. Les mots arabes les plus importants sont prononcés avec soin.",
+    c2_h:"Une voix par personnage",c2_p:"Quand le texte change d'interlocuteur, la voix change aussi. C'est plus simple de suivre qui parle.",
+    c3_h:"À votre rythme",c3_p:"Écoutez une sourate courte, mettez en pause, réglez la vitesse. Rien d'autre à faire.",
+    follow_h2:"Nous suivre",follow_lead:"Nos comptes sont en cours de création. Les liens apparaîtront ici dès l'ouverture.",
+    contact_h2:"Contact",contact_p:"Une question, une remarque, une langue que vous aimeriez entendre ?",contact_hint:"L'adresse sera active très prochainement.",
+    footer:"SawtVox est le travail d’une personne qui s’efforce, avec sérieux et persévérance, de faciliter l’accès à l’islam et sa compréhension. Les voix de ce site sont générées par intelligence artificielle."},
+  en:{nav_listen:"Listen",nav_start:"Getting started",nav_follow:"Follow us",nav_contact:"Contact",
+    hero_h1:"The Quran in French, in many voices.",
+    hero_p:"Each speaker in the text has their own voice. You can tell who is speaking, follow the story, and you need no prior knowledge to listen.",
+    badge:"Voices generated by artificial intelligence",
+    listen_h2:"Listen",listen_lead:"Choose your language, then what you want to hear. You can tick as many options as you like.",
+    lang_label:"Audio language",lang_hint:"More languages will follow.",legend:"What I want to hear",
+    ok:"available",soon:"soon",
+    l_complet:["The full translation","The whole text, in your language."],
+    l_mots:["A few words and expressions","Only the key words and expressions, nothing else."],
+    l_noms:["The names of Allah","Only the names and attributes of Allah."],
+    l_invoc:["The invocations","Only the invocations and prayers."],
+    l_versets:["Translation of each verse or word group","Each verse, or each group of words, followed by its translation."],
+    n_none:"Tick at least one option to start listening.",
+    n_fallback:"This version isn't recorded yet. For now, you're hearing the full translation.",
+    n_error:"Playback is temporarily unavailable. Please try again shortly.",
+    now_t:"Choose a surah",now_s:"For a first listen, a short surah like Al-Ikhlas (under a minute) is a good start.",
+    surah:"Surah",speed:"Speed",list_label:"Available surahs",list_hint:"More surahs will be added regularly.",
+    start_h2:"Getting started",
+    c1_h:"No prior knowledge",c1_p:"The text is read in French, in a clear voice. The most important Arabic words are pronounced with care.",
+    c2_h:"One voice per speaker",c2_p:"When the speaker changes in the text, the voice changes too. It's easier to follow who is speaking.",
+    c3_h:"At your own pace",c3_p:"Listen to a short surah, pause, adjust the speed. Nothing else to do.",
+    follow_h2:"Follow us",follow_lead:"Our accounts are being set up. Links will appear here once they open.",
+    contact_h2:"Contact",contact_p:"A question, a remark, a language you'd like to hear?",contact_hint:"The address will be active very soon.",
+    footer:"SawtVox is the work of one person who works hard, with care and perseverance, to make Islam easier to access and understand. The voices on this site are generated by artificial intelligence."},
+  es:{nav_listen:"Escuchar",nav_start:"Para empezar",nav_follow:"Síguenos",nav_contact:"Contacto",
+    hero_h1:"El Corán en francés, a varias voces.",
+    hero_p:"Cada personaje del texto tiene su propia voz. Se entiende quién habla, se sigue el relato y no hace falta saber nada antes de escuchar.",
+    badge:"Voces generadas por inteligencia artificial",
+    listen_h2:"Escuchar",listen_lead:"Elige tu idioma y lo que quieres escuchar. Puedes marcar tantas opciones como quieras.",
+    lang_label:"Idioma del audio",lang_hint:"Iremos añadiendo más idiomas.",legend:"Lo que quiero escuchar",
+    ok:"disponible",soon:"pronto",
+    l_complet:["La traducción completa","Todo el texto, en tu idioma."],
+    l_mots:["Algunas palabras y expresiones","Solo las palabras y expresiones clave, nada más."],
+    l_noms:["Los nombres de Allah","Solo los nombres y atributos de Allah."],
+    l_invoc:["Las invocaciones","Solo las invocaciones y las súplicas."],
+    l_versets:["Traducción de cada versículo o grupo de palabras","Cada versículo, o cada grupo de palabras, seguido de su traducción."],
+    n_none:"Marca al menos una opción para empezar a escuchar.",
+    n_fallback:"Esta versión aún no está grabada. Mientras tanto, escuchas la traducción completa.",
+    n_error:"Reproducción no disponible por el momento. Inténtalo de nuevo en unos instantes.",
+    now_t:"Elige una sura",now_s:"Para una primera escucha, una sura corta como Al-Ikhlas (menos de un minuto) es un buen comienzo.",
+    surah:"Sura",speed:"Velocidad",list_label:"Suras disponibles",list_hint:"Se añadirán más suras con regularidad.",
+    start_h2:"Para empezar",
+    c1_h:"Sin conocimientos previos",c1_p:"El texto se lee en francés, con voz clara. Las palabras árabes más importantes se pronuncian con cuidado.",
+    c2_h:"Una voz por personaje",c2_p:"Cuando cambia el interlocutor en el texto, cambia también la voz. Es más fácil seguir quién habla.",
+    c3_h:"A tu ritmo",c3_p:"Escucha una sura corta, pausa, ajusta la velocidad. No hay nada más que hacer.",
+    follow_h2:"Síguenos",follow_lead:"Estamos creando nuestras cuentas. Los enlaces aparecerán aquí cuando estén abiertas.",
+    contact_h2:"Contacto",contact_p:"¿Una pregunta, un comentario, un idioma que te gustaría escuchar?",contact_hint:"La dirección estará activa muy pronto.",
+    footer:"SawtVox es el trabajo de una persona que se esfuerza, con seriedad y constancia, por facilitar el acceso al islam y su comprensión. Las voces de este sitio están generadas por inteligencia artificial."},
+  ar:{nav_listen:"استمع",nav_start:"للبدء",nav_follow:"تابعنا",nav_contact:"تواصل معنا",
+    hero_h1:"القرآن بالفرنسية، بأصوات متعددة.",
+    hero_p:"لكل متحدث في النص صوته الخاص. تفهم من يتكلم، وتتابع السرد، ولا تحتاج إلى أي معرفة مسبقة قبل الاستماع.",
+    badge:"أصوات مولّدة بالذكاء الاصطناعي",
+    listen_h2:"استمع",listen_lead:"اختر لغتك ثم ما تريد سماعه. يمكنك تحديد أي عدد من الخيارات.",
+    lang_label:"لغة الصوت",lang_hint:"ستُضاف لغات أخرى تدريجيًا.",legend:"ما أريد سماعه",
+    ok:"متاح",soon:"قريبًا",
+    l_complet:["الترجمة الكاملة","النص كاملًا بلغتك."],
+    l_mots:["بعض الكلمات والعبارات","الكلمات والعبارات الأساسية فقط."],
+    l_noms:["أسماء الله","أسماء الله وصفاته فقط."],
+    l_invoc:["الأدعية","الأدعية والمناجاة فقط."],
+    l_versets:["ترجمة كل آية أو مجموعة كلمات","كل آية أو مجموعة كلمات متبوعة بترجمتها."],
+    n_none:"حدّد خيارًا واحدًا على الأقل لبدء الاستماع.",
+    n_fallback:"هذه النسخة لم تُسجَّل بعد. في الأثناء تستمع إلى الترجمة الكاملة.",
+    n_error:"التشغيل غير متاح مؤقتًا. حاول مرة أخرى بعد قليل.",
+    now_t:"اختر سورة",now_s:"للاستماع الأول، سورة قصيرة مثل الإخلاص (أقل من دقيقة) بداية جيدة.",
+    surah:"سورة",speed:"السرعة",list_label:"السور المتاحة",list_hint:"ستُضاف سور أخرى بانتظام.",
+    start_h2:"للبدء",
+    c1_h:"لا حاجة إلى معرفة مسبقة",c1_p:"يُقرأ النص بالفرنسية بصوت واضح، وتُنطق أهم الكلمات العربية بعناية.",
+    c2_h:"صوت لكل متحدث",c2_p:"عندما يتغير المتحدث في النص يتغير الصوت أيضًا، فيسهل تتبّع من يتكلم.",
+    c3_h:"بالإيقاع الذي يناسبك",c3_p:"استمع إلى سورة قصيرة، وأوقف، واضبط السرعة. لا شيء آخر.",
+    follow_h2:"تابعنا",follow_lead:"حساباتنا قيد الإنشاء. ستظهر الروابط هنا فور افتتاحها.",
+    contact_h2:"تواصل معنا",contact_p:"سؤال أو ملاحظة أو لغة تود سماعها؟",contact_hint:"سيُفعَّل العنوان قريبًا جدًا.",
+    footer:"SawtVox عملُ شخصٍ يجتهد بجدٍّ وإخلاص لتسهيل الوصول إلى الإسلام وفهمه. أصوات هذا الموقع مولّدة بالذكاء الاصطناعي."},
+  tr:{nav_listen:"Dinle",nav_start:"Başlarken",nav_follow:"Bizi takip edin",nav_contact:"İletişim",
+    hero_h1:"Fransızca Kur'an, birçok sesle.",
+    hero_p:"Metindeki her konuşanın kendi sesi var. Kimin konuştuğunu anlarsınız, anlatıyı takip edersiniz ve dinlemeden önce hiçbir şey bilmeniz gerekmez.",
+    badge:"Sesler yapay zekâ ile üretilmiştir",
+    listen_h2:"Dinle",listen_lead:"Dilinizi, ardından duymak istediklerinizi seçin. İstediğiniz kadar seçenek işaretleyebilirsiniz.",
+    lang_label:"Ses dili",lang_hint:"Başka diller zamanla eklenecek.",legend:"Duymak istediklerim",
+    ok:"mevcut",soon:"yakında",
+    l_complet:["Tam çeviri","Metnin tamamı, kendi dilinizde."],
+    l_mots:["Birkaç sözcük ve ifade","Yalnızca anahtar sözcükler ve ifadeler."],
+    l_noms:["Allah'ın isimleri","Yalnızca Allah'ın isim ve sıfatları."],
+    l_invoc:["Dualar","Yalnızca dualar ve niyazlar."],
+    l_versets:["Her ayetin veya sözcük grubunun çevirisi","Her ayet ya da sözcük grubu, ardından çevirisi."],
+    n_none:"Dinlemeye başlamak için en az bir seçenek işaretleyin.",
+    n_fallback:"Bu sürüm henüz kaydedilmedi. Şimdilik tam çeviriyi dinliyorsunuz.",
+    n_error:"Oynatma geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.",
+    now_t:"Bir sure seçin",now_s:"İlk dinleme için İhlâs gibi kısa bir sure (bir dakikadan az) iyi bir başlangıçtır.",
+    surah:"Sure",speed:"Hız",list_label:"Mevcut sureler",list_hint:"Diğer sureler düzenli olarak eklenecek.",
+    start_h2:"Başlarken",
+    c1_h:"Ön bilgi gerekmez",c1_p:"Metin Fransızca olarak, net bir sesle okunur. En önemli Arapça sözcükler özenle telaffuz edilir.",
+    c2_h:"Her konuşana bir ses",c2_p:"Metinde konuşan değişince ses de değişir. Kimin konuştuğunu takip etmek kolaylaşır.",
+    c3_h:"Kendi hızınızda",c3_p:"Kısa bir sure dinleyin, duraklatın, hızı ayarlayın. Başka bir şey gerekmez.",
+    follow_h2:"Bizi takip edin",follow_lead:"Hesaplarımız oluşturuluyor. Açılır açılmaz bağlantılar burada görünecek.",
+    contact_h2:"İletişim",contact_p:"Bir sorunuz, bir görüşünüz ya da duymak istediğiniz bir dil var mı?",contact_hint:"Adres çok yakında etkin olacak.",
+    footer:"SawtVox, İslam’a erişimi ve onun anlaşılmasını kolaylaştırmak için özveriyle çalışan bir kişinin emeğidir. Bu sitedeki sesler yapay zekâ ile üretilmiştir."}
+  };
+
+  /* ===== Catalogue : [numéro, nom, titre FR, titre EN, nom arabe, durée en s] ===== */
+  var SOURATES=[
+    [18,"Al-Kahf","La Caverne","The Cave","الكهف",2392],[95,"At-Tîn","Le Figuier","The Fig","التين",71],
+    [96,"Al-‘Alaq","L'Adhérence","The Clot","العلق",137],[97,"Al-Qadr","La Destinée","The Night of Power","القدر",56],
+    [98,"Al-Bayyina","La Preuve","The Clear Proof","البينة",152],[99,"Az-Zalzala","La Secousse","The Earthquake","الزلزلة",73],
+    [100,"Al-‘Âdiyât","Les Coursiers","The Chargers","العاديات",83],[101,"Al-Qâri‘a","Le Fracas","The Calamity","القارعة",74],
+    [102,"At-Takâthur","La Course aux richesses","Rivalry in Worldly Increase","التكاثر",66],[103,"Al-‘Asr","Le Temps","The Time","العصر",36],
+    [104,"Al-Humaza","Le Calomniateur","The Slanderer","الهمزة",65],[105,"Al-Fîl","L'Éléphant","The Elephant","الفيل",45],
+    [106,"Quraysh","Quraysh","Quraysh","قريش",39],[107,"Al-Mâ‘ûn","L'Ustensile","Small Kindnesses","الماعون",54],
+    [108,"Al-Kawthar","L'Abondance","Abundance","الكوثر",31],[109,"Al-Kâfirûn","Les Infidèles","The Disbelievers","الكافرون",49],
+    [110,"An-Nasr","Le Secours","Divine Support","النصر",42],[111,"Al-Masad","Les Fibres","The Palm Fiber","المسد",45],
+    [112,"Al-Ikhlâs","Le Monothéisme pur","Sincerity","الإخلاص",36],[113,"Al-Falaq","L'Aube naissante","The Daybreak","الفلق",45],
+    [114,"An-Nâs","Les Hommes","Mankind","الناس",46]
+  ];
+  var LANGS=[["fr","Français",true],["en","English",false],["es","Español",false],["ar","العربية",false],["tr","Türkçe",false],["de","Deutsch",false]];
+  /* Couches : seule "complet" existe. Chaque combinaison disponible se déclare dans DISPO (clé = couches triées jointes par +). */
+  var LAYERS=[["complet",true],["mots",false],["noms",false],["invoc",false],["versets",false]];
+  var DISPO={"fr":{"complet":true}};
+
+  var $=function(i){return document.getElementById(i)};
+  var audio=$("audio"),notice=$("notice"),current=null,ui="fr";
+  var pad=function(n){return ("00"+n).slice(-3)};
+  var mmss=function(s){var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;return (h?h+":"+("0"+m).slice(-2):m)+":"+("0"+r).slice(-2)};
+  var tt=function(k){return (T[ui]&&T[ui][k])||T.fr[k]};
+  var noticeState="";
+
+  function renderStatic(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=tt(e.getAttribute("data-i"))});
+    Array.prototype.forEach.call(document.querySelectorAll(".soonw"),function(e){e.textContent=tt("soon")});
+    $("list").setAttribute("aria-label",tt("list_label"));
+  }
+  function renderLangs(){
+    var sel=$("lang"),v=sel.value||"fr";sel.innerHTML="";
+    LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1]+(l[2]?"":" ("+tt("soon")+")");o.disabled=!l[2];sel.appendChild(o)});
+    sel.value=v;
+  }
+  function renderLayers(){
+    var checked={};Array.prototype.forEach.call(document.querySelectorAll("#layers input"),function(x){checked[x.value]=x.checked});
+    var first=!document.querySelector("#layers input");
+    $("layers").innerHTML="";
+    LAYERS.forEach(function(l,i){
+      var txt=tt("l_"+l[0]),lab=document.createElement("label");lab.className="layer";
+      var on=first?(i===0):!!checked[l[0]];
+      lab.innerHTML='<input type="checkbox" value="'+l[0]+'" id="layer-'+l[0]+'"'+(on?" checked":"")+'><span><strong>'+txt[0]+'<span class="tag'+(l[1]?" ok":"")+'">'+tt(l[1]?"ok":"soon")+'</span></strong><small>'+txt[1]+'</small></span>';
+      $("layers").appendChild(lab);
+    });
+  }
+  function subtitle(s){return ui==="fr"?s[2]:ui==="ar"?s[4]:s[3]}
+  function renderList(){
+    $("list").innerHTML="";
+    SOURATES.forEach(function(s,i){
+      var li=document.createElement("li");
+      li.innerHTML='<button type="button" data-i2="'+i+'"><span class="n">'+s[0]+'</span><span class="nm">'+s[1]+'<small>'+subtitle(s)+'</small></span><span class="d">'+mmss(s[5])+'</span></button>';
+      $("list").appendChild(li);
+    });
+    mark();
+  }
+  function mark(){Array.prototype.forEach.call(document.querySelectorAll("#list button"),function(b){b.setAttribute("aria-current",String(current!==null&&+b.getAttribute("data-i2")===current))})}
+  function renderNow(){
+    if(current===null){$("nowTitle").textContent=tt("now_t");$("nowSub").textContent=tt("now_s");return}
+    var s=SOURATES[current];$("nowTitle").textContent=tt("surah")+" "+s[0]+" · "+s[1];$("nowSub").textContent=subtitle(s)+" · "+mmss(s[5]);
+  }
+  function renderNotice(){notice.hidden=!noticeState;notice.textContent=noticeState?tt(noticeState):""}
+
+  function chosen(){return Array.prototype.slice.call(document.querySelectorAll("#layers input:checked")).map(function(x){return x.value})}
+  function resolve(){
+    var lang=$("lang").value,k=chosen().sort().join("+"),have=DISPO[lang]||{};
+    if(!k)return {src:null,n:"n_none"};
+    if(have[k])return {src:"audio/"+lang+"/"+k.replace(/\+/g,"-")+"/",n:""};
+    return {src:"audio/"+lang+"/complet/",n:"n_fallback"};
+  }
+  var API="https://throbbing-sea-426f.raspy-cake-405c.workers.dev",hls=null,tok=null,tokExp=0;
+  function getToken(){
+    if(tok&&Date.now()<tokExp)return Promise.resolve(tok);
+    return fetch(API+"/token",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("token");return r.text()}).then(function(t){tok=t;tokExp=Date.now()+10*60*1000;return t});
+  }
+  function playUrl(s){return getToken().then(function(t){return API+"/hls/s"+pad(s[0])+"/index.m3u8?t="+encodeURIComponent(t)})}
+  function setSource(s,play,seek){
+    return playUrl(s).then(function(u){
+      if(hls){hls.destroy();hls=null}
+      var go=function(){audio.playbackRate=+$("rate").value;if(seek)audio.currentTime=seek;if(play){var p=audio.play();if(p&&p.catch)p.catch(function(){})}};
+      if(window.Hls&&Hls.isSupported()){
+        hls=new Hls({maxBufferLength:30,xhrSetup:function(x){x.withCredentials=false}});
+        hls.loadSource(u);hls.attachMedia(audio);
+        hls.on(Hls.Events.MANIFEST_PARSED,go);
+        hls.on(Hls.Events.ERROR,function(e,d){if(d&&d.fatal&&d.type===Hls.ErrorTypes.NETWORK_ERROR){tok=null;}});
+      }else if(audio.canPlayType("application/vnd.apple.mpegurl")){
+        audio.src=u;audio.addEventListener("loadedmetadata",function f(){audio.removeEventListener("loadedmetadata",f);go()});
+      }
+    }).catch(function(){noticeState="n_error";renderNotice()});
+  }
+  function load(i,play){
+    current=i;var s=SOURATES[i],r=resolve();
+    noticeState=r.n;renderNotice();renderNow();mark();
+    if(!r.src){if(hls){hls.destroy();hls=null}audio.removeAttribute("src");audio.load();return}
+    setSource(s,play,0);
+  }
+  function setUI(l){
+    ui=T[l]?l:"fr";
+    document.documentElement.lang=ui;document.documentElement.dir=ui==="ar"?"rtl":"ltr";
+    $("ui").value=ui;
+    renderStatic();renderLangs();renderLayers();renderList();renderNow();
+    var r=resolve();noticeState=(current!==null||!chosen().length)?r.n:"";renderNotice();
+    try{localStorage.setItem("sawtvox-ui",ui)}catch(e){}
+  }
+
+  $("list").addEventListener("click",function(e){var b=e.target.closest("button");if(b)load(+b.getAttribute("data-i2"),true)});
+  $("layers").addEventListener("change",function(){
+    var r=resolve();noticeState=r.n;renderNotice();
+    if(current!==null){var t=audio.currentTime,was=!audio.paused;
+      if(r.src){setSource(SOURATES[current],was,t)}else{load(current,false)}}
+  });
+  $("lang").addEventListener("change",function(){if(current!==null)load(current,false)});
+  $("ui").addEventListener("change",function(){setUI($("ui").value)});
+  $("rate").addEventListener("change",function(){audio.playbackRate=+$("rate").value});
+  audio.addEventListener("play",function(){audio.playbackRate=+$("rate").value});
+  audio.addEventListener("ended",function(){
+    if(current===null)return;
+    if(current<SOURATES.length-1)load(current+1,true)});
+
+  var start="fr";
+  try{start=localStorage.getItem("sawtvox-ui")||""}catch(e){}
+  if(!start){var nl=((navigator.language||"fr")+"").slice(0,2).toLowerCase();start=T[nl]?nl:"fr"}
+  setUI(start);
+})();
+</script>
+</body>
+</html>
