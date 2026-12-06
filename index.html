@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SawtVox</title>
+<title>SawtVox · Le Coran en français, audio à plusieurs voix</title>
+<meta name="description" content="Écoutez le Coran en français avec une voix par personnage. Gratuit, voix générées par intelligence artificielle. « Sawt » (صوت) = voix en arabe, « Vox » = voix en latin.">
+<link rel="canonical" href="https://sawtvox.com/">
+<meta name="theme-color" content="#12303a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SawtVox">
+<meta property="og:title" content="SawtVox · Le Coran en français, audio à plusieurs voix">
+<meta property="og:description" content="Une voix par personnage, pour comprendre qui parle. Gratuit. Sawt = voix en arabe, Vox = voix en latin.">
+<meta property="og:url" content="https://sawtvox.com/">
+<meta property="og:image" content="https://sawtvox.com/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sawtvox.com/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%2312303a'/%3E%3Cg fill='%235cc0d0'%3E%3Crect x='22' y='40' width='8' height='16' rx='4'/%3E%3Crect x='34' y='28' width='8' height='40' rx='4'/%3E%3Crect x='46' y='18' width='8' height='60' rx='4'/%3E%3Crect x='58' y='30' width='8' height='36' rx='4'/%3E%3Crect x='70' y='40' width='8' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SawtVox","url":"https://sawtvox.com/","inLanguage":["fr","en","es","ar","tr"],"description":"Le Coran en français, audio à plusieurs voix. Sawt = voix en arabe, Vox = voix en latin."},{"@type":"Organization","name":"SawtVox","url":"https://sawtvox.com/","logo":"https://sawtvox.com/og.png","email":"contact@sawtvox.com","sameAs":["https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw","https://www.facebook.com/profile.php?id=61597533320427","https://www.instagram.com/sawtvox/"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -176,7 +190,7 @@ audio{width:100%;display:block}
 .follow .lead{color:var(--muted);margin:0 0 18px}
 .nets{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
 @media (min-width:720px){.nets{grid-template-columns:repeat(4,1fr)}}
-.net{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+a.net{text-decoration:none;color:inherit}a.net:hover{border-color:var(--accent)}.net{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .net b{font-family:var(--font-display)}.net span{color:var(--muted);font-size:14px}
 </style>
 <section class="follow" id="suivre">
@@ -184,10 +198,10 @@ audio{width:100%;display:block}
     <h2 data-i="follow_h2"></h2>
     <p class="lead" data-i="follow_lead"></p>
     <div class="nets">
-      <div class="net"><b>YouTube</b><span><bdi>@sawtvox</bdi> · <span class="soonw"></span></span></div>
-      <div class="net"><b>TikTok</b><span><bdi>@sawtvox</bdi> · <span class="soonw"></span></span></div>
-      <div class="net"><b>Instagram</b><span><bdi>@sawtvox</bdi> · <span class="soonw"></span></span></div>
-      <div class="net"><b>Telegram</b><span><bdi>@sawtvox</bdi> · <span class="soonw"></span></span></div>
+      <a class="net" href="https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw" rel="me noopener" target="_blank"><b>YouTube</b><span><bdi>@sawtvox</bdi></span></a>
+      <a class="net" href="https://www.facebook.com/profile.php?id=61597533320427" rel="me noopener" target="_blank"><b>Facebook</b><span><bdi>SawtVox</bdi></span></a>
+      <a class="net" href="https://www.instagram.com/sawtvox/" rel="me noopener" target="_blank"><b>Instagram</b><span><bdi>@sawtvox</bdi></span></a>
+      <a class="net" href="mailto:contact@sawtvox.com"><b>E-mail</b><span><bdi>contact@sawtvox.com</bdi></span></a>
     </div>
   </div>
 </section>
@@ -203,11 +217,11 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
   <div class="wrap">
     <h2 data-i="contact_h2"></h2>
     <p data-i="contact_p"></p>
-    <p class="addr">contact@sawtvox.com</p>
+    <p class="addr"><a href="mailto:contact@sawtvox.com" style="color:inherit">contact@sawtvox.com</a></p>
     <p class="hint" data-i="contact_hint"></p>
   </div>
 </section>
-<footer><div class="wrap"><div data-i="footer"></div><p style="margin:10px 0 0"><a href="/don" style="color:var(--accent);font-weight:700">♥ Soutenir SawtVox</a> · <a href="https://ko-fi.com/sawtvox" style="color:var(--accent)">Ko-fi</a></p></div></footer>
+<footer><div class="wrap"><div data-i="footer"></div><p style="margin:10px 0 0"><a href="/don" style="color:var(--accent);font-weight:700">♥ Soutenir SawtVox</a> · <a href="https://ko-fi.com/sawtvox" style="color:var(--accent)">Ko-fi</a> · <a href="https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw" style="color:var(--accent)">YouTube</a> · <a href="https://www.facebook.com/profile.php?id=61597533320427" style="color:var(--accent)">Facebook</a> · <a href="https://www.instagram.com/sawtvox/" style="color:var(--accent)">Instagram</a> · <a href="mailto:contact@sawtvox.com" style="color:var(--accent)">E-mail</a></p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
@@ -235,7 +249,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     c1_h:"Aucun prérequis",c1_p:"Le texte est lu en français, à voix claire. Les mots arabes les plus importants sont prononcés avec soin.",
     c2_h:"Une voix par personnage",c2_p:"Quand le texte change d'interlocuteur, la voix change aussi. C'est plus simple de suivre qui parle.",
     c3_h:"À votre rythme",c3_p:"Écoutez une sourate courte, mettez en pause, réglez la vitesse. Rien d'autre à faire.",
-    follow_h2:"Nous suivre",follow_lead:"Nos comptes sont en cours de création. Les liens apparaîtront ici dès l'ouverture.",
+    follow_h2:"Nous suivre",follow_lead:"Retrouvez chaque nouvelle sourate en vidéo sur nos comptes.",
     contact_h2:"Contact",contact_p:"Une question, une remarque, une langue que vous aimeriez entendre ?",contact_hint:"L'adresse sera active très prochainement.",
     footer:"SawtVox est le travail d’une personne qui s’efforce, avec sérieux et persévérance, de faciliter l’accès à l’islam et sa compréhension. Les voix de ce site sont générées par intelligence artificielle."},
   en:{nav_listen:"Listen",nav_start:"Getting started",nav_follow:"Follow us",nav_contact:"Contact",
@@ -259,7 +273,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     c1_h:"No prior knowledge",c1_p:"The text is read in French, in a clear voice. The most important Arabic words are pronounced with care.",
     c2_h:"One voice per speaker",c2_p:"When the speaker changes in the text, the voice changes too. It's easier to follow who is speaking.",
     c3_h:"At your own pace",c3_p:"Listen to a short surah, pause, adjust the speed. Nothing else to do.",
-    follow_h2:"Follow us",follow_lead:"Our accounts are being set up. Links will appear here once they open.",
+    follow_h2:"Follow us",follow_lead:"Find every new surah as a video on our accounts.",
     contact_h2:"Contact",contact_p:"A question, a remark, a language you'd like to hear?",contact_hint:"The address will be active very soon.",
     footer:"SawtVox is the work of one person who works hard, with care and perseverance, to make Islam easier to access and understand. The voices on this site are generated by artificial intelligence."},
   es:{nav_listen:"Escuchar",nav_start:"Para empezar",nav_follow:"Síguenos",nav_contact:"Contacto",
@@ -283,7 +297,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     c1_h:"Sin conocimientos previos",c1_p:"El texto se lee en francés, con voz clara. Las palabras árabes más importantes se pronuncian con cuidado.",
     c2_h:"Una voz por personaje",c2_p:"Cuando cambia el interlocutor en el texto, cambia también la voz. Es más fácil seguir quién habla.",
     c3_h:"A tu ritmo",c3_p:"Escucha una sura corta, pausa, ajusta la velocidad. No hay nada más que hacer.",
-    follow_h2:"Síguenos",follow_lead:"Estamos creando nuestras cuentas. Los enlaces aparecerán aquí cuando estén abiertas.",
+    follow_h2:"Síguenos",follow_lead:"Encuentra cada nueva sura en vídeo en nuestras cuentas.",
     contact_h2:"Contacto",contact_p:"¿Una pregunta, un comentario, un idioma que te gustaría escuchar?",contact_hint:"La dirección estará activa muy pronto.",
     footer:"SawtVox es el trabajo de una persona que se esfuerza, con seriedad y constancia, por facilitar el acceso al islam y su comprensión. Las voces de este sitio están generadas por inteligencia artificial."},
   ar:{nav_listen:"استمع",nav_start:"للبدء",nav_follow:"تابعنا",nav_contact:"تواصل معنا",
@@ -307,7 +321,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     c1_h:"لا حاجة إلى معرفة مسبقة",c1_p:"يُقرأ النص بالفرنسية بصوت واضح، وتُنطق أهم الكلمات العربية بعناية.",
     c2_h:"صوت لكل متحدث",c2_p:"عندما يتغير المتحدث في النص يتغير الصوت أيضًا، فيسهل تتبّع من يتكلم.",
     c3_h:"بالإيقاع الذي يناسبك",c3_p:"استمع إلى سورة قصيرة، وأوقف، واضبط السرعة. لا شيء آخر.",
-    follow_h2:"تابعنا",follow_lead:"حساباتنا قيد الإنشاء. ستظهر الروابط هنا فور افتتاحها.",
+    follow_h2:"تابعنا",follow_lead:"تجد كل سورة جديدة بالفيديو على حساباتنا.",
     contact_h2:"تواصل معنا",contact_p:"سؤال أو ملاحظة أو لغة تود سماعها؟",contact_hint:"سيُفعَّل العنوان قريبًا جدًا.",
     footer:"SawtVox عملُ شخصٍ يجتهد بجدٍّ وإخلاص لتسهيل الوصول إلى الإسلام وفهمه. أصوات هذا الموقع مولّدة بالذكاء الاصطناعي."},
   tr:{nav_listen:"Dinle",nav_start:"Başlarken",nav_follow:"Bizi takip edin",nav_contact:"İletişim",
@@ -331,7 +345,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     c1_h:"Ön bilgi gerekmez",c1_p:"Metin Fransızca olarak, net bir sesle okunur. En önemli Arapça sözcükler özenle telaffuz edilir.",
     c2_h:"Her konuşana bir ses",c2_p:"Metinde konuşan değişince ses de değişir. Kimin konuştuğunu takip etmek kolaylaşır.",
     c3_h:"Kendi hızınızda",c3_p:"Kısa bir sure dinleyin, duraklatın, hızı ayarlayın. Başka bir şey gerekmez.",
-    follow_h2:"Bizi takip edin",follow_lead:"Hesaplarımız oluşturuluyor. Açılır açılmaz bağlantılar burada görünecek.",
+    follow_h2:"Bizi takip edin",follow_lead:"Her yeni sureyi hesaplarımızda video olarak bulabilirsiniz.",
     contact_h2:"İletişim",contact_p:"Bir sorunuz, bir görüşünüz ya da duymak istediğiniz bir dil var mı?",contact_hint:"Adres çok yakında etkin olacak.",
     footer:"SawtVox, İslam’a erişimi ve onun anlaşılmasını kolaylaştırmak için özveriyle çalışan bir kişinin emeğidir. Bu sitedeki sesler yapay zekâ ile üretilmiştir."}
   };
