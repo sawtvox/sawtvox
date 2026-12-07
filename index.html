@@ -540,5 +540,61 @@ body.hasmini{padding-bottom:76px}
   mt.addEventListener("click",function(){g("ecouter").scrollIntoView({behavior:"smooth"})});
 })();
 </script>
+<style>
+/* Mise en page « application » : tout est visible d'un coup, sans défiler */
+.wrap.big{max-width:1180px}
+.hero{padding:18px 0 6px!important}
+.hero h1{font-size:clamp(26px,3.6vw,38px)!important;margin:0 0 6px!important}
+.hero p{margin:4px 0!important;font-size:16px!important}
+.hero .meaning{font-size:14px!important}
+.hero .badge{display:inline-block;margin-top:4px}
+.cta{margin:12px 0 0!important}
+.cta a,.cta button{padding:12px 18px!important;font-size:16px!important}
+.player{padding:10px 0 24px!important}
+.player .card{padding:16px}
+.player .colL h2{font-size:22px;margin:0 0 4px}
+.player .colR .lead{font-size:14px;margin:12px 0 0}
+.player .colR{display:flex;flex-direction:column;gap:16px;min-width:0}
+.player .colL{min-width:0}
+.player .now{margin:0!important;border:0!important;padding:0!important;background:var(--accent-soft);border-radius:14px;padding:16px!important}
+.player .now h3{font-size:22px}
+.player .opts{margin:0}
+.player .card.app{display:flex;flex-direction:column;gap:16px}
+.player .card.app .colR{order:1}.player .card.app .colL{order:2}
+@media (min-width:900px){
+  .player .card.app{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:24px;align-items:start}
+  .player .card.app .colL{order:1}.player .card.app .colR{order:2;position:sticky;top:10px}
+  .list{max-height:calc(100vh - 290px)!important;min-height:360px}
+  .opts{grid-template-columns:1fr!important}
+  .player .layers{grid-template-columns:repeat(2,1fr)}
+}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);padding:0 0 28px}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(5,1fr)}}
+.tiles a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:inherit}
+.tiles a:hover{border-color:var(--accent)}
+.tiles a.hot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tiles b{font-family:var(--font-display);font-size:16px}.tiles span{font-size:13px;opacity:.8}
+</style>
+<script>
+(function(){
+  var g=function(i){return document.getElementById(i)};
+  var P=document.querySelector(".player"),card=P&&P.querySelector(".card");
+  if(!card||card.classList.contains("app"))return;
+  Array.prototype.forEach.call(document.querySelectorAll(".hero .wrap,.player .wrap"),function(w){w.classList.add("big")});
+  var h2=card.querySelector("h2"),lead=card.querySelector(".lead"),opts=card.querySelector(".opts"),notice=g("notice"),now=card.querySelector(".now"),sf=card.querySelector(".sfind"),list=g("list"),hint=card.querySelector(":scope > .hint");
+  var L=document.createElement("div");L.className="colL";var R=document.createElement("div");R.className="colR";
+  [h2,sf,list,hint].forEach(function(e){if(e)L.appendChild(e)});
+  [now,notice,opts,lead].forEach(function(e){if(e)R.appendChild(e)});
+  card.appendChild(L);card.appendChild(R);card.classList.add("app");
+  var T={fr:["Soutenir","Gratuit, merci !","Nous écrire","Une remarque ?","Suivre"],en:["Support","Free, thank you!","Write to us","A comment?","Follow"],es:["Apoyar","Gratis, ¡gracias!","Escríbenos","¿Un comentario?","Seguir"],ar:["ادعمنا","مجاني، شكراً!","راسلنا","ملاحظة؟","تابع"],tr:["Destekle","Ücretsiz, teşekkürler!","Bize yazın","Bir yorum?","Takip"]};
+  var t=document.createElement("div");t.className="wrap big";
+  t.innerHTML='<div class="tiles"><a class="hot" href="/don"><b id="t1">♥</b><span id="t1s"></span></a><a href="/contact"><b id="t2"></b><span id="t2s"></span></a><a href="https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw" target="_blank" rel="noopener"><b>YouTube</b><span id="t3s"></span></a><a href="https://www.facebook.com/profile.php?id=61597533320427" target="_blank" rel="noopener"><b>Facebook</b><span id="t4s"></span></a><a href="https://www.instagram.com/sawtvox/" target="_blank" rel="noopener"><b>Instagram</b><span id="t5s"></span></a></div>';
+  P.parentNode.insertBefore(t,P.nextSibling);
+  function lab(){var l=T[document.documentElement.lang]||T.fr;
+    g("t1").textContent="♥ "+l[0];g("t1s").textContent=l[1];g("t2").textContent="✉ "+l[2];g("t2s").textContent=l[3];
+    ["t3s","t4s","t5s"].forEach(function(i){g(i).textContent=l[4]})}
+  new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});lab();
+})();
+</script>
 </body>
 </html>
