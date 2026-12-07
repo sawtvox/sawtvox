@@ -52,7 +52,7 @@ button[disabled]{opacity:.6}
 </div>
 <script>
 // Si une clé de service de formulaire est renseignée, l'envoi se fait directement ; sinon le message s'ouvre dans l'application de messagerie.
-var KEY="";
+var KEY="5d18e0cd-0a38-4c97-a3a1-e2332668f6a7";
 var f=document.getElementById("f"),how=document.getElementById("how"),who=document.getElementById("who"),whol=document.getElementById("whol"),msg=document.getElementById("msg");
 var P={"E-mail":["Votre adresse e-mail","vous@exemple.com"],"WhatsApp":["Votre numéro WhatsApp","+33 6 12 34 56 78"],"Telegram":["Votre identifiant Telegram","@votre_nom"],"Instagram":["Votre nom Instagram","@votre_nom"],"Autre":["Comment vous joindre","Précisez votre moyen de contact"]};
 how.onchange=function(){var p=P[how.value];whol.textContent=p[0];who.placeholder=p[1]};
