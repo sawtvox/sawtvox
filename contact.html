@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SawtVox · Nous écrire</title>
+<meta name="description" content="Écrire à SawtVox : une remarque, une correction, une suggestion. Indiquez comment vous répondre (e-mail, WhatsApp ou autre) et votre message.">
+<link rel="canonical" href="https://sawtvox.com/contact">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1820;--surface:#16222c;--ink:#e8eef2;--muted:#9bacb8;--line:#27384a;--accent:#5cc0d0;--gold:#d4af5a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#0b1a20,#16262e);min-height:100vh;color:var(--ink);font:16px/1.5 Manrope,'Segoe UI',system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:32px 18px 48px}
+a{color:var(--accent)}
+h1{font:700 26px Sora,system-ui,sans-serif;margin:0 0 6px}
+p.sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+label{display:block;font-weight:700;margin:16px 0 6px;font-size:15px}
+select,input,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:16px Manrope,system-ui,sans-serif}
+textarea{min-height:160px;resize:vertical}
+button{margin-top:20px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--accent);color:#0b1a20;font:700 17px Sora,system-ui,sans-serif;cursor:pointer}
+button[disabled]{opacity:.6}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+.ok{background:#14342b;border:1px solid #2c6b57;border-radius:12px;padding:16px;margin-top:18px}
+.err{background:#3a1e22;border:1px solid #7a3a42;border-radius:12px;padding:16px;margin-top:18px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><div class="wrap">
+<p><a href="/">← SawtVox</a></p>
+<h1>Nous écrire</h1>
+<p class="sub">Une remarque, une correction, une suggestion ? Dites-nous comment vous répondre et écrivez votre message.</p>
+<form id="f" novalidate>
+<label for="how">Comment vous répondre ?</label>
+<select id="how">
+<option value="E-mail">E-mail</option>
+<option value="WhatsApp">WhatsApp</option>
+<option value="Telegram">Telegram</option>
+<option value="Instagram">Instagram</option>
+<option value="Autre">Autre</option>
+</select>
+<label for="who" id="whol">Votre adresse e-mail</label>
+<input id="who" type="text" autocomplete="off" required placeholder="vous@exemple.com">
+<label for="msg">Votre message</label>
+<textarea id="msg" required placeholder="Écrivez ici votre remarque…"></textarea>
+<div class="hp"><label>Ne pas remplir <input id="hp" tabindex="-1" autocomplete="off"></label></div>
+<button id="go" type="submit">Envoyer</button>
+<p class="note">Votre message est envoyé à l’équipe SawtVox (contact@sawtvox.com) et ne sert qu’à vous répondre. Rien n’est conservé sur ce site.</p>
+</form>
+<div id="ok" class="ok" hidden>✔ Merci, votre message est parti. Nous vous répondrons par le moyen indiqué.</div>
+<div id="er" class="err" hidden></div>
+</div>
+<script>
+// Si une clé de service de formulaire est renseignée, l'envoi se fait directement ; sinon le message s'ouvre dans l'application de messagerie.
+var KEY="";
+var f=document.getElementById("f"),how=document.getElementById("how"),who=document.getElementById("who"),whol=document.getElementById("whol"),msg=document.getElementById("msg");
+var P={"E-mail":["Votre adresse e-mail","vous@exemple.com"],"WhatsApp":["Votre numéro WhatsApp","+33 6 12 34 56 78"],"Telegram":["Votre identifiant Telegram","@votre_nom"],"Instagram":["Votre nom Instagram","@votre_nom"],"Autre":["Comment vous joindre","Précisez votre moyen de contact"]};
+how.onchange=function(){var p=P[how.value];whol.textContent=p[0];who.placeholder=p[1]};
+function show(id,t){var e=document.getElementById(id);if(t)e.textContent=t;e.hidden=false}
+f.onsubmit=function(ev){ev.preventDefault();
+document.getElementById("er").hidden=true;
+if(document.getElementById("hp").value)return;
+if(!who.value.trim()||msg.value.trim().length<5){show("er","Merci d’indiquer comment vous répondre et d’écrire votre message.");return}
+var subject="Message depuis sawtvox.com",body=msg.value.trim()+"\n\n— Me répondre via "+how.value+" : "+who.value.trim();
+if(!KEY){location.href="mailto:contact@sawtvox.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);show("ok","Votre application de messagerie s’ouvre : envoyez le message pour terminer.");return}
+var b=document.getElementById("go");b.disabled=true;b.textContent="Envoi…";
+fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:subject,from_name:"sawtvox.com",message:body,reply_via:how.value,contact:who.value.trim()})})
+.then(function(r){return r.json()}).then(function(j){if(j.success){f.hidden=true;show("ok")}else throw 0})
+.catch(function(){b.disabled=false;b.textContent="Envoyer";show("er","L’envoi a échoué. Vous pouvez écrire directement à contact@sawtvox.com.")})};
+</script>
+</body></html>
