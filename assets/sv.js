@@ -1,4 +1,3 @@
-try{var __t=localStorage.getItem("sawtvox-theme");if(__t&&__t!=="auto")document.documentElement.setAttribute("data-theme",__t)}catch(e){}
 /* SawtVox : script commun (langue, en-tête, pied de page, session, appels au serveur) */
 (function () {
   var API = "https://throbbing-sea-426f.raspy-cake-405c.workers.dev";
@@ -47,8 +46,20 @@ try{var __t=localStorage.getItem("sawtvox-theme");if(__t&&__t!=="auto")document.
     return '<div class="wrap"><a class="logo" href="/" aria-label="SawtVox"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><g fill="var(--accent)"><rect x="1" y="9" width="3.5" height="6" rx="1.7"/><rect x="7" y="4" width="3.5" height="16" rx="1.7"/><rect x="13" y="0" width="3.5" height="24" rx="1.7"/><rect x="19" y="5" width="3.5" height="14" rx="1.7"/><rect x="25" y="9" width="3.5" height="6" rx="1.7"/></g></svg><span><span class="w">sawt</span><b>vox</b></span></a>' +
       '<div class="right"><nav class="links" aria-label="Navigation">' + nav + '</nav><select id="ui" aria-label="Langue du site / Site language">' + opts + "</select></div></div>";
   }
+  var TH = {"fr": ["Couleurs", "Automatique", "Clair", "Sombre", "Sable", "Forêt"], "en": ["Colours", "Automatic", "Light", "Dark", "Sand", "Forest"], "es": ["Colores", "Automático", "Claro", "Oscuro", "Arena", "Bosque"], "ar": ["الألوان", "تلقائي", "فاتح", "داكن", "رملي", "غابة"], "tr": ["Renkler", "Otomatik", "Açık", "Koyu", "Kum", "Orman"]};
+  var THEMES = ["auto", "light", "dark", "sand", "forest"];
+  function applyTheme(t) {
+    if (THEMES.indexOf(t) < 0) t = "auto";
+    if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+    store("sv-theme", t);
+  }
+  applyTheme(store("sv-theme") || "auto");
+  function themeBox() {
+    var L = TH[SV.lang] || TH.fr, cur = store("sv-theme") || "auto";
+    return '<div class="sv-theme"><label for="svtheme">' + L[0] + '</label><select id="svtheme">' + THEMES.map(function (t, i) { return '<option value="' + t + '"' + (t === cur ? " selected" : "") + ">" + L[i + 1] + "</option>"; }).join("") + "</select></div>";
+  }
   function footer() {
-    return '<div class="wrap"><div data-i="f_note"></div><p style="margin:10px 0 0"><a href="/don" data-i="f_support"></a><a href="/confidentialite" data-i="f_priv"></a><a href="/contact" data-i="nav_contact"></a></p></div>';
+    return '<div class="wrap"><div data-i="f_note"></div><p style="margin:10px 0 0"><a href="/don" data-i="f_support"></a><a href="/confidentialite" data-i="f_priv"></a><a href="/contact" data-i="nav_contact"></a></p>' + themeBox() + "</div>";
   }
 
   SV.render = function () {
@@ -57,6 +68,7 @@ try{var __t=localStorage.getItem("sawtvox-theme");if(__t&&__t!=="auto")document.
     Array.prototype.forEach.call(document.querySelectorAll("[data-h]"), function (e) { e.innerHTML = SV.t(e.getAttribute("data-h")); });   // textes écrits par nous, jamais saisis par l'utilisateur
     Array.prototype.forEach.call(document.querySelectorAll("[data-ph]"), function (e) { e.placeholder = SV.t(e.getAttribute("data-ph")); });
     var ui = document.getElementById("ui"); if (ui) ui.value = SV.lang;
+    var tb = document.querySelector(".sv-theme"); if (tb) { tb.outerHTML = themeBox(); var ts = document.getElementById("svtheme"); if (ts) ts.addEventListener("change", function () { applyTheme(ts.value); }); }
     if (SV.onRender) SV.onRender();
   };
 
