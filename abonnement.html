@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SawtVox · Abonnement</title>
+<meta name="description" content="Abonnement SawtVox : 2,49 € par mois ou 24,99 € par an. Sans publicité. Al-Fatiha et les dix dernières sourates restent gratuites.">
+<link rel="canonical" href="https://sawtvox.com/abonnement">
+<link rel="stylesheet" href="/assets/sv.css">
+</head>
+<body>
+<header class="top" id="site-header"></header>
+<main><div class="wrap narrow">
+<span class="badge" data-i="k"></span>
+<h1 data-i="h1" style="margin-top:12px"></h1>
+<p class="lead" data-i="lead"></p>
+<div class="note" id="invited" hidden style="margin-top:18px" data-i="invited"></div>
+<div class="note err" id="cancel" hidden style="margin-top:18px" data-i="cancel"></div>
+
+<section id="step-login" class="card stack" style="margin-top:24px" hidden>
+  <h2 style="margin:0" data-i="login_t"></h2>
+  <p style="margin:0" data-i="login_p"></p>
+  <label class="t" for="em" data-i="email"></label>
+  <input id="em" type="email" autocomplete="email" inputmode="email" data-ph="email_ph">
+  <button class="btn block" id="send" type="button" data-i="send"></button>
+  <div class="note ok" id="sent" hidden data-i="sent"></div>
+  <div class="note err" id="logerr" hidden data-i="logerr"></div>
+</section>
+
+<section id="step-pay" hidden style="margin-top:24px">
+  <h2 style="margin-top:0" data-i="plan_t"></h2>
+  <div class="plans" role="radiogroup" aria-label="Offre">
+    <label class="plan"><input type="radio" name="plan" value="monthly"><span class="box"><span class="name" data-i="m_n"></span><span class="price">2,49 €<small data-i="per_m"></small></span><span class="sub" data-i="m_s"></span></span></label>
+    <label class="plan"><input type="radio" name="plan" value="yearly" checked><span class="tag" data-i="best"></span><span class="box"><span class="name" data-i="y_n"></span><span class="price">24,99 €<small data-i="per_y"></small></span><span class="sub" data-i="y_s"></span></span></label>
+  </div>
+  <p class="hint" data-i="vat"></p>
+
+  <h2 data-i="inc_t"></h2>
+  <ul class="list">
+    <li data-i="inc1"></li><li data-i="inc2"></li><li data-i="inc3"></li><li data-i="inc4"></li>
+  </ul>
+
+  <h2 data-i="ref_t"></h2>
+  <p data-i="ref_p"></p>
+
+  <h2 data-i="w_t"></h2>
+  <label class="consent"><input type="checkbox" id="waiver"><span data-i="w_txt"></span></label>
+  <p class="hint" data-i="w_hint"></p>
+  <button class="btn block" id="pay" type="button" disabled style="margin-top:16px" data-i="pay"></button>
+  <p class="need" id="need" aria-live="polite"></p>
+  <div class="note err" id="payerr" hidden data-i="payerr"></div>
+  <p class="hint" data-i="methods"></p>
+</section>
+
+<h2 data-i="free_t"></h2>
+<p data-i="free_p"></p></div></main>
+<footer class="foot" id="site-footer"></footer>
+<script src="/assets/sv.js"></script>
+<script>
+SV.init({dict:{
+fr:{k:"Abonnement",h1:"Écoutez tout le Coran, sans publicité",lead:"Un abonnement simple. Il finance les voix, l’hébergement et les nouvelles sourates.",
+invited:"Vous avez été invité par un proche : votre invitation sera prise en compte à votre inscription.",cancel:"Paiement annulé. Rien n’a été débité.",
+login_t:"D’abord, votre compte",login_p:"Entrez votre e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",email:"Votre e-mail",email_ph:"vous@exemple.com",send:"Recevoir mon lien",
+sent:"C’est envoyé. Ouvrez l’e-mail et cliquez sur le lien pour revenir ici. Pensez à regarder les courriers indésirables.",logerr:"L’envoi a échoué. Vérifiez l’adresse et réessayez.",
+plan_t:"Choisissez votre offre",m_n:"Mensuel",per_m:" /mois",m_s:"Sans engagement, vous arrêtez quand vous voulez.",y_n:"Annuel",per_y:" /an",y_s:"Soit environ 2,08 € par mois.",best:"La meilleure valeur",
+vat:"Prix TTC en euros. Le paiement se renouvelle automatiquement jusqu’à ce que vous l’arrêtiez.",
+inc_t:"Ce que vous obtenez",inc1:"Toutes les sourates, en plusieurs voix.",inc2:"L’écoute hors ligne, pendant toute la durée payée.",inc3:"Aucune publicité, jamais.",inc4:"Un rappel avant la fin de votre période, avec un lien pour renouveler en un clic.",
+ref_t:"Parrainage",ref_p:"Si deux personnes invitées par vous prennent l’abonnement annuel, votre propre année est offerte. Votre lien d’invitation se trouve dans « Mon compte ».",
+w_t:"Votre accord avant de payer",w_txt:"Je demande l’accès immédiat au contenu numérique et je reconnais que je perds mon droit de rétractation de 14 jours dès que l’accès est donné.",
+w_hint:"En clair : vous écoutez tout de suite, mais le paiement ne peut plus être annulé pendant les 14 jours habituels. Vous pouvez en revanche arrêter le renouvellement à tout moment.",
+pay:"Payer et écouter",need:"Cochez la case ci-dessus pour continuer.",payerr:"Le paiement n’a pas pu démarrer. Réessayez dans un instant.",
+methods:"Paiement sécurisé par carte, Apple Pay, Google Pay et prélèvement SEPA. Nous ne voyons jamais vos données bancaires.",
+free_t:"Toujours gratuit",free_p:"Al-Fatiha et les dix dernières sourates sont gratuites, sans compte. Al-Kahf est gratuite chaque vendredi, jour exceptionnel."},
+en:{k:"Subscription",h1:"Listen to the whole Quran, ad-free",lead:"One simple subscription. It funds the voices, the hosting and the new surahs.",
+invited:"You were invited by someone: your invitation will be counted when you sign up.",cancel:"Payment cancelled. Nothing was charged.",
+login_t:"First, your account",login_p:"Enter your email. We send you a sign-in link, no password needed.",email:"Your email",email_ph:"you@example.com",send:"Send me the link",
+sent:"Sent. Open the email and click the link to come back here. Check your spam folder too.",logerr:"Sending failed. Check the address and try again.",
+plan_t:"Choose your plan",m_n:"Monthly",per_m:" /month",m_s:"No commitment, stop whenever you like.",y_n:"Yearly",per_y:" /year",y_s:"About €2.08 per month.",best:"Best value",
+vat:"Prices in euros, tax included. Payment renews automatically until you stop it.",
+inc_t:"What you get",inc1:"Every surah, in several voices.",inc2:"Offline listening for the whole paid period.",inc3:"No ads, ever.",inc4:"A reminder before your period ends, with a one-click renewal link.",
+ref_t:"Referral",ref_p:"If two people you invite take the yearly plan, your own year is free. Your invitation link is in “My account”.",
+w_t:"Your agreement before paying",w_txt:"I ask for immediate access to the digital content and I acknowledge that I lose my 14-day right of withdrawal as soon as access is given.",
+w_hint:"In plain words: you listen right away, but the payment can no longer be cancelled during the usual 14 days. You can still stop renewal at any time.",
+pay:"Pay and listen",need:"Tick the box above to continue.",payerr:"Payment could not start. Please try again in a moment.",
+methods:"Secure payment by card, Apple Pay, Google Pay and SEPA debit. We never see your bank details.",
+free_t:"Always free",free_p:"Al-Fatiha and the last ten surahs are free, no account needed. Al-Kahf is free every Friday, an exceptional day."},
+es:{k:"Suscripción",h1:"Escucha todo el Corán, sin publicidad",lead:"Una suscripción sencilla. Financia las voces, el alojamiento y las nuevas suras.",
+invited:"Te invitó alguien cercano: tu invitación se tendrá en cuenta al registrarte.",cancel:"Pago cancelado. No se ha cobrado nada.",
+login_t:"Primero, tu cuenta",login_p:"Escribe tu correo. Te enviamos un enlace de acceso, sin contraseña.",email:"Tu correo",email_ph:"tu@ejemplo.com",send:"Recibir mi enlace",
+sent:"Enviado. Abre el correo y pulsa el enlace para volver aquí. Revisa también el spam.",logerr:"El envío falló. Revisa la dirección e inténtalo de nuevo.",
+plan_t:"Elige tu plan",m_n:"Mensual",per_m:" /mes",m_s:"Sin compromiso, lo dejas cuando quieras.",y_n:"Anual",per_y:" /año",y_s:"Unos 2,08 € al mes.",best:"Mejor valor",
+vat:"Precios en euros, impuestos incluidos. El pago se renueva automáticamente hasta que lo canceles.",
+inc_t:"Qué obtienes",inc1:"Todas las suras, con varias voces.",inc2:"Escucha sin conexión durante todo el periodo pagado.",inc3:"Sin publicidad, nunca.",inc4:"Un aviso antes de que termine tu periodo, con un enlace para renovar en un clic.",
+ref_t:"Invitaciones",ref_p:"Si dos personas que invitas toman el plan anual, tu propio año es gratis. Tu enlace de invitación está en «Mi cuenta».",
+w_t:"Tu acuerdo antes de pagar",w_txt:"Solicito el acceso inmediato al contenido digital y reconozco que pierdo mi derecho de desistimiento de 14 días en cuanto se da el acceso.",
+w_hint:"En claro: escuchas enseguida, pero el pago ya no se puede anular durante los 14 días habituales. Sí puedes detener la renovación en cualquier momento.",
+pay:"Pagar y escuchar",need:"Marca la casilla de arriba para continuar.",payerr:"No se pudo iniciar el pago. Inténtalo de nuevo en un momento.",
+methods:"Pago seguro con tarjeta, Apple Pay, Google Pay y adeudo SEPA. Nunca vemos tus datos bancarios.",
+free_t:"Siempre gratis",free_p:"Al-Fātiha y las diez últimas suras son gratis, sin cuenta. Al-Kahf es gratis cada viernes, un día excepcional."}},
+ready:function(q){
+ var $=function(i){return document.getElementById(i)};
+ if(SV.store("sv-ref"))$("invited").hidden=false;
+ if(q.get("annule"))$("cancel").hidden=false;
+ function sync(){var on=$("waiver").checked;$("pay").disabled=!on;$("need").textContent=on?"":SV.t("need")}
+ SV.onRender=sync;
+ function show(logged){$("step-login").hidden=logged;$("step-pay").hidden=!logged}
+ show(!!SV.session());
+ $("waiver").addEventListener("change",sync);sync();
+ $("send").addEventListener("click",function(){
+  var e=$("em").value.trim();$("logerr").hidden=true;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$("logerr").hidden=false;return}
+  $("send").disabled=true;
+  SV.sendLink(e).then(function(r){$("send").disabled=false;if(r.ok)$("sent").hidden=false;else $("logerr").hidden=false}).catch(function(){$("send").disabled=false;$("logerr").hidden=false});
+ });
+ $("pay").addEventListener("click",function(){
+  if(!$("waiver").checked)return;$("payerr").hidden=true;$("pay").disabled=true;
+  var plan=document.querySelector('input[name=plan]:checked').value;
+  SV.api("/checkout",{method:"POST",body:{plan:plan,waiver:true,ref:SV.store("sv-ref")||""}}).then(function(r){
+   if(r.status===401){SV.session(null);show(false);return}
+   if(r.ok&&r.json&&r.json.url){location.href=r.json.url}else{$("payerr").hidden=false;$("pay").disabled=false}
+  }).catch(function(){$("payerr").hidden=false;$("pay").disabled=false});
+ });
+}});
+</script>
+</body>
+</html>

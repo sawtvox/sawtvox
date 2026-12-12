@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SawtVox · Mon compte</title>
+<meta name="description" content="Votre compte SawtVox : abonnement, date de fin, parrainage.">
+<link rel="canonical" href="https://sawtvox.com/compte">
+<link rel="stylesheet" href="/assets/sv.css">
+</head>
+<body>
+<header class="top" id="site-header"></header>
+<main><div class="wrap narrow">
+<h1 data-i="h1"></h1>
+<div class="note err" id="bad" hidden style="margin-top:18px" data-i="bad"></div>
+<div class="note ok" id="paid" hidden style="margin-top:18px" data-i="paid"></div>
+
+<section id="out" class="card stack" style="margin-top:24px" hidden>
+  <p style="margin:0" data-i="out_p"></p>
+  <label class="t" for="em" data-i="email"></label>
+  <input id="em" type="email" autocomplete="email" inputmode="email">
+  <button class="btn block" id="send" type="button" data-i="send"></button>
+  <div class="note ok" id="sent" hidden data-i="sent"></div>
+  <div class="note err" id="logerr" hidden data-i="logerr"></div>
+</section>
+
+<section id="inn" hidden style="margin-top:24px" class="stack">
+  <div class="card">
+    <div class="kv"><span data-i="who"></span><b id="mail"></b></div>
+    <div class="kv"><span data-i="state"></span><b id="state"></b></div>
+    <div class="kv" id="untilrow"><span id="untill"></span><b id="until"></b></div>
+  </div>
+  <div class="note" id="soon" hidden></div>
+  <div class="grid2">
+    <a class="btn" id="sub" href="/abonnement" data-i="sub"></a>
+    <button class="btn alt" id="manage" type="button" data-i="manage"></button>
+  </div>
+  <div class="note err" id="manerr" hidden data-i="manerr"></div>
+  <p class="hint" data-i="manage_h"></p>
+
+  <div class="card stack">
+    <h2 style="margin:0" data-i="ref_t"></h2>
+    <p style="margin:0" data-i="ref_p"></p>
+    <div class="code" id="code"></div>
+    <button class="btn alt" id="copy" type="button" data-i="copy"></button>
+    <p class="hint" id="prog"></p>
+  </div>
+  <p><button class="btn alt" id="logout" type="button" data-i="logout"></button></p>
+  <p class="hint"><span data-i="del_p"></span> <a href="/contact?sujet=other">contact</a></p>
+</section></div></main>
+<footer class="foot" id="site-footer"></footer>
+<script src="/assets/sv.js"></script>
+<script>
+SV.init({dict:{
+fr:{h1:"Mon compte",bad:"Ce lien n’est plus valable. Demandez-en un nouveau.",paid:"Merci, votre paiement est reçu. L’accès s’active en quelques secondes.",
+out_p:"Entrez votre e-mail pour recevoir un lien de connexion, sans mot de passe.",email:"Votre e-mail",send:"Recevoir mon lien",sent:"C’est envoyé. Ouvrez l’e-mail et cliquez sur le lien.",logerr:"L’envoi a échoué. Vérifiez l’adresse.",
+who:"Compte",state:"Abonnement",s_on:"Actif",s_off:"Aucun abonnement",s_end:"Se termine",u_on:"Accès jusqu’au",u_end:"Accès jusqu’au",
+soon:"Votre accès s’arrête dans {n} jour(s). Voulez-vous renouveler ?",sub:"S’abonner ou renouveler",manage:"Gérer mon abonnement",manerr:"Aucun abonnement à gérer pour le moment.",manage_h:"Vous pouvez y changer de carte, arrêter le renouvellement et voir vos factures.",
+ref_t:"Parrainage",ref_p:"Invitez des proches avec votre code. Quand deux personnes invitées prennent l’abonnement annuel, votre année est offerte.",copy:"Copier mon lien d’invitation",copied:"Lien copié",prog:"Invités qui ont pris l’annuel : {p} sur {n}. Années offertes : {r}.",
+logout:"Me déconnecter",del_p:"Pour supprimer votre compte et vos données, écrivez-nous :"},
+en:{h1:"My account",bad:"This link is no longer valid. Ask for a new one.",paid:"Thank you, your payment is received. Access turns on in a few seconds.",
+out_p:"Enter your email to get a sign-in link, no password.",email:"Your email",send:"Send me the link",sent:"Sent. Open the email and click the link.",logerr:"Sending failed. Check the address.",
+who:"Account",state:"Subscription",s_on:"Active",s_off:"No subscription",s_end:"Ending",u_on:"Access until",u_end:"Access until",
+soon:"Your access stops in {n} day(s). Do you want to renew?",sub:"Subscribe or renew",manage:"Manage my subscription",manerr:"No subscription to manage yet.",manage_h:"There you can change card, stop renewal and see invoices.",
+ref_t:"Referral",ref_p:"Invite people with your code. When two invited people take the yearly plan, your year is free.",copy:"Copy my invitation link",copied:"Link copied",prog:"Invitees on the yearly plan: {p} of {n}. Free years earned: {r}.",
+logout:"Sign out",del_p:"To delete your account and data, write to us:"},
+es:{h1:"Mi cuenta",bad:"Este enlace ya no es válido. Pide uno nuevo.",paid:"Gracias, tu pago está recibido. El acceso se activa en unos segundos.",
+out_p:"Escribe tu correo para recibir un enlace de acceso, sin contraseña.",email:"Tu correo",send:"Recibir mi enlace",sent:"Enviado. Abre el correo y pulsa el enlace.",logerr:"El envío falló. Revisa la dirección.",
+who:"Cuenta",state:"Suscripción",s_on:"Activa",s_off:"Sin suscripción",s_end:"Terminando",u_on:"Acceso hasta el",u_end:"Acceso hasta el",
+soon:"Tu acceso termina en {n} día(s). ¿Quieres renovar?",sub:"Suscribirse o renovar",manage:"Gestionar mi suscripción",manerr:"Todavía no hay suscripción que gestionar.",manage_h:"Ahí puedes cambiar de tarjeta, detener la renovación y ver las facturas.",
+ref_t:"Invitaciones",ref_p:"Invita a tus allegados con tu código. Cuando dos invitados toman el plan anual, tu año es gratis.",copy:"Copiar mi enlace de invitación",copied:"Enlace copiado",prog:"Invitados con plan anual: {p} de {n}. Años regalados: {r}.",
+logout:"Cerrar sesión",del_p:"Para borrar tu cuenta y tus datos, escríbenos:"}},
+ready:function(q){
+ var $=function(i){return document.getElementById(i)},me=null;
+ function fill(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+ function paint(){
+  if(!me)return;var e=me.entitlement||{},now=Date.now()/1000;
+  $("mail").textContent=me.email;
+  var on=e.active||e.until>now;
+  $("state").textContent=on?(e.willEnd?SV.t("s_end"):SV.t("s_on")):SV.t("s_off");
+  $("untilrow").hidden=!e.until;if(e.until){$("untill").textContent=SV.t(e.willEnd?"u_end":"u_on");$("until").textContent=SV.fmtDate(e.until)}
+  var d=e.until?Math.ceil((e.until-now)/86400):0;
+  if(on&&e.willEnd&&d>0&&d<=7){$("soon").textContent=fill(SV.t("soon"),{n:d});$("soon").hidden=false}else $("soon").hidden=true;
+  var link="https://sawtvox.com/abonnement?ref="+encodeURIComponent(me.refCode);
+  $("code").textContent=me.refCode;$("copy").dataset.link=link;
+  var r=me.referral||{pending:0,rewarded:0,needed:2};
+  $("prog").textContent=fill(SV.t("prog"),{p:r.pending,n:r.needed,r:r.rewarded});
+ }
+ SV.onRender=paint;
+ function load(){
+  if(!SV.session()){$("out").hidden=false;return}
+  SV.api("/me").then(function(r){
+   if(r.status===401){SV.session(null);$("out").hidden=false;return}
+   me=r.json;$("inn").hidden=false;paint();
+  }).catch(function(){$("out").hidden=false});
+ }
+ if(q.get("paiement")==="ok")$("paid").hidden=false;
+ SV.consumeLogin().then(function(ok){if(ok===false)$("bad").hidden=false;load()});
+ $("send").addEventListener("click",function(){
+  var e=$("em").value.trim();$("logerr").hidden=true;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$("logerr").hidden=false;return}
+  $("send").disabled=true;
+  SV.sendLink(e).then(function(r){$("send").disabled=false;if(r.ok)$("sent").hidden=false;else $("logerr").hidden=false}).catch(function(){$("send").disabled=false;$("logerr").hidden=false});
+ });
+ $("manage").addEventListener("click",function(){
+  $("manerr").hidden=true;
+  SV.api("/portal",{method:"POST"}).then(function(r){if(r.ok&&r.json&&r.json.url)location.href=r.json.url;else $("manerr").hidden=false}).catch(function(){$("manerr").hidden=false});
+ });
+ $("copy").addEventListener("click",function(){
+  var l=this.dataset.link,b=this;
+  (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){var t=b.textContent;b.textContent=SV.t("copied");setTimeout(function(){b.textContent=SV.t("copy")},1800)}).catch(function(){prompt("",l)});
+ });
+ $("logout").addEventListener("click",function(){SV.session(null);location.href="/"});
+}});
+</script>
+</body>
+</html>

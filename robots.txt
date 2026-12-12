@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /don
 Disallow: /avis
+Disallow: /admin
 Sitemap: https://sawtvox.com/sitemap.xml

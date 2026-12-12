@@ -3,69 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SawtVox · Nous écrire</title>
-<meta name="description" content="Écrire à SawtVox : une remarque, une correction, une suggestion. Indiquez comment vous répondre (e-mail, WhatsApp ou autre) et votre message.">
+<title>SawtVox · Contact</title>
+<meta name="description" content="Écrivez à SawtVox : problème, erreur, abonnement, proposition ou soutien.">
 <link rel="canonical" href="https://sawtvox.com/contact">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0f1820;--surface:#16222c;--ink:#e8eef2;--muted:#9bacb8;--line:#27384a;--accent:#5cc0d0;--gold:#d4af5a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(#0b1a20,#16262e);min-height:100vh;color:var(--ink);font:16px/1.5 Manrope,'Segoe UI',system-ui,sans-serif}
-.wrap{max-width:520px;margin:0 auto;padding:32px 18px 48px}
-a{color:var(--accent)}
-h1{font:700 26px Sora,system-ui,sans-serif;margin:0 0 6px}
-p.sub{color:var(--muted);margin:0 0 22px;font-size:15px}
-label{display:block;font-weight:700;margin:16px 0 6px;font-size:15px}
-select,input,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:16px Manrope,system-ui,sans-serif}
-textarea{min-height:160px;resize:vertical}
-button{margin-top:20px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--accent);color:#0b1a20;font:700 17px Sora,system-ui,sans-serif;cursor:pointer}
-button[disabled]{opacity:.6}
-.note{color:var(--muted);font-size:13px;margin-top:14px}
-.ok{background:#14342b;border:1px solid #2c6b57;border-radius:12px;padding:16px;margin-top:18px}
-.err{background:#3a1e22;border:1px solid #7a3a42;border-radius:12px;padding:16px;margin-top:18px}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-[hidden]{display:none!important}
-</style>
+<link rel="stylesheet" href="/assets/sv.css">
 </head>
-<body><div class="wrap">
-<p><a href="/">← SawtVox</a></p>
-<h1>Nous écrire</h1>
-<p class="sub">Une remarque, une correction, une suggestion ? Dites-nous comment vous répondre et écrivez votre message.</p>
-<form id="f" novalidate>
-<label for="how">Comment vous répondre ?</label>
-<select id="how">
-<option value="E-mail">E-mail</option>
-<option value="WhatsApp">WhatsApp</option>
-<option value="Telegram">Telegram</option>
-<option value="Instagram">Instagram</option>
-<option value="Autre">Autre</option>
-</select>
-<label for="who" id="whol">Votre adresse e-mail</label>
-<input id="who" type="text" autocomplete="off" required placeholder="vous@exemple.com">
-<label for="msg">Votre message</label>
-<textarea id="msg" required placeholder="Écrivez ici votre remarque…"></textarea>
-<div class="hp"><label>Ne pas remplir <input id="hp" tabindex="-1" autocomplete="off"></label></div>
-<button id="go" type="submit">Envoyer</button>
-<p class="note">Votre message est envoyé à l’équipe SawtVox (contact@sawtvox.com) et ne sert qu’à vous répondre. Rien n’est conservé sur ce site.</p>
+<body>
+<header class="top" id="site-header"></header>
+<main><div class="wrap narrow">
+<h1 data-i="h1"></h1>
+<p class="lead" data-i="lead"></p>
+<form id="f" class="card" style="margin-top:24px" novalidate>
+  <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+  <fieldset class="chips" style="margin:0"><legend class="t" style="padding:0;margin-top:0" data-i="why"></legend>
+    <label class="chip"><input type="radio" name="why" value="app"><span data-i="r_app"></span></label>
+    <label class="chip"><input type="radio" name="why" value="err"><span data-i="r_err"></span></label>
+    <label class="chip"><input type="radio" name="why" value="pay"><span data-i="r_pay"></span></label>
+    <label class="chip"><input type="radio" name="why" value="idea"><span data-i="r_idea"></span></label>
+    <label class="chip"><input type="radio" name="why" value="help"><span data-i="r_help"></span></label>
+    <label class="chip"><input type="radio" name="why" value="other"><span data-i="r_other"></span></label>
+  </fieldset>
+
+  <label class="t" for="how" data-i="how"></label>
+  <select id="how"><option value="E-mail">E-mail</option><option value="WhatsApp">WhatsApp</option><option value="Telegram">Telegram</option><option value="Instagram">Instagram</option></select>
+  <label class="t" for="who" id="whol" data-i="who_email"></label>
+  <input id="who" type="text" autocomplete="off" aria-required="true">
+
+  <label class="t" for="msg" data-i="msg"></label>
+  <textarea id="msg" aria-required="true"></textarea>
+
+  <button class="btn block" id="go" type="submit" disabled style="margin-top:18px" data-i="send"></button>
+  <p class="need" id="need" aria-live="polite"></p>
+  <div class="note err" id="er" hidden data-i="er"></div>
 </form>
-<div id="ok" class="ok" hidden>✔ Merci, votre message est parti. Nous vous répondrons par le moyen indiqué.</div>
-<div id="er" class="err" hidden></div>
-</div>
+<div class="note ok" id="ok" hidden style="margin-top:24px" data-i="ok"></div>
+<p class="hint" data-i="direct"></p></div></main>
+<footer class="foot" id="site-footer"></footer>
+<script src="/assets/sv.js"></script>
 <script>
-// Si une clé de service de formulaire est renseignée, l'envoi se fait directement ; sinon le message s'ouvre dans l'application de messagerie.
-var KEY="5d18e0cd-0a38-4c97-a3a1-e2332668f6a7";
-var f=document.getElementById("f"),how=document.getElementById("how"),who=document.getElementById("who"),whol=document.getElementById("whol"),msg=document.getElementById("msg");
-var P={"E-mail":["Votre adresse e-mail","vous@exemple.com"],"WhatsApp":["Votre numéro WhatsApp","+33 6 12 34 56 78"],"Telegram":["Votre identifiant Telegram","@votre_nom"],"Instagram":["Votre nom Instagram","@votre_nom"],"Autre":["Comment vous joindre","Précisez votre moyen de contact"]};
-how.onchange=function(){var p=P[how.value];whol.textContent=p[0];who.placeholder=p[1]};
-function show(id,t){var e=document.getElementById(id);if(t)e.textContent=t;e.hidden=false}
-f.onsubmit=function(ev){ev.preventDefault();
-document.getElementById("er").hidden=true;
-if(document.getElementById("hp").value)return;
-if(!who.value.trim()||msg.value.trim().length<5){show("er","Merci d’indiquer comment vous répondre et d’écrire votre message.");return}
-var subject="Message depuis sawtvox.com",body=msg.value.trim()+"\n\n— Me répondre via "+how.value+" : "+who.value.trim();
-if(!KEY){location.href="mailto:contact@sawtvox.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);show("ok","Votre application de messagerie s’ouvre : envoyez le message pour terminer.");return}
-var b=document.getElementById("go");b.disabled=true;b.textContent="Envoi…";
-fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:subject,from_name:"sawtvox.com",message:body,reply_via:how.value,contact:who.value.trim()})})
-.then(function(r){return r.json()}).then(function(j){if(j.success){f.hidden=true;show("ok")}else throw 0})
-.catch(function(){b.disabled=false;b.textContent="Envoyer";show("er","L’envoi a échoué. Vous pouvez écrire directement à contact@sawtvox.com.")})};
+SV.init({dict:{
+fr:{h1:"Nous écrire",lead:"Choisissez la raison de votre message, puis dites-nous comment vous répondre.",why:"Votre message concerne :",
+r_app:"🐞 Un problème dans l’application",r_err:"✍️ Une erreur dans un texte ou une voix",r_pay:"💳 Mon abonnement ou un paiement",r_idea:"💡 Une proposition",r_help:"🤝 Soutenir SawtVox",r_other:"💬 Autre chose",
+how:"Comment vous répondre ?",who_email:"Votre adresse e-mail",who_whatsapp:"Votre numéro WhatsApp",who_telegram:"Votre identifiant Telegram",who_instagram:"Votre nom Instagram",msg:"Votre message",send:"Envoyer",
+n_why:"Choisissez une raison.",n_who:"Indiquez comment vous répondre.",n_msg:"Écrivez votre message.",
+ok:"Merci, votre message est envoyé. Nous vous répondons dès que possible.",er:"L’envoi a échoué. Vous pouvez écrire directement à contact@sawtvox.com.",direct:"Vous préférez écrire directement ? contact@sawtvox.com"},
+en:{h1:"Write to us",lead:"Pick the reason for your message, then tell us how to reply.",why:"Your message is about:",
+r_app:"🐞 A problem in the app",r_err:"✍️ A mistake in a text or a voice",r_pay:"💳 My subscription or a payment",r_idea:"💡 A suggestion",r_help:"🤝 Supporting SawtVox",r_other:"💬 Something else",
+how:"How should we reply?",who_email:"Your email address",who_whatsapp:"Your WhatsApp number",who_telegram:"Your Telegram username",who_instagram:"Your Instagram name",msg:"Your message",send:"Send",
+n_why:"Pick a reason.",n_who:"Tell us how to reply.",n_msg:"Write your message.",
+ok:"Thank you, your message is sent. We will reply as soon as possible.",er:"Sending failed. You can write directly to contact@sawtvox.com.",direct:"Prefer to write directly? contact@sawtvox.com"},
+es:{h1:"Escríbenos",lead:"Elige el motivo de tu mensaje y dinos cómo responderte.",why:"Tu mensaje trata sobre:",
+r_app:"🐞 Un problema en la aplicación",r_err:"✍️ Un error en un texto o una voz",r_pay:"💳 Mi suscripción o un pago",r_idea:"💡 Una propuesta",r_help:"🤝 Apoyar SawtVox",r_other:"💬 Otra cosa",
+how:"¿Cómo te respondemos?",who_email:"Tu correo electrónico",who_whatsapp:"Tu número de WhatsApp",who_telegram:"Tu usuario de Telegram",who_instagram:"Tu nombre de Instagram",msg:"Tu mensaje",send:"Enviar",
+n_why:"Elige un motivo.",n_who:"Dinos cómo responderte.",n_msg:"Escribe tu mensaje.",
+ok:"Gracias, tu mensaje está enviado. Responderemos lo antes posible.",er:"El envío falló. Puedes escribir directamente a contact@sawtvox.com.",direct:"¿Prefieres escribir directamente? contact@sawtvox.com"}},
+ready:function(q){
+ var KEY="5d18e0cd-0a38-4c97-a3a1-e2332668f6a7";
+ var $=function(i){return document.getElementById(i)},f=$("f"),how=$("how"),who=$("who"),msg=$("msg"),go=$("go");
+ var PH={"E-mail":["who_email","vous@exemple.com"],"WhatsApp":["who_whatsapp","+33 6 12 34 56 78"],"Telegram":["who_telegram","@nom"],"Instagram":["who_instagram","@nom"]};
+ function why(){var c=document.querySelector('input[name=why]:checked');return c?c.parentNode.querySelector("span").textContent:""}
+ function check(){
+  var m=!why()?"n_why":(!who.value.trim()?"n_who":(msg.value.trim().length<5?"n_msg":""));
+  go.disabled=!!m;$("need").textContent=m?SV.t(m):"";return !m;
+ }
+ function lab(){$("whol").textContent=SV.t(PH[how.value][0]);who.placeholder=PH[how.value][1]}
+ SV.onRender=function(){lab();check()};
+ var pre=q.get("sujet");if(pre){var r=document.querySelector('input[name=why][value='+pre.replace(/[^a-z]/g,"")+']');if(r)r.checked=true}
+ how.addEventListener("change",function(){lab();check()});
+ Array.prototype.forEach.call(document.querySelectorAll("input[name=why]"),function(r){r.addEventListener("change",check)});
+ who.addEventListener("input",check);msg.addEventListener("input",check);lab();check();
+ function show(id){$(id).hidden=false}
+ f.addEventListener("submit",function(ev){ev.preventDefault();$("er").hidden=true;
+  if($("hp").value)return;if(!check())return;
+  var subject="[sawtvox.com] "+why(),body=msg.value.trim()+"\n\n— Motif : "+why()+"\n— Me répondre via "+how.value+" : "+who.value.trim();
+  go.disabled=true;
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:subject,from_name:"sawtvox.com",message:body,reply_via:how.value,contact:who.value.trim()})})
+  .then(function(r){return r.json()}).then(function(j){if(j.success){f.hidden=true;show("ok")}else throw 0})
+  .catch(function(){go.disabled=false;show("er")});
+ });
+}});
 </script>
-</body></html>
+</body>
+</html>

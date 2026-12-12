@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SawtVox · Admin</title>
+<link rel="stylesheet" href="/assets/sv.css">
+</head>
+<body>
+<main><div class="wrap narrow">
+<h1>Admin SawtVox</h1>
+<p>Offrir un accès gratuit à un compte. Page réservée à Willy.</p>
+
+<section class="card stack" id="login" style="margin-top:18px">
+  <label class="t" for="key">Clé admin</label>
+  <input id="key" type="password" autocomplete="off" placeholder="Tape ta clé admin">
+  <button class="btn block" id="enter" type="button">Entrer</button>
+  <div class="note err" id="loginerr" hidden>Clé refusée.</div>
+</section>
+
+<section id="panel" hidden>
+  <div class="card stack" style="margin-top:18px">
+    <h2 style="margin:0">Offrir un accès</h2>
+    <label class="t" for="em">E-mail de la personne</label>
+    <input id="em" type="email" inputmode="email" autocomplete="off">
+    <label class="t" for="dur">Durée</label>
+    <select id="dur">
+      <option value="30">1 mois (30 jours)</option>
+      <option value="90">3 mois (90 jours)</option>
+      <option value="180">6 mois (180 jours)</option>
+      <option value="365" selected>1 an (365 jours)</option>
+      <option value="3650">10 ans</option>
+    </select>
+    <button class="btn block" id="give" type="button">Offrir</button>
+    <div class="note ok" id="ok" hidden></div>
+    <div class="note err" id="err" hidden></div>
+  </div>
+
+  <div class="card stack" style="margin-top:18px">
+    <h2 style="margin:0">Accès offerts en cours</h2>
+    <div id="list">Chargement…</div>
+  </div>
+</section>
+</div></main>
+<script>
+(function () {
+  var API = "https://throbbing-sea-426f.raspy-cake-405c.workers.dev", key = "";
+  var $ = function (i) { return document.getElementById(i); };
+  function api(path, body) {
+    return fetch(API + path, {
+      method: body ? "POST" : "GET",
+      headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); });
+  }
+  function fmt(t) { return new Date(t * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+  function load() {
+    api("/admin/list").then(function (r) {
+      var box = $("list"); box.textContent = "";
+      if (r.s !== 200) { box.textContent = "Erreur de chargement."; return; }
+      if (!r.j.grants.length) { box.textContent = "Aucun accès offert pour le moment."; return; }
+      r.j.grants.forEach(function (g) {
+        var row = document.createElement("div");
+        row.style.cssText = "display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(128,128,128,.25)";
+        var txt = document.createElement("span");
+        txt.textContent = g.email + " — jusqu'au " + fmt(g.period_end);
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn"; b.textContent = "Retirer";
+        b.onclick = function () {
+          if (!confirm("Retirer l'accès offert à " + g.email + " ?")) return;
+          api("/admin/revoke", { id: g.id }).then(load);
+        };
+        row.appendChild(txt); row.appendChild(b); box.appendChild(row);
+      });
+    });
+  }
+  $("enter").onclick = function () {
+    key = $("key").value.trim(); $("loginerr").hidden = true;
+    api("/admin/list").then(function (r) {
+      if (r.s === 200) { $("login").hidden = true; $("panel").hidden = false; load(); }
+      else { key = ""; $("loginerr").hidden = false; }
+    });
+  };
+  $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") $("enter").click(); });
+  $("give").onclick = function () {
+    $("ok").hidden = true; $("err").hidden = true;
+    var email = $("em").value.trim(), days = Number($("dur").value);
+    api("/admin/grant", { email: email, days: days }).then(function (r) {
+      if (r.s === 200) {
+        $("ok").textContent = "Accès offert à " + r.j.email + " jusqu'au " + fmt(r.j.until) + ". La personne se connecte avec cet e-mail sur sawtvox.com/compte.";
+        $("ok").hidden = false; $("em").value = ""; load();
+      } else {
+        $("err").textContent = r.j.error === "bad_email" ? "E-mail invalide." : "Impossible d'offrir l'accès (" + (r.j.error || r.s) + ").";
+        $("err").hidden = false;
+      }
+    });
+  };
+})();
+</script>
+</body>
+</html>

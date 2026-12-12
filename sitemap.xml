@@ -4,4 +4,6 @@
 <url><loc>https://sawtvox.com/liens</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://sawtvox.com/confidentialite</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 <url><loc>https://sawtvox.com/contact</loc></url>
+  <url><loc>https://sawtvox.com/abonnement</loc></url>
+  <url><loc>https://sawtvox.com/qui-sommes-nous</loc></url>
 </urlset>
