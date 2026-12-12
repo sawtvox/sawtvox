@@ -1,3 +1,4 @@
+try{var __t=localStorage.getItem("sawtvox-theme");if(__t&&__t!=="auto")document.documentElement.setAttribute("data-theme",__t)}catch(e){}
 /* SawtVox : script commun (langue, en-tête, pied de page, session, appels au serveur) */
 (function () {
   var API = "https://throbbing-sea-426f.raspy-cake-405c.workers.dev";
