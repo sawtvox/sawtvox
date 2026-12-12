@@ -46,7 +46,17 @@
     <p class="hint" id="prog"></p>
   </div>
   <p><button class="btn alt" id="logout" type="button" data-i="logout"></button></p>
-  <p class="hint"><span data-i="del_p"></span> <a href="/contact?sujet=other">contact</a></p>
+  <div class="card stack">
+    <p class="hint" style="margin:0" data-i="del_p"></p>
+    <button class="btn alt" id="del" type="button" data-i="del"></button>
+    <div class="note err" id="delc" hidden>
+      <p style="margin:0 0 10px" data-i="del_c"></p>
+      <button class="btn" id="delyes" type="button" data-i="del_yes"></button>
+      <button class="btn alt" id="delno" type="button" data-i="del_no"></button>
+    </div>
+    <div class="note err" id="delcancel" hidden data-i="del_cancel"></div>
+    <div class="note err" id="delerr" hidden data-i="del_err"></div>
+  </div>
 </section></div></main>
 <footer class="foot" id="site-footer"></footer>
 <script src="/assets/sv.js"></script>
@@ -57,19 +67,19 @@ out_p:"Entrez votre e-mail pour recevoir un lien de connexion, sans mot de passe
 who:"Compte",state:"Abonnement",s_on:"Actif",s_off:"Aucun abonnement",s_end:"Se termine",u_on:"Accès jusqu’au",u_end:"Accès jusqu’au",
 soon:"Votre accès s’arrête dans {n} jour(s). Voulez-vous renouveler ?",sub:"S’abonner ou renouveler",manage:"Gérer mon abonnement",manerr:"Aucun abonnement à gérer pour le moment.",manage_h:"Vous pouvez y changer de carte, arrêter le renouvellement et voir vos factures.",
 ref_t:"Parrainage",ref_p:"Invitez des proches avec votre code. Quand deux personnes invitées prennent l’abonnement annuel, votre année est offerte.",copy:"Copier mon lien d’invitation",copied:"Lien copié",prog:"Invités qui ont pris l’annuel : {p} sur {n}. Années offertes : {r}.",
-logout:"Me déconnecter",del_p:"Pour supprimer votre compte et vos données, écrivez-nous :"},
+logout:"Me déconnecter",del_p:"Supprimer mon compte et mes données : c’est définitif.",del:"Supprimer mon compte",del_c:"Votre compte et vos données seront effacés. Cette action est définitive. Continuer ?",del_yes:"Oui, supprimer",del_no:"Annuler",del_cancel:"Votre abonnement se renouvelle encore. Arrêtez d’abord le renouvellement avec « Gérer mon abonnement », puis revenez ici.",del_err:"La suppression a échoué. Réessayez ou écrivez-nous."},
 en:{h1:"My account",bad:"This link is no longer valid. Ask for a new one.",paid:"Thank you, your payment is received. Access turns on in a few seconds.",
 out_p:"Enter your email to get a sign-in link, no password.",email:"Your email",send:"Send me the link",sent:"Sent. Open the email and click the link.",logerr:"Sending failed. Check the address.",
 who:"Account",state:"Subscription",s_on:"Active",s_off:"No subscription",s_end:"Ending",u_on:"Access until",u_end:"Access until",
 soon:"Your access stops in {n} day(s). Do you want to renew?",sub:"Subscribe or renew",manage:"Manage my subscription",manerr:"No subscription to manage yet.",manage_h:"There you can change card, stop renewal and see invoices.",
 ref_t:"Referral",ref_p:"Invite people with your code. When two invited people take the yearly plan, your year is free.",copy:"Copy my invitation link",copied:"Link copied",prog:"Invitees on the yearly plan: {p} of {n}. Free years earned: {r}.",
-logout:"Sign out",del_p:"To delete your account and data, write to us:"},
+logout:"Sign out",del_p:"Delete my account and data: this is permanent.",del:"Delete my account",del_c:"Your account and data will be erased. This cannot be undone. Continue?",del_yes:"Yes, delete",del_no:"Cancel",del_cancel:"Your subscription still renews. First stop renewal with “Manage my subscription”, then come back here.",del_err:"Deletion failed. Try again or write to us."},
 es:{h1:"Mi cuenta",bad:"Este enlace ya no es válido. Pide uno nuevo.",paid:"Gracias, tu pago está recibido. El acceso se activa en unos segundos.",
 out_p:"Escribe tu correo para recibir un enlace de acceso, sin contraseña.",email:"Tu correo",send:"Recibir mi enlace",sent:"Enviado. Abre el correo y pulsa el enlace.",logerr:"El envío falló. Revisa la dirección.",
 who:"Cuenta",state:"Suscripción",s_on:"Activa",s_off:"Sin suscripción",s_end:"Terminando",u_on:"Acceso hasta el",u_end:"Acceso hasta el",
 soon:"Tu acceso termina en {n} día(s). ¿Quieres renovar?",sub:"Suscribirse o renovar",manage:"Gestionar mi suscripción",manerr:"Todavía no hay suscripción que gestionar.",manage_h:"Ahí puedes cambiar de tarjeta, detener la renovación y ver las facturas.",
 ref_t:"Invitaciones",ref_p:"Invita a tus allegados con tu código. Cuando dos invitados toman el plan anual, tu año es gratis.",copy:"Copiar mi enlace de invitación",copied:"Enlace copiado",prog:"Invitados con plan anual: {p} de {n}. Años regalados: {r}.",
-logout:"Cerrar sesión",del_p:"Para borrar tu cuenta y tus datos, escríbenos:"}},
+logout:"Cerrar sesión",del_p:"Borrar mi cuenta y mis datos: es definitivo.",del:"Borrar mi cuenta",del_c:"Tu cuenta y tus datos se borrarán. No se puede deshacer. ¿Continuar?",del_yes:"Sí, borrar",del_no:"Cancelar",del_cancel:"Tu suscripción aún se renueva. Primero detén la renovación con «Gestionar mi suscripción» y vuelve aquí.",del_err:"El borrado falló. Inténtalo de nuevo o escríbenos."}},
 ready:function(q){
  var $=function(i){return document.getElementById(i)},me=null;
  function fill(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
@@ -109,6 +119,17 @@ ready:function(q){
  $("copy").addEventListener("click",function(){
   var l=this.dataset.link,b=this;
   (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){var t=b.textContent;b.textContent=SV.t("copied");setTimeout(function(){b.textContent=SV.t("copy")},1800)}).catch(function(){prompt("",l)});
+ });
+ $("del").addEventListener("click",function(){$("delc").hidden=false;$("delcancel").hidden=true;$("delerr").hidden=true});
+ $("delno").addEventListener("click",function(){$("delc").hidden=true});
+ $("delyes").addEventListener("click",function(){
+  var b=this;b.disabled=true;$("delerr").hidden=true;$("delcancel").hidden=true;
+  SV.api("/me/delete",{method:"POST",body:{confirm:true}}).then(function(r){
+   b.disabled=false;
+   if(r.ok){SV.session(null);location.href="/?compte=supprime";return}
+   $("delc").hidden=true;
+   if(r.status===409)$("delcancel").hidden=false;else $("delerr").hidden=false;
+  }).catch(function(){b.disabled=false;$("delc").hidden=true;$("delerr").hidden=false});
  });
  $("logout").addEventListener("click",function(){SV.session(null);location.href="/"});
 }});
