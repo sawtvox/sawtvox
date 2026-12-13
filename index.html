@@ -714,6 +714,8 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
   /* lien de connexion reçu par e-mail : ouvert par l'app (lien Android) ou dans le navigateur */
   (function(){
     var q=new URLSearchParams(location.search),t=q.get("login");if(t){consume(t);try{history.replaceState(null,"",location.pathname)}catch(e){}}
+    /* lien partagé sawtvox.com/ecouter?surah=36 : affiche la sourate */
+    var sq=q.get("surah");if(sq)SOURATES.forEach(function(x,i){if(String(x[0])===sq){load(i,false);setTimeout(function(){$("ecouter").scrollIntoView()},0)}});
     var A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;
     if(A&&A.addListener)A.addListener("appUrlOpen",function(ev){
       try{var u=new URL(ev.url);var lt=u.searchParams.get("login");if(lt)consume(lt);var s=u.searchParams.get("surah");if(s){var idx=-1;SOURATES.forEach(function(x,i){if(String(x[0])===s)idx=i});if(idx>=0)load(idx,u.searchParams.get("autoplay")==="1")}}catch(e){}
