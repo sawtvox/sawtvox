@@ -225,6 +225,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
 <footer><div class="wrap"><div data-i="footer"></div><p style="margin:10px 0 0"><a href="/don" style="color:var(--accent);font-weight:700">♥ Soutenir SawtVox</a> · <a href="https://ko-fi.com/sawtvox" style="color:var(--accent)">Ko-fi</a> · <a href="https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw" style="color:var(--accent)">YouTube</a> · <a href="https://www.facebook.com/profile.php?id=61597533320427" style="color:var(--accent)">Facebook</a> · <a href="https://www.instagram.com/sawtvox/" style="color:var(--accent)">Instagram</a> · <a href="/contact" style="color:var(--accent)">E-mail</a> · <a href="/confidentialite" style="color:var(--accent)">Confidentialité</a></p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="/assets/parties.js"></script>
 <script>
 (function(){
   /* ===== Textes de l'interface, par langue ===== */
@@ -457,7 +458,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
   function mark(){Array.prototype.forEach.call(document.querySelectorAll("#list button"),function(b){b.setAttribute("aria-current",String(current!==null&&+b.getAttribute("data-i2")===current))})}
   function renderNow(){
     if(current===null){$("nowTitle").textContent=tt("now_t");$("nowSub").textContent=tt("now_s");return}
-    var s=SOURATES[current];$("nowTitle").textContent=tt("surah")+" "+s[0]+" · "+s[1];$("nowSub").textContent=subtitle(s)+" · "+mmss(s[5]);
+    var s=SOURATES[current];$("nowTitle").textContent=tt("surah")+" "+s[0]+" · "+s[1];$("nowSub").textContent=subtitle(s)+" · "+mmss(s[5]);if(window.__svParts)window.__svParts(s[0]);
   }
   function renderNotice(){
     notice.hidden=!noticeState;
@@ -511,6 +512,11 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     if(!r.src){if(hls){hls.destroy();hls=null}audio.removeAttribute("src");audio.load();return}
     setSource(s,play,0);
   }
+  window.__svGo=function(t){
+    if(current===null||locked(SOURATES[current])||!resolve().src)return false;
+    if(audio.readyState>0&&(hls||audio.getAttribute("src"))){audio.currentTime=t;var p=audio.play();if(p&&p.catch)p.catch(function(){})}
+    else setSource(SOURATES[current],true,t).then(function(){if(!hls&&audio.getAttribute("src")){audio.preload="auto";audio.load()}});
+  };
   function setUI(l){
     ui=T[l]?l:"fr";
     document.documentElement.lang=ui;document.documentElement.dir=ui==="ar"?"rtl":"ltr";
