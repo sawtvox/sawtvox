@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invocations · SawtVox</title>
+<meta name="description" content="Des invocations du Coran et des hadiths, à écouter en arabe et en français.">
+<link rel="canonical" href="https://sawtvox.com/invocations">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%2312303a'/%3E%3Cg fill='%235cc0d0'%3E%3Crect x='22' y='40' width='8' height='16' rx='4'/%3E%3Crect x='34' y='28' width='8' height='40' rx='4'/%3E%3Crect x='46' y='18' width='8' height='60' rx='4'/%3E%3Crect x='58' y='30' width='8' height='36' rx='4'/%3E%3Crect x='70' y='40' width='8' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<script>try{var __t=localStorage.getItem("sv-theme");if(__t&&__t!=="auto")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+/* Plan: page sobre, fond bleu-gris très clair, encre ardoise, accent bleu pétrole. Colonne unique, lecteur au centre. Interface multilingue (RTL pris en charge). */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#15222c; --muted:#5a6b78; --line:#d9e1e7;
+  --accent:#1f6b7a; --accent-ink:#ffffff; --accent-soft:#e1eff2; --warn-soft:#fff4dc; --warn-ink:#6b4a00;
+  --font-display:'Sora','Segoe UI',system-ui,sans-serif; --font-body:'Manrope','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1820; --surface:#16222c; --ink:#e8eef2; --muted:#9bacb8; --line:#27384a;
+  --accent:#5cc0d0; --accent-ink:#0b1a20; --accent-soft:#183540; --warn-soft:#3a2f12; --warn-ink:#f1d48a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1820; --surface:#16222c; --ink:#e8eef2; --muted:#9bacb8; --line:#27384a;
+  --accent:#5cc0d0; --accent-ink:#0b1a20; --accent-soft:#183540; --warn-soft:#3a2f12; --warn-ink:#f1d48a; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);line-height:1.3;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.bar select,.bar input,.bar button{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.bar input{flex:1;min-width:160px}
+.seg button[aria-pressed="true"],button.go[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+article .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.ar{font-family:'Amiri',serif;font-size:27px;line-height:2.1;text-align:right;direction:rtl;margin:8px 0}
+.fr{margin:0;direction:ltr;text-align:left}
+button.go{font:inherit;font-weight:700;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:6px 16px;cursor:pointer}
+footer{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 0}
+audio{width:100%}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p><a href="/">← SawtVox</a></p>
+  <h1 id="h1"></h1>
+  <p id="intro"></p>
+  <div class="bar">
+    <span class="seg"><button type="button" id="m_ar_fr" aria-pressed="true"></button> <button type="button" id="m_fr" aria-pressed="false"></button></span>
+    <select id="who" aria-label="Qui invoque"></select>
+    <input id="q" type="search">
+    <select id="ui" aria-label="Langue"><option value="fr">Français</option><option value="ar">العربية</option></select>
+  </div>
+  <div id="list"></div>
+  <p id="none" hidden></p>
+</main>
+<footer><div class="wrap"><audio id="au" controls preload="none"></audio></div></footer>
+<script>
+(function(){
+  var X={fr:{h1:"Invocations",intro:"Des invocations du Coran et des hadiths, à écouter une par une.",m_ar_fr:"Arabe + français",m_fr:"Français",all:"Tous",q:"Rechercher…",play:"Écouter",none:"Aucune invocation trouvée.",ref:"Sourate {s}, verset {v}",err:"Audio pas encore disponible."},
+         ar:{h1:"الأدعية",intro:"أدعية من القرآن والحديث، استمع إليها دعاءً دعاءً.",m_ar_fr:"العربية والفرنسية",m_fr:"الفرنسية",all:"الكل",q:"ابحث…",play:"استمع",none:"لا توجد نتائج.",ref:"سورة {s}، آية {v}",err:"الصوت غير متوفر بعد."}};
+  function $(i){return document.getElementById(i)}
+  var data=[],mode="ar_fr",cur=null,au=$("au"),ui="fr";
+  try{ui=localStorage.getItem("sawtvox-ui")==="ar"?"ar":"fr"}catch(e){}
+  function norm(x){return x.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u06d6-\u06ed]/g,"").replace(/[\u0622\u0623\u0625\u0671]/g,"\u0627").toLowerCase()}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+  function shown(){var w=$("who").value,q=norm($("q").value.trim());return data.filter(function(d){return (!w||d.qui===w)&&(!q||norm(d.ar+" "+d.fr+" "+d.qui+" "+d.qui_ar).indexOf(q)>=0)})}
+  function render(){
+    var L=$("list");L.innerHTML="";var l=shown();$("none").hidden=l.length>0;
+    l.forEach(function(d){
+      var a=el("article"),m=el("div","meta"),p=d.ref.split(":");
+      m.appendChild(el("span","",(ui==="ar"?d.qui_ar:d.qui)+" · "+(d.titre?(ui==="ar"?d.titre_ar:d.titre):X[ui].ref.replace("{s}",d.s).replace("{v}",p.slice(1).join(":")))));
+      var b=el("button","go",X[ui].play);b.type="button";b.setAttribute("aria-current",String(cur===d.id));b.onclick=function(){play(d.id)};m.appendChild(b);
+      a.appendChild(m);
+      var ar=el("p","ar",d.ar);ar.lang="ar";a.appendChild(ar);
+      var fr=el("p","fr",d.fr);fr.lang="fr";a.appendChild(fr);L.appendChild(a);
+    });
+  }
+  function play(id){cur=id;au.src="/invocations/"+mode+"/"+id+".mp3";au.play().catch(function(){});render()}
+  function who(){var s=$("who"),v=s.value,seen={};s.innerHTML="";s.add(new Option(X[ui].all,""));data.forEach(function(d){if(!seen[d.qui]){seen[d.qui]=1;s.add(new Option(ui==="ar"?d.qui_ar:d.qui,d.qui))}});s.value=v}
+  function setUI(l){ui=l;var h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";$("ui").value=l;["h1","intro","m_ar_fr","m_fr","none"].forEach(function(k){$(k).textContent=X[l][k]});$("q").placeholder=X[l].q;who();render();try{localStorage.setItem("sawtvox-ui",l)}catch(e){}}
+  ["ar_fr","fr"].forEach(function(m){$("m_"+m).onclick=function(){mode=m;$("m_ar_fr").setAttribute("aria-pressed",String(m==="ar_fr"));$("m_fr").setAttribute("aria-pressed",String(m==="fr"));if(cur)play(cur)}});
+  $("ui").onchange=function(){setUI(this.value)};$("who").onchange=render;$("q").oninput=render;
+  au.addEventListener("ended",function(){var l=shown(),i=l.map(function(d){return d.id}).indexOf(cur);if(i>=0&&i<l.length-1)play(l[i+1].id)});
+  au.addEventListener("error",function(){$("intro").textContent=X[ui].err});
+  fetch("/invocations/catalogue.json").then(function(r){return r.json()}).then(function(j){data=j;setUI(ui)});
+})();
+</script>
+</body>
+</html>
