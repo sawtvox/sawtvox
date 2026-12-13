@@ -30,7 +30,7 @@ p,li{color:#c9d5dc}a{color:var(--accent)}.m{color:var(--muted);font-size:14px}
 </ul>
 
 <h2>Ce que nous enregistrons si vous créez un compte</h2>
-<p>Votre adresse e-mail (pour la connexion par lien et les messages sur votre abonnement), l’état de votre abonnement et ses dates de début et de fin, le code de parrainage et, si vous avez été invité, le code de la personne qui vous a invité. Si vous activez les notifications, un identifiant technique de votre appareil, nécessaire pour les envoyer. Nous conservons ces informations tant que votre compte existe.</p>
+<p>Votre adresse e-mail (pour la connexion par lien et les messages sur votre abonnement), l’état de votre abonnement et ses dates de début et de fin, le code de parrainage et, si vous avez été invité, le code de la personne qui vous a invité. Nous conservons ces informations tant que votre compte existe. Voir <a href="/suppression-compte">comment supprimer votre compte</a>.</p>
 
 <h2>Paiement</h2>
 <p>Sur le site, le paiement est traité par Stripe. Stripe collecte et conserve les données de paiement selon sa propre politique, et nous transmet seulement l’état du paiement. Dans l’application, selon les cas, le paiement passe par Google Play. Avant de payer, vous cochez une case pour demander l’accès immédiat et reconnaître la perte du droit de rétractation de 14 jours. Cette case et sa date sont conservées avec votre abonnement comme preuve de votre accord. Les factures et les informations comptables peuvent être conservées aussi longtemps que la loi l’exige.</p>
@@ -42,13 +42,23 @@ p,li{color:#c9d5dc}a{color:var(--accent)}.m{color:var(--muted);font-size:14px}
 <p>Quand une sourate est lancée, un compteur de cette sourate augmente d’une unité par jour. Aucun identifiant, aucune adresse e-mail et aucun appareil n’y est associé.</p>
 
 <h2>Ce qui est enregistré sur votre appareil</h2>
-<p>L’application et le site mémorisent localement vos choix (langue, vitesse de lecture, dernière sourate, heure du rappel du soir). Ces informations ne quittent pas votre appareil et ne sont pas envoyées à SawtVox.</p>
+<p>L’application et le site mémorisent sur votre appareil vos choix et votre écoute : langue, couleurs, vitesse de lecture, « Arabe + français » ou « Français seul », vos favoris, la dernière sourate et l’endroit où vous vous êtes arrêté, l’heure du rappel du soir. Ces préférences ne sont pas envoyées à SawtVox. Les favoris ne sont donc pas partagés d’un appareil à l’autre, et ils disparaissent si vous effacez les données du navigateur ou de l’application.</p>
+<p>Si vous vous connectez, votre appareil garde aussi un jeton de connexion, envoyé à nos serveurs pour reconnaître votre compte. Si vous arrivez par un lien d’invitation, le code de parrainage est gardé et transmis lorsque vous créez votre compte ou vous abonnez. Nous n’utilisons pas de cookies publicitaires.</p>
 
 <h2>Notifications</h2>
-<p>Le rappel du soir est une notification locale, gérée par votre téléphone, sans transmission de données. Si vous acceptez en plus nos notifications (par exemple le vendredi matin pour Sourate Al-Kahf, ou avant la fin de votre abonnement), elles sont envoyées via le service de notifications de Google (Firebase). Vous pouvez les refuser ou les désactiver à tout moment dans l’application ou dans les réglages d’Android.</p>
+<p>Le rappel du soir est une notification locale, gérée par votre téléphone, sans transmission de données. Si vous acceptez en plus nos notifications (par exemple le vendredi matin pour Sourate Al-Kahf, ou avant la fin de votre abonnement), nous enregistrons un identifiant technique de votre appareil, votre langue, votre fuseau horaire et vos choix de notifications, liés à votre compte si vous êtes connecté. Elles sont envoyées via le service de notifications de Google (Firebase). Vous pouvez les refuser ou les désactiver à tout moment dans l’application ou dans les réglages d’Android.</p>
 
 <h2>Lecture de l’audio</h2>
 <p>Pour lire une sourate, l’application ou le site demande le fichier audio à nos serveurs (hébergés chez Cloudflare). Comme pour tout service internet, votre adresse IP et des informations techniques de connexion (type d’appareil, heure de la requête) sont traitées par l’hébergeur pour acheminer et sécuriser le service. SawtVox n’utilise pas ces informations pour vous identifier ni pour établir un profil.</p>
+
+<h2>Protection contre les abus</h2>
+<p>Pour limiter les envois répétés (connexion, formulaire, paiement), notre serveur note pendant environ 24 heures l’adresse IP, l’adresse e-mail ou l’identifiant de compte concerné.</p>
+
+<h2>Recherche dans les textes</h2>
+<p>Lorsqu’une recherche dans les textes est proposée, les mots que vous tapez sont envoyés à notre serveur pour trouver les passages. SawtVox ne les enregistre pas. La recherche d’une sourate dans la liste se fait sur votre appareil.</p>
+
+<h2>Services techniques utilisés</h2>
+<p>Le site est hébergé par GitHub Pages, et nos serveurs par Cloudflare. Le site charge aussi ses polices depuis Google Fonts et son lecteur audio depuis jsDelivr. Les e-mails (lien de connexion, messages du formulaire) sont envoyés par Resend. Ces services reçoivent les informations techniques nécessaires, comme votre adresse IP ; certains sont situés hors de l’Union européenne, notamment aux États-Unis.</p>
 
 <h2>Voix générées par intelligence artificielle</h2>
 <p>Les voix de SawtVox sont générées par intelligence artificielle. Aucun enregistrement de vos données n’est utilisé pour les produire.</p>
@@ -60,8 +70,8 @@ p,li{color:#c9d5dc}a{color:var(--accent)}.m{color:var(--muted);font-size:14px}
 <p>L’abonnement s’adresse aux adultes. Nous ne collectons pas sciemment de données sur des enfants.</p>
 
 <h2 id="nous-ecrire">Formulaire « Nous écrire »</h2>
-<p>Quand vous nous écrivez avec ce formulaire, nous recueillons votre e-mail, votre numéro ou votre pseudo (selon la façon dont vous souhaitez recevoir la réponse) et votre message. Ces informations servent uniquement à vous répondre. Elles ne sont ni vendues ni utilisées à d’autres fins.</p>
-<p>Sur <a href="/contact">le site</a>, l’envoi passe par le service Web3Forms, qui transmet le message à notre boîte contact@sawtvox.com.</p>
+<p>Quand vous nous écrivez avec ce formulaire, sur <a href="/contact">le site</a> ou dans l’application, nous recueillons votre e-mail, votre numéro ou votre pseudo (selon la façon dont vous souhaitez recevoir la réponse), la raison choisie et votre message, avec la langue, la date et, le cas échéant, l’audio concerné. Ces informations servent uniquement à vous répondre et à suivre votre demande. Elles ne sont ni vendues ni utilisées à d’autres fins.</p>
+<p>Le message est envoyé à notre serveur, qui en garde une copie, et transmis à notre boîte contact@sawtvox.com. La copie est conservée tant que vous n’en demandez pas la suppression.</p>
 <p><strong>Pour les faire supprimer :</strong> écrivez à <a href="mailto:contact@sawtvox.com?subject=Suppression%20de%20mes%20donn%C3%A9es">contact@sawtvox.com</a> avec l’objet « Suppression de mes données », en indiquant l’e-mail, le numéro ou le pseudo que vous aviez utilisé. Nous supprimons alors ces informations et vos messages, puis nous vous le confirmons.</p>
 
 <h2>Vos droits et contact</h2>
@@ -70,5 +80,5 @@ p,li{color:#c9d5dc}a{color:var(--accent)}.m{color:var(--muted);font-size:14px}
 <h2>Modifications</h2>
 <p>Si cette politique change, la date ci-dessus sera mise à jour sur cette page.</p>
 <hr style="border:0;border-top:1px solid #27384a;margin:30px 0">
-<p class="m"><strong>English summary:</strong> SawtVox has no ads and no advertising trackers. Free surahs need no account; an account (your email) is only needed to subscribe. Card details are handled by Stripe or Google Play, never by us. Listening statistics are anonymous counters. You can ask us to access or delete your data. The contact form collects your email, phone number or username, and your message, only to reply to you; to have them deleted, write to contact@sawtvox.com. Settings (language, speed, reminder time) stay on your device. Audio is streamed from our servers hosted by Cloudflare, which processes technical connection data (such as IP address) to deliver the service. Voices are generated by artificial intelligence. Contact: contact@sawtvox.com.</p>
+<p class="m"><strong>English summary:</strong> SawtVox has no ads and no advertising trackers. Free surahs need no account; an account (your email) is only needed to subscribe. Card details are handled by Stripe or Google Play, never by us. Listening statistics are anonymous counters. Settings and favorites stay on your device; if you sign in, a login token is also stored there. If you enable notifications, we store a device identifier, language and time zone. To prevent abuse, IP addresses or account identifiers are kept for about 24 hours. The contact form collects your email, phone number or username, reason and message, only to reply to you; a copy is kept on our server until you ask us to delete it. We use GitHub Pages, Cloudflare, Google Fonts, jsDelivr and Resend, some located outside the EU. Voices are generated by artificial intelligence. To access or delete your data, write to contact@sawtvox.com.</p>
 </div></body></html>

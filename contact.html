@@ -27,10 +27,10 @@
   <label class="t" for="how" data-i="how"></label>
   <select id="how"><option value="E-mail">E-mail</option><option value="WhatsApp">WhatsApp</option><option value="Telegram">Telegram</option><option value="Instagram">Instagram</option></select>
   <label class="t" for="who" id="whol" data-i="who_email"></label>
-  <input id="who" type="text" autocomplete="off" aria-required="true">
+  <input id="who" type="text" maxlength="120" autocomplete="off" aria-required="true">
 
   <label class="t" for="msg" data-i="msg"></label>
-  <textarea id="msg" aria-required="true"></textarea>
+  <textarea id="msg" maxlength="4000" aria-required="true"></textarea>
 
   <button class="btn block" id="go" type="submit" disabled style="margin-top:18px" data-i="send"></button>
   <p class="need" id="need" aria-live="polite"></p>
@@ -45,27 +45,29 @@ SV.init({dict:{
 fr:{h1:"Nous écrire",lead:"Choisissez la raison de votre message, puis dites-nous comment vous répondre.",why:"Votre message concerne :",
 r_app:"🐞 Un problème dans l’application",r_err:"✍️ Une erreur dans un texte ou une voix",r_pay:"💳 Mon abonnement ou un paiement",r_idea:"💡 Une proposition",r_help:"🤝 Soutenir SawtVox",r_other:"💬 Autre chose",
 how:"Comment vous répondre ?",who_email:"Votre adresse e-mail",who_whatsapp:"Votre numéro WhatsApp",who_telegram:"Votre identifiant Telegram",who_instagram:"Votre nom Instagram",msg:"Votre message",send:"Envoyer",
-n_why:"Choisissez une raison.",n_who:"Indiquez comment vous répondre.",n_msg:"Écrivez votre message.",
+n_why:"Choisissez une raison.",n_who:"Indiquez comment vous répondre.",n_msg:"Écrivez votre message.",n_email:"Vérifiez votre adresse e-mail.",er429:"Trop de messages envoyés. Réessayez plus tard, ou écrivez à contact@sawtvox.com.",
 ok:"Merci, votre message est envoyé. Nous vous répondons dès que possible.",er:"L’envoi a échoué. Vous pouvez écrire directement à contact@sawtvox.com.",direct:"Vous préférez écrire directement ? contact@sawtvox.com"},
 en:{h1:"Write to us",lead:"Pick the reason for your message, then tell us how to reply.",why:"Your message is about:",
 r_app:"🐞 A problem in the app",r_err:"✍️ A mistake in a text or a voice",r_pay:"💳 My subscription or a payment",r_idea:"💡 A suggestion",r_help:"🤝 Supporting SawtVox",r_other:"💬 Something else",
 how:"How should we reply?",who_email:"Your email address",who_whatsapp:"Your WhatsApp number",who_telegram:"Your Telegram username",who_instagram:"Your Instagram name",msg:"Your message",send:"Send",
-n_why:"Pick a reason.",n_who:"Tell us how to reply.",n_msg:"Write your message.",
+n_why:"Pick a reason.",n_who:"Tell us how to reply.",n_msg:"Write your message.",n_email:"Check your email address.",er429:"Too many messages. Try again later, or write to contact@sawtvox.com.",
 ok:"Thank you, your message is sent. We will reply as soon as possible.",er:"Sending failed. You can write directly to contact@sawtvox.com.",direct:"Prefer to write directly? contact@sawtvox.com"},
 es:{h1:"Escríbenos",lead:"Elige el motivo de tu mensaje y dinos cómo responderte.",why:"Tu mensaje trata sobre:",
 r_app:"🐞 Un problema en la aplicación",r_err:"✍️ Un error en un texto o una voz",r_pay:"💳 Mi suscripción o un pago",r_idea:"💡 Una propuesta",r_help:"🤝 Apoyar SawtVox",r_other:"💬 Otra cosa",
 how:"¿Cómo te respondemos?",who_email:"Tu correo electrónico",who_whatsapp:"Tu número de WhatsApp",who_telegram:"Tu usuario de Telegram",who_instagram:"Tu nombre de Instagram",msg:"Tu mensaje",send:"Enviar",
-n_why:"Elige un motivo.",n_who:"Dinos cómo responderte.",n_msg:"Escribe tu mensaje.",
+n_why:"Elige un motivo.",n_who:"Dinos cómo responderte.",n_msg:"Escribe tu mensaje.",n_email:"Revisa tu correo electrónico.",er429:"Demasiados mensajes. Inténtalo más tarde o escribe a contact@sawtvox.com.",
 ok:"Gracias, tu mensaje está enviado. Responderemos lo antes posible.",er:"El envío falló. Puedes escribir directamente a contact@sawtvox.com.",direct:"¿Prefieres escribir directamente? contact@sawtvox.com"},
-ar:{"h1":"راسلنا","lead":"اختر سبب رسالتك، ثم أخبرنا كيف نرد عليك.","why":"رسالتك تتعلق بـ:","r_app":"🐞 مشكلة في التطبيق","r_err":"✍️ خطأ في نص أو صوت","r_pay":"💳 اشتراكي أو عملية دفع","r_idea":"💡 اقتراح","r_help":"🤝 دعم SawtVox","r_other":"💬 أمر آخر","how":"كيف نرد عليك؟","who_email":"بريدك الإلكتروني","who_whatsapp":"رقمك على واتساب","who_telegram":"معرّفك على تيليغرام","who_instagram":"اسمك على إنستغرام","msg":"رسالتك","send":"إرسال","n_why":"اختر سببًا.","n_who":"أخبرنا كيف نرد عليك.","n_msg":"اكتب رسالتك.","ok":"شكرًا، أُرسلت رسالتك. سنرد في أقرب وقت ممكن.","er":"تعذّر الإرسال. يمكنك مراسلتنا مباشرة على contact@sawtvox.com.","direct":"تفضّل المراسلة المباشرة؟ contact@sawtvox.com"},
-tr:{"h1":"Bize yazın","lead":"Mesajınızın konusunu seçin, sonra size nasıl yanıt vereceğimizi belirtin.","why":"Mesajınızın konusu:","r_app":"🐞 Uygulamada bir sorun","r_err":"✍️ Bir metinde veya seste hata","r_pay":"💳 Aboneliğim veya bir ödeme","r_idea":"💡 Bir öneri","r_help":"🤝 SawtVox'u desteklemek","r_other":"💬 Başka bir konu","how":"Size nasıl yanıt verelim?","who_email":"E-posta adresiniz","who_whatsapp":"WhatsApp numaranız","who_telegram":"Telegram kullanıcı adınız","who_instagram":"Instagram adınız","msg":"Mesajınız","send":"Gönder","n_why":"Bir konu seçin.","n_who":"Size nasıl yanıt vereceğimizi belirtin.","n_msg":"Mesajınızı yazın.","ok":"Teşekkürler, mesajınız gönderildi. En kısa sürede yanıtlayacağız.","er":"Gönderilemedi. Doğrudan contact@sawtvox.com adresine yazabilirsiniz.","direct":"Doğrudan yazmayı mı tercih edersiniz? contact@sawtvox.com"}},
+ar:{"h1":"راسلنا","lead":"اختر سبب رسالتك، ثم أخبرنا كيف نرد عليك.","why":"رسالتك تتعلق بـ:","r_app":"🐞 مشكلة في التطبيق","r_err":"✍️ خطأ في نص أو صوت","r_pay":"💳 اشتراكي أو عملية دفع","r_idea":"💡 اقتراح","r_help":"🤝 دعم SawtVox","r_other":"💬 أمر آخر","how":"كيف نرد عليك؟","who_email":"بريدك الإلكتروني","who_whatsapp":"رقمك على واتساب","who_telegram":"معرّفك على تيليغرام","who_instagram":"اسمك على إنستغرام","msg":"رسالتك","send":"إرسال","n_why":"اختر سببًا.","n_who":"أخبرنا كيف نرد عليك.","n_msg":"اكتب رسالتك.","n_email":"تحقق من بريدك الإلكتروني.","er429":"رسائل كثيرة. حاول لاحقًا أو راسلنا على contact@sawtvox.com.","ok":"شكرًا، أُرسلت رسالتك. سنرد في أقرب وقت ممكن.","er":"تعذّر الإرسال. يمكنك مراسلتنا مباشرة على contact@sawtvox.com.","direct":"تفضّل المراسلة المباشرة؟ contact@sawtvox.com"},
+tr:{"h1":"Bize yazın","lead":"Mesajınızın konusunu seçin, sonra size nasıl yanıt vereceğimizi belirtin.","why":"Mesajınızın konusu:","r_app":"🐞 Uygulamada bir sorun","r_err":"✍️ Bir metinde veya seste hata","r_pay":"💳 Aboneliğim veya bir ödeme","r_idea":"💡 Bir öneri","r_help":"🤝 SawtVox'u desteklemek","r_other":"💬 Başka bir konu","how":"Size nasıl yanıt verelim?","who_email":"E-posta adresiniz","who_whatsapp":"WhatsApp numaranız","who_telegram":"Telegram kullanıcı adınız","who_instagram":"Instagram adınız","msg":"Mesajınız","send":"Gönder","n_why":"Bir konu seçin.","n_who":"Size nasıl yanıt vereceğimizi belirtin.","n_msg":"Mesajınızı yazın.","n_email":"E-posta adresinizi kontrol edin.","er429":"Çok fazla mesaj. Daha sonra deneyin veya contact@sawtvox.com adresine yazın.","ok":"Teşekkürler, mesajınız gönderildi. En kısa sürede yanıtlayacağız.","er":"Gönderilemedi. Doğrudan contact@sawtvox.com adresine yazabilirsiniz.","direct":"Doğrudan yazmayı mı tercih edersiniz? contact@sawtvox.com"}},
 ready:function(q){
- var KEY="5d18e0cd-0a38-4c97-a3a1-e2332668f6a7";
  var $=function(i){return document.getElementById(i)},f=$("f"),how=$("how"),who=$("who"),msg=$("msg"),go=$("go");
  var PH={"E-mail":["who_email","vous@exemple.com"],"WhatsApp":["who_whatsapp","+33 6 12 34 56 78"],"Telegram":["who_telegram","@nom"],"Instagram":["who_instagram","@nom"]};
- function why(){var c=document.querySelector('input[name=why]:checked');return c?c.parentNode.querySelector("span").textContent:""}
+ /* motifs et moyens de réponse attendus par le serveur (POST /contact) */
+ var REASON={app:"probleme",err:"audio",pay:"abonnement",idea:"idee",help:"autre",other:"autre"};
+ function canal(){return how.value.toLowerCase().replace("-","")}
+ function why(){return document.querySelector('input[name=why]:checked')}
  function check(){
-  var m=!why()?"n_why":(!who.value.trim()?"n_who":(msg.value.trim().length<5?"n_msg":""));
+  var m=!why()?"n_why":(who.value.trim().length<3?"n_who":(canal()==="email"&&!/^[^@\s<>,;]+@[^@\s<>,;]+\.[^@\s<>,;]+$/.test(who.value.trim())?"n_email":(msg.value.trim().length<5?"n_msg":"")));
   go.disabled=!!m;$("need").textContent=m?SV.t(m):"";return !m;
  }
  function lab(){$("whol").textContent=SV.t(PH[how.value][0]);who.placeholder=PH[how.value][1]}
@@ -77,11 +79,14 @@ ready:function(q){
  function show(id){$(id).hidden=false}
  f.addEventListener("submit",function(ev){ev.preventDefault();$("er").hidden=true;
   if($("hp").value)return;if(!check())return;
-  var subject="[sawtvox.com] "+why(),body=msg.value.trim()+"\n\n— Motif : "+why()+"\n— Me répondre via "+how.value+" : "+who.value.trim();
+  var motif=document.querySelector('input[name=why]:checked').value;
+  var data={reason:REASON[motif],channel:canal(),contact:who.value.trim(),message:msg.value.trim(),lang:document.documentElement.lang||"fr",source:motif==="help"?"site:soutien":"site"};
   go.disabled=true;
-  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:subject,from_name:"sawtvox.com",message:body,reply_via:how.value,contact:who.value.trim()})})
-  .then(function(r){return r.json()}).then(function(j){if(j.success){f.hidden=true;show("ok")}else throw 0})
-  .catch(function(){go.disabled=false;show("er")});
+  SV.api("/token?tz="+(-new Date().getTimezoneOffset())).then(function(r){
+   if(!r.ok||!r.text)throw r.status;
+   return SV.api("/contact?t="+encodeURIComponent(r.text),{method:"POST",body:data});
+  }).then(function(r){if(r.ok&&r.json&&r.json.ok){f.hidden=true;show("ok")}else throw r.status})
+  .catch(function(st){go.disabled=false;$("er").textContent=SV.t(st===429?"er429":"er");show("er")});
  });
 }});
 </script>
