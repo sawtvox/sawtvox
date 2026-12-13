@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sawtvox.app",
+      "sha256_cert_fingerprints": ["CA:02:B9:23:31:A9:77:09:54:6F:95:E1:F6:91:B3:66:0B:41:FB:72:49:C6:26:1D:75:1A:89:A1:22:CA:4E:39"]
+    }
+  }
+]
