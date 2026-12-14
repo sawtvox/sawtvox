@@ -230,6 +230,8 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script src="/assets/parties.js"></script>
+<script src="/lecture.js"></script>
+<script src="/hadiths.js"></script>
 <script>
 (function(){
   /* ===== Textes de l'interface, par langue ===== */
@@ -787,7 +789,8 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     if(current!==null&&counted!==current){counted=current;try{fetch(API+"/stats/play",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({surah:SOURATES[current][0]})}).catch(function(){})}catch(e){}}});
   audio.addEventListener("ended",function(){
     if(current===null)return;
-    for(var i=current+1;i<SOURATES.length;i++)if(!favSeuls||estFav("s"+SOURATES[i][0])){load(i,true);return}});
+    var L=[];SOURATES.forEach(function(x,i){if((i===current||!locked(x))&&(!favSeuls||estFav("s"+x[0])))L.push(i)});
+    var n=SVL.suivant(L,current,1);if(n!==null)load(n,true)});
 
   var start="fr";
   try{start=localStorage.getItem("sawtvox-ui")||""}catch(e){}
@@ -999,7 +1002,7 @@ new MutationObserver(l).observe(document.documentElement,{attributes:true,attrib
   sync();
   function items(){var f=$("list").getAttribute("data-favs")==="1";return[].slice.call(document.querySelectorAll("#list button[data-i2]")).filter(function(b){return!f||b.parentNode.getAttribute("data-on")==="1"})}
   function cur(){var l=items();for(var i=0;i<l.length;i++)if(l[i].getAttribute("aria-current")==="true")return i;return -1}
-  function go(d){var l=items(),i=cur();if(!l.length)return;var n=i<0?0:Math.min(l.length-1,Math.max(0,i+d));l[n].click();setTimeout(function(){a.play&&a.play().catch(function(){})},400)}
+  function go(d){var l=items(),i=cur();if(!l.length)return;var cible=l[0];if(i>=0){var L=[];l.forEach(function(b,k){if(k===i||b.textContent.indexOf("🔒")<0)L.push(+b.getAttribute("data-i2"))});var n=SVL.suivant(L,+l[i].getAttribute("data-i2"),d);l.forEach(function(b){if(+b.getAttribute("data-i2")===n)cible=b})}cible.click();setTimeout(function(){a.play&&a.play().catch(function(){})},400)}
   $("bPlay").onclick=function(){
     if(!a.currentSrc&&!a.src){var l=items();if(l.length){l[0].click();setTimeout(function(){a.play&&a.play().catch(function(){})},400)}return}
     if(a.paused)a.play().catch(function(){});else a.pause()};
