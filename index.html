@@ -44,6 +44,10 @@ a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.donmini{margin:14px 0 0;font-size:15.5px;color:var(--muted)}
+.donmini a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cta-don{background:linear-gradient(135deg,#e0527a,#f08a4b);color:#fff!important;border-color:transparent!important;font-weight:700}
 </style>
 </head>
 <body>
@@ -69,7 +73,7 @@ nav.links a:hover{color:var(--accent)}
     </a>
     <div class="right">
       <nav class="links" aria-label="Navigation">
-        <a href="#ecouter" data-i="nav_listen"></a><a href="/invocations" data-i="nav_inv"></a><a href="#suivre" data-i="nav_follow"></a><a href="/abonnement" data-i="nav_sub"></a><a href="/qui-sommes-nous" data-i="nav_about"></a><a href="/contact" data-i="nav_contact"></a>
+        <a href="#ecouter" data-i="nav_listen"></a><a href="/invocations" data-i="nav_inv"></a><a href="#suivre" data-i="nav_follow"></a><a href="/don" data-i="nav_sub"></a><a href="/qui-sommes-nous" data-i="nav_about"></a><a href="/contact" data-i="nav_contact"></a>
       </nav>
       <select id="ui" aria-label="Langue du site / Site language">
         <option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option><option value="tr">Türkçe</option>
@@ -106,9 +110,10 @@ nav.links a:hover{color:var(--accent)}
       </div>
       <div class="parabe" id="arabeBox" role="radiogroup" hidden><label><input type="radio" name="version" id="arabe" checked><span data-i="arabic">Arabe + français</span></label><label><input type="radio" name="version" id="frseul"><span data-i="fronly">Français seul</span></label></div>
       <div class="voices"><span class="vl" data-i="f1"></span><ul id="voices"><li data-i="vox1"></li><li data-i="vox2"></li><li data-i="vox3"></li><li data-i="vox4"></li></ul></div>
-      <div class="plinks"><a href="#ecouter" data-i="choose"></a><a href="/abonnement" data-i="cta2"></a><button id="bRate" type="button">1×</button></div>
+      <div class="plinks"><a href="#ecouter" data-i="choose"></a><a href="/don" class="cta-don" data-i="cta2"></a><button id="bRate" type="button">1×</button></div>
     </div>
     <p class="meaning" data-i="hero_m"></p>
+    <p class="donmini"><span data-i="don_t"></span> <a href="/don" data-i="don_b"></a> <span aria-hidden="true">♥</span></p>
     <span class="badge" data-i="badge"></span>
   </div>
 </section>
@@ -162,10 +167,6 @@ audio{width:100%;display:block}
           <select id="lang"></select>
           <p class="hint" data-i="lang_hint"></p>
         </div>
-        <fieldset class="field">
-          <legend class="t" data-i="legend"></legend>
-          <div class="layers" id="layers"></div>
-        </fieldset>
       </div>
 
       <div class="notice" id="notice" role="status" hidden></div>
@@ -236,18 +237,13 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
 (function(){
   /* ===== Textes de l'interface, par langue ===== */
   var T={
-  fr:{all:"Tout",favs:"★ Mes favoris",fav_empty:"Touchez l’étoile d’un audio pour l’ajouter ici.",fav:"Favori",arabic:"Arabe + français",fronly:"Français seul",nav_inv:"Invocations",nav_listen:"Écouter",nav_start:"Pour commencer",nav_follow:"Nous suivre",nav_contact:"Contact",nav_sub:"Abonnement",nav_about:"Qui sommes-nous",
+  fr:{don_t:"Aidez-moi à propager les bonnes paroles en faisant un don.",don_b:"Faire un don",all:"Tout",favs:"★ Mes favoris",fav_empty:"Touchez l’étoile d’un audio pour l’ajouter ici.",fav:"Favori",arabic:"Arabe + français",fronly:"Français seul",nav_inv:"Invocations",nav_listen:"Écouter",nav_start:"Pour commencer",nav_follow:"Nous suivre",nav_contact:"Contact",nav_sub:"Faire un don",nav_about:"Qui sommes-nous",
     hero_h1:"L'islam à écouter, dans votre langue.",
-    hero_p:"Le Coran, puis d'autres textes islamiques, en audio, avec une voix par personnage. Pour comprendre sans lire l'arabe, à votre rythme.",th_label:"Thème",th_auto:"Auto",th_light:"Clair",th_dark:"Sombre",th_sand:"Sable",th_forest:"Forêt",choose:"Choisir une sourate",vox1:"Narrateur",vox2:"Moïse",vox3:"Pharaon",vox4:"Les anges",cta1:"Écouter maintenant",cta2:"Découvrir l'abonnement",f1:"Une voix par personnage",f2:"Aucun prérequis",f3:"Sourates gratuites pour commencer",hero_m:"SawtVox : « Sawt » (صوت) signifie « voix » en arabe, « Vox » signifie « voix » en latin. La voix, deux fois.",
+    hero_p:"Le Coran, puis d'autres textes islamiques, en audio, avec une voix par personnage. Pour comprendre sans lire l'arabe, à votre rythme.",th_label:"Thème",th_auto:"Auto",th_light:"Clair",th_dark:"Sombre",th_sand:"Sable",th_forest:"Forêt",choose:"Choisir une sourate",vox1:"Narrateur",vox2:"Moïse",vox3:"Pharaon",vox4:"Les anges",cta1:"Écouter maintenant",cta2:"♥ Faire un don",f1:"Une voix par personnage",f2:"Aucun prérequis",f3:"Sourates gratuites pour commencer",hero_m:"SawtVox : « Sawt » (صوت) signifie « voix » en arabe, « Vox » signifie « voix » en latin. La voix, deux fois.",
     badge:"Voix générées par intelligence artificielle",
     listen_h2:"Écouter",listen_lead:"Choisissez votre langue, puis ce que vous voulez entendre. Vous pouvez cocher autant de choix que vous voulez.",
-    lang_label:"Langue de l'audio",lang_hint:"D'autres langues arriveront au fur et à mesure.",legend:"Ce que je veux entendre",
+    lang_label:"Langue de l'audio",lang_hint:"D'autres langues arriveront au fur et à mesure.",
     ok:"disponible",soon:"bientôt",
-    l_complet:["La traduction complète","Tout le texte, dans votre langue."],
-    l_mots:["Quelques mots et expressions","Seulement les mots et expressions clés, sans le reste."],
-    l_noms:["Les noms d'Allah","Seulement les noms et attributs d'Allah."],
-    l_invoc:["Les invocations","Seulement les invocations et les prières."],
-    l_versets:["Traduction de chaque verset ou groupe de mots","Chaque verset, ou chaque groupe de mots, suivi de sa traduction."],
     n_none:"Cochez au moins un choix pour lancer l'écoute.",
     n_fallback:"Cette version n'est pas encore enregistrée. En attendant, vous écoutez la traduction complète.",
     n_error:"Lecture momentanément indisponible. Réessayez dans un instant.",
@@ -260,18 +256,13 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     follow_h2:"Nous suivre",follow_lead:"Retrouvez chaque nouvelle sourate en vidéo sur nos comptes.",
     contact_h2:"Contact",contact_p:"Une question, une remarque, une langue que vous aimeriez entendre ?",contact_hint:"Nous répondons dès que possible.",
     footer:"SawtVox est le travail d’une personne qui s’efforce, avec sérieux et persévérance, de faciliter l’accès à l’islam et sa compréhension. Les voix de ce site sont générées par intelligence artificielle."},
-  en:{all:"All",favs:"★ My favorites",fav_empty:"Tap the star next to an audio to add it here.",fav:"Favorite",arabic:"Arabic + French",fronly:"French only",nav_inv:"Supplications",nav_listen:"Listen",nav_start:"Getting started",nav_follow:"Follow us",nav_contact:"Contact",nav_sub:"Subscribe",nav_about:"About us",
+  en:{don_t:"Help me spread the good words by making a donation.",don_b:"Donate",all:"All",favs:"★ My favorites",fav_empty:"Tap the star next to an audio to add it here.",fav:"Favorite",arabic:"Arabic + French",fronly:"French only",nav_inv:"Supplications",nav_listen:"Listen",nav_start:"Getting started",nav_follow:"Follow us",nav_contact:"Contact",nav_sub:"Donate",nav_about:"About us",
     hero_h1:"Islam to listen to, in your language.",
-    hero_p:"The Quran, then other Islamic texts, in audio, with one voice per speaker. Understand without reading Arabic, at your own pace.",th_label:"Theme",th_auto:"Auto",th_light:"Light",th_dark:"Dark",th_sand:"Sand",th_forest:"Forest",choose:"Choose a surah",vox1:"Narrator",vox2:"Moses",vox3:"Pharaoh",vox4:"The angels",cta1:"Listen now",cta2:"Discover the subscription",f1:"One voice per speaker",f2:"No prior knowledge needed",f3:"Free surahs to start",hero_m:"SawtVox: “Sawt” (صوت) means “voice” in Arabic, “Vox” means “voice” in Latin. Voice, twice over.",
+    hero_p:"The Quran, then other Islamic texts, in audio, with one voice per speaker. Understand without reading Arabic, at your own pace.",th_label:"Theme",th_auto:"Auto",th_light:"Light",th_dark:"Dark",th_sand:"Sand",th_forest:"Forest",choose:"Choose a surah",vox1:"Narrator",vox2:"Moses",vox3:"Pharaoh",vox4:"The angels",cta1:"Listen now",cta2:"♥ Donate",f1:"One voice per speaker",f2:"No prior knowledge needed",f3:"Free surahs to start",hero_m:"SawtVox: “Sawt” (صوت) means “voice” in Arabic, “Vox” means “voice” in Latin. Voice, twice over.",
     badge:"Voices generated by artificial intelligence",
     listen_h2:"Listen",listen_lead:"Choose your language, then what you want to hear. You can tick as many options as you like.",
-    lang_label:"Audio language",lang_hint:"More languages will follow.",legend:"What I want to hear",
+    lang_label:"Audio language",lang_hint:"More languages will follow.",
     ok:"available",soon:"soon",
-    l_complet:["The full translation","The whole text, in your language."],
-    l_mots:["A few words and expressions","Only the key words and expressions, nothing else."],
-    l_noms:["The names of Allah","Only the names and attributes of Allah."],
-    l_invoc:["The invocations","Only the invocations and prayers."],
-    l_versets:["Translation of each verse or word group","Each verse, or each group of words, followed by its translation."],
     n_none:"Tick at least one option to start listening.",
     n_fallback:"This version isn't recorded yet. For now, you're hearing the full translation.",
     n_error:"Playback is temporarily unavailable. Please try again shortly.",
@@ -284,18 +275,13 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     follow_h2:"Follow us",follow_lead:"Find every new surah as a video on our accounts.",
     contact_h2:"Contact",contact_p:"A question, a remark, a language you'd like to hear?",contact_hint:"We reply as soon as we can.",
     footer:"SawtVox is the work of one person who works hard, with care and perseverance, to make Islam easier to access and understand. The voices on this site are generated by artificial intelligence."},
-  es:{all:"Todo",favs:"★ Mis favoritos",fav_empty:"Toca la estrella de un audio para añadirlo aquí.",fav:"Favorito",arabic:"Árabe + francés",fronly:"Solo francés",nav_inv:"Invocaciones",nav_listen:"Escuchar",nav_start:"Para empezar",nav_follow:"Síguenos",nav_contact:"Contacto",nav_sub:"Suscripción",nav_about:"Quiénes somos",
+  es:{don_t:"Ayúdame a difundir las buenas palabras con una donación.",don_b:"Donar",all:"Todo",favs:"★ Mis favoritos",fav_empty:"Toca la estrella de un audio para añadirlo aquí.",fav:"Favorito",arabic:"Árabe + francés",fronly:"Solo francés",nav_inv:"Invocaciones",nav_listen:"Escuchar",nav_start:"Para empezar",nav_follow:"Síguenos",nav_contact:"Contacto",nav_sub:"Donar",nav_about:"Quiénes somos",
     hero_h1:"El islam para escuchar, en tu idioma.",
-    hero_p:"El Corán y luego otros textos islámicos, en audio, con una voz por personaje. Para entender sin leer árabe, a tu ritmo.",th_label:"Tema",th_auto:"Auto",th_light:"Claro",th_dark:"Oscuro",th_sand:"Arena",th_forest:"Bosque",choose:"Elegir una sura",vox1:"Narrador",vox2:"Moisés",vox3:"Faraón",vox4:"Los ángeles",cta1:"Escuchar ahora",cta2:"Descubrir la suscripción",f1:"Una voz por personaje",f2:"Sin conocimientos previos",f3:"Suras gratis para empezar",hero_m:"SawtVox: «Sawt» (صوت) significa «voz» en árabe, «Vox» significa «voz» en latín. La voz, dos veces.",
+    hero_p:"El Corán y luego otros textos islámicos, en audio, con una voz por personaje. Para entender sin leer árabe, a tu ritmo.",th_label:"Tema",th_auto:"Auto",th_light:"Claro",th_dark:"Oscuro",th_sand:"Arena",th_forest:"Bosque",choose:"Elegir una sura",vox1:"Narrador",vox2:"Moisés",vox3:"Faraón",vox4:"Los ángeles",cta1:"Escuchar ahora",cta2:"♥ Donar",f1:"Una voz por personaje",f2:"Sin conocimientos previos",f3:"Suras gratis para empezar",hero_m:"SawtVox: «Sawt» (صوت) significa «voz» en árabe, «Vox» significa «voz» en latín. La voz, dos veces.",
     badge:"Voces generadas por inteligencia artificial",
     listen_h2:"Escuchar",listen_lead:"Elige tu idioma y lo que quieres escuchar. Puedes marcar tantas opciones como quieras.",
-    lang_label:"Idioma del audio",lang_hint:"Iremos añadiendo más idiomas.",legend:"Lo que quiero escuchar",
+    lang_label:"Idioma del audio",lang_hint:"Iremos añadiendo más idiomas.",
     ok:"disponible",soon:"pronto",
-    l_complet:["La traducción completa","Todo el texto, en tu idioma."],
-    l_mots:["Algunas palabras y expresiones","Solo las palabras y expresiones clave, nada más."],
-    l_noms:["Los nombres de Allah","Solo los nombres y atributos de Allah."],
-    l_invoc:["Las invocaciones","Solo las invocaciones y las súplicas."],
-    l_versets:["Traducción de cada versículo o grupo de palabras","Cada versículo, o cada grupo de palabras, seguido de su traducción."],
     n_none:"Marca al menos una opción para empezar a escuchar.",
     n_fallback:"Esta versión aún no está grabada. Mientras tanto, escuchas la traducción completa.",
     n_error:"Reproducción no disponible por el momento. Inténtalo de nuevo en unos instantes.",
@@ -308,18 +294,13 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     follow_h2:"Síguenos",follow_lead:"Encuentra cada nueva sura en vídeo en nuestras cuentas.",
     contact_h2:"Contacto",contact_p:"¿Una pregunta, un comentario, un idioma que te gustaría escuchar?",contact_hint:"Respondemos lo antes posible.",
     footer:"SawtVox es el trabajo de una persona que se esfuerza, con seriedad y constancia, por facilitar el acceso al islam y su comprensión. Las voces de este sitio están generadas por inteligencia artificial."},
-  ar:{all:"الكل",favs:"★ المفضلة",fav_empty:"اضغط على نجمة مقطع لإضافته هنا.",fav:"مفضّل",arabic:"العربية + الفرنسية",fronly:"الفرنسية فقط",nav_inv:"الأدعية",nav_listen:"استمع",nav_start:"للبدء",nav_follow:"تابعنا",nav_contact:"تواصل معنا",nav_sub:"الاشتراك",nav_about:"من نحن",
+  ar:{don_t:"ساعدني في نشر الكلمات الطيبة بتبرّعك.",don_b:"تبرّع",all:"الكل",favs:"★ المفضلة",fav_empty:"اضغط على نجمة مقطع لإضافته هنا.",fav:"مفضّل",arabic:"العربية + الفرنسية",fronly:"الفرنسية فقط",nav_inv:"الأدعية",nav_listen:"استمع",nav_start:"للبدء",nav_follow:"تابعنا",nav_contact:"تواصل معنا",nav_sub:"تبرّع",nav_about:"من نحن",
     hero_h1:"الإسلام للاستماع، بلغتك.",
-    hero_p:"القرآن ثم نصوص إسلامية أخرى بالصوت، بصوت لكل شخصية. لتفهم دون قراءة العربية وبالإيقاع الذي يناسبك.",th_label:"المظهر",th_auto:"تلقائي",th_light:"فاتح",th_dark:"داكن",th_sand:"رملي",th_forest:"غابة",choose:"اختر سورة",vox1:"الراوي",vox2:"موسى",vox3:"فرعون",vox4:"الملائكة",cta1:"استمع الآن",cta2:"اكتشف الاشتراك",f1:"صوت لكل شخصية",f2:"دون أي معرفة مسبقة",f3:"سور مجانية للبدء",hero_m:"SawtVox: «صوت» (Sawt) بالعربية و«Vox» باللاتينية، وكلتاهما تعني «الصوت». الصوت مرتين.",
+    hero_p:"القرآن ثم نصوص إسلامية أخرى بالصوت، بصوت لكل شخصية. لتفهم دون قراءة العربية وبالإيقاع الذي يناسبك.",th_label:"المظهر",th_auto:"تلقائي",th_light:"فاتح",th_dark:"داكن",th_sand:"رملي",th_forest:"غابة",choose:"اختر سورة",vox1:"الراوي",vox2:"موسى",vox3:"فرعون",vox4:"الملائكة",cta1:"استمع الآن",cta2:"♥ تبرّع",f1:"صوت لكل شخصية",f2:"دون أي معرفة مسبقة",f3:"سور مجانية للبدء",hero_m:"SawtVox: «صوت» (Sawt) بالعربية و«Vox» باللاتينية، وكلتاهما تعني «الصوت». الصوت مرتين.",
     badge:"أصوات مولّدة بالذكاء الاصطناعي",
     listen_h2:"استمع",listen_lead:"اختر لغتك ثم ما تريد سماعه. يمكنك تحديد أي عدد من الخيارات.",
-    lang_label:"لغة الصوت",lang_hint:"ستُضاف لغات أخرى تدريجيًا.",legend:"ما أريد سماعه",
+    lang_label:"لغة الصوت",lang_hint:"ستُضاف لغات أخرى تدريجيًا.",
     ok:"متاح",soon:"قريبًا",
-    l_complet:["الترجمة الكاملة","النص كاملًا بلغتك."],
-    l_mots:["بعض الكلمات والعبارات","الكلمات والعبارات الأساسية فقط."],
-    l_noms:["أسماء الله","أسماء الله وصفاته فقط."],
-    l_invoc:["الأدعية","الأدعية والمناجاة فقط."],
-    l_versets:["ترجمة كل آية أو مجموعة كلمات","كل آية أو مجموعة كلمات متبوعة بترجمتها."],
     n_none:"حدّد خيارًا واحدًا على الأقل لبدء الاستماع.",
     n_fallback:"هذه النسخة لم تُسجَّل بعد. في الأثناء تستمع إلى الترجمة الكاملة.",
     n_error:"التشغيل غير متاح مؤقتًا. حاول مرة أخرى بعد قليل.",
@@ -332,18 +313,13 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     follow_h2:"تابعنا",follow_lead:"تجد كل سورة جديدة بالفيديو على حساباتنا.",
     contact_h2:"تواصل معنا",contact_p:"سؤال أو ملاحظة أو لغة تود سماعها؟",contact_hint:"نردّ في أقرب وقت ممكن.",
     footer:"SawtVox عملُ شخصٍ يجتهد بجدٍّ وإخلاص لتسهيل الوصول إلى الإسلام وفهمه. أصوات هذا الموقع مولّدة بالذكاء الاصطناعي."},
-  tr:{all:"Tümü",favs:"★ Favorilerim",fav_empty:"Buraya eklemek için bir sesin yıldızına dokunun.",fav:"Favori",arabic:"Arapça + Fransızca",fronly:"Yalnız Fransızca",nav_inv:"Dualar",nav_listen:"Dinle",nav_start:"Başlarken",nav_follow:"Bizi takip edin",nav_contact:"İletişim",nav_sub:"Abonelik",nav_about:"Hakkımızda",
+  tr:{don_t:"Güzel sözleri yaymama bir bağışla yardım edin.",don_b:"Bağış yap",all:"Tümü",favs:"★ Favorilerim",fav_empty:"Buraya eklemek için bir sesin yıldızına dokunun.",fav:"Favori",arabic:"Arapça + Fransızca",fronly:"Yalnız Fransızca",nav_inv:"Dualar",nav_listen:"Dinle",nav_start:"Başlarken",nav_follow:"Bizi takip edin",nav_contact:"İletişim",nav_sub:"Bağış yap",nav_about:"Hakkımızda",
     hero_h1:"Dinlenecek İslam, kendi dilinizde.",
-    hero_p:"Kur'an, ardından diğer İslami metinler, her konuşana ayrı bir sesle sesli olarak. Arapça okumadan, kendi hızınızda anlamak için.",th_label:"Tema",th_auto:"Otomatik",th_light:"Açık",th_dark:"Koyu",th_sand:"Kum",th_forest:"Orman",choose:"Sure seç",vox1:"Anlatıcı",vox2:"Musa",vox3:"Firavun",vox4:"Melekler",cta1:"Şimdi dinle",cta2:"Aboneliği keşfet",f1:"Her konuşana bir ses",f2:"Ön bilgi gerekmez",f3:"Başlamak için ücretsiz sureler",hero_m:"SawtVox: “Sawt” (صوت) Arapçada, “Vox” Latincede “ses” demektir. İki kez ses.",
+    hero_p:"Kur'an, ardından diğer İslami metinler, her konuşana ayrı bir sesle sesli olarak. Arapça okumadan, kendi hızınızda anlamak için.",th_label:"Tema",th_auto:"Otomatik",th_light:"Açık",th_dark:"Koyu",th_sand:"Kum",th_forest:"Orman",choose:"Sure seç",vox1:"Anlatıcı",vox2:"Musa",vox3:"Firavun",vox4:"Melekler",cta1:"Şimdi dinle",cta2:"♥ Bağış yap",f1:"Her konuşana bir ses",f2:"Ön bilgi gerekmez",f3:"Başlamak için ücretsiz sureler",hero_m:"SawtVox: “Sawt” (صوت) Arapçada, “Vox” Latincede “ses” demektir. İki kez ses.",
     badge:"Sesler yapay zekâ ile üretilmiştir",
     listen_h2:"Dinle",listen_lead:"Dilinizi, ardından duymak istediklerinizi seçin. İstediğiniz kadar seçenek işaretleyebilirsiniz.",
-    lang_label:"Ses dili",lang_hint:"Başka diller zamanla eklenecek.",legend:"Duymak istediklerim",
+    lang_label:"Ses dili",lang_hint:"Başka diller zamanla eklenecek.",
     ok:"mevcut",soon:"yakında",
-    l_complet:["Tam çeviri","Metnin tamamı, kendi dilinizde."],
-    l_mots:["Birkaç sözcük ve ifade","Yalnızca anahtar sözcükler ve ifadeler."],
-    l_noms:["Allah'ın isimleri","Yalnızca Allah'ın isim ve sıfatları."],
-    l_invoc:["Dualar","Yalnızca dualar ve niyazlar."],
-    l_versets:["Her ayetin veya sözcük grubunun çevirisi","Her ayet ya da sözcük grubu, ardından çevirisi."],
     n_none:"Dinlemeye başlamak için en az bir seçenek işaretleyin.",
     n_fallback:"Bu sürüm henüz kaydedilmedi. Şimdilik tam çeviriyi dinliyorsunuz.",
     n_error:"Oynatma geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.",
@@ -440,7 +416,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1]+(l[2]?"":" ("+tt("soon")+")");o.disabled=!l[2];sel.appendChild(o)});
     sel.value=v;
   }
-  function renderLayers(){
+  function renderLayers(){if(!$("layers"))return;
     var checked={};Array.prototype.forEach.call(document.querySelectorAll("#layers input"),function(x){checked[x.value]=x.checked});
     var first=!document.querySelector("#layers input");
     $("layers").innerHTML="";
@@ -462,7 +438,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     $("list").innerHTML="";
     SOURATES.forEach(function(s,i){
       var li=document.createElement("li");
-      li.innerHTML='<button type="button" data-i2="'+i+'"><span class="n">'+s[0]+'</span><span class="nm">'+s[1]+'<small>'+subtitle(s)+'</small></span><span class="d">'+(locked(s)?'<span aria-label="'+tx("locked_aria")+'">🔒</span> ':"")+mmss(duree(s))+'</span></button><button type="button" class="fav" data-fav="s'+s[0]+'" aria-pressed="'+estFav("s"+s[0])+'" aria-label="'+tt("fav")+' · '+s[0]+'">'+(estFav("s"+s[0])?"★":"☆")+'</button>';
+      li.innerHTML='<button type="button" data-i2="'+i+'"><span class="n">'+s[0]+'</span><span class="nm">'+s[1]+'<small>'+subtitle(s)+'</small></span><span class="d">'+(locked(s)?'':"")+mmss(duree(s))+'</span></button><button type="button" class="fav" data-fav="s'+s[0]+'" aria-pressed="'+estFav("s"+s[0])+'" aria-label="'+tt("fav")+' · '+s[0]+'">'+(estFav("s"+s[0])?"★":"☆")+'</button>';
       li.setAttribute("data-on",estFav("s"+s[0])?"1":"0");
       $("list").appendChild(li);
     });
@@ -479,10 +455,9 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
   function renderNotice(){
     notice.hidden=!noticeState;
     notice.textContent=noticeState?(tt(noticeState)||tx(noticeState)):"";
-    if(noticeState==="n_locked"&&!APP){var a=document.createElement("a");a.href="/abonnement";a.textContent=" "+tx("see_sub");a.style.fontWeight="700";notice.appendChild(a)}
   }
 
-  function chosen(){return Array.prototype.slice.call(document.querySelectorAll("#layers input:checked")).map(function(x){return x.value})}
+  function chosen(){return ["complet"]}
   function resolve(){
     var lang=$("lang").value,k=chosen().sort().join("+"),have=DISPO[lang]||{};
     if(!k)return {src:null,n:"n_none"};
@@ -557,37 +532,37 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
 
   /* ===== Accès, compte, reprise, thèmes, bouton lecture/pause ===== */
   var X={
-  fr:{paste_l:"Collez ici le lien reçu par e-mail",paste_b:"Valider le lien",ref_t:"Votre code de parrainage : {c}",ref_p:"Filleuls abonnés à l'année : {n} sur {m}. Deux filleuls = une année offerte.",locked_aria:"Réservé aux abonnés",n_locked:"Cette sourate est réservée aux abonnés.",see_sub:"Voir l'abonnement",n_friday:"Jour exceptionnel : Al-Kahf est gratuite aujourd'hui, vendredi.",
+  fr:{n_friday:"Jour exceptionnel : Al-Kahf est gratuite aujourd'hui, vendredi.",
     play:"Écouter",pause:"Pause",loading:"Chargement…",resume:"Reprendre",resume_t:"Vous écoutiez la sourate {s} à {t}.",
-    login:"Se connecter",logout:"Se déconnecter",email:"Votre adresse e-mail",send:"Recevoir le lien",sent:"C'est envoyé. Ouvrez le lien reçu par e-mail pour vous connecter.",
-    acct_free:"Accès gratuit : Al-Fatiha, les 10 dernières sourates, et Al-Kahf le vendredi.",acct_full:"Accès complet jusqu'au {d}.",acct_grace:"Votre accès s'est arrêté. Il reste quelques jours de tolérance.",
-    acct_ends:"Votre accès s'arrête dans {n} jour(s).",hello:"Connecté : {e}",theme:"Thème",th_auto:"Automatique",th_light:"Clair",th_dark:"Sombre",th_sand:"Sable",th_forest:"Forêt"},
-  en:{paste_l:"Paste the link from your e-mail here",paste_b:"Confirm the link",ref_t:"Your referral code: {c}",ref_p:"Yearly subscribers referred: {n} of {m}. Two = one free year.",locked_aria:"Subscribers only",n_locked:"This surah is for subscribers only.",see_sub:"See the subscription",n_friday:"Special day: Al-Kahf is free today, Friday.",
+    
+    
+    theme:"Thème",th_auto:"Automatique",th_light:"Clair",th_dark:"Sombre",th_sand:"Sable",th_forest:"Forêt"},
+  en:{n_friday:"Special day: Al-Kahf is free today, Friday.",
     play:"Play",pause:"Pause",loading:"Loading…",resume:"Resume",resume_t:"You were listening to surah {s} at {t}.",
-    login:"Sign in",logout:"Sign out",email:"Your e-mail address",send:"Get the link",sent:"Sent. Open the link in your e-mail to sign in.",
-    acct_free:"Free access: Al-Fatiha, the last 10 surahs, and Al-Kahf on Fridays.",acct_full:"Full access until {d}.",acct_grace:"Your access has ended. A few days of grace remain.",
-    acct_ends:"Your access ends in {n} day(s).",hello:"Signed in: {e}",theme:"Theme",th_auto:"Automatic",th_light:"Light",th_dark:"Dark",th_sand:"Sand",th_forest:"Forest"},
-  es:{paste_l:"Pega aquí el enlace de tu correo",paste_b:"Validar el enlace",ref_t:"Tu código de invitación: {c}",ref_p:"Invitados con suscripción anual: {n} de {m}. Dos = un año gratis.",locked_aria:"Solo suscriptores",n_locked:"Esta sura es solo para suscriptores.",see_sub:"Ver la suscripción",n_friday:"Día excepcional: Al-Kahf es gratis hoy, viernes.",
+    
+    
+    theme:"Theme",th_auto:"Automatic",th_light:"Light",th_dark:"Dark",th_sand:"Sand",th_forest:"Forest"},
+  es:{n_friday:"Día excepcional: Al-Kahf es gratis hoy, viernes.",
     play:"Escuchar",pause:"Pausa",loading:"Cargando…",resume:"Continuar",resume_t:"Escuchabas la sura {s} en {t}.",
-    login:"Iniciar sesión",logout:"Cerrar sesión",email:"Tu correo electrónico",send:"Recibir el enlace",sent:"Enviado. Abre el enlace de tu correo para iniciar sesión.",
-    acct_free:"Acceso gratuito: Al-Fatiha, las 10 últimas suras y Al-Kahf los viernes.",acct_full:"Acceso completo hasta el {d}.",acct_grace:"Tu acceso ha terminado. Quedan unos días de tolerancia.",
-    acct_ends:"Tu acceso termina en {n} día(s).",hello:"Sesión: {e}",theme:"Tema",th_auto:"Automático",th_light:"Claro",th_dark:"Oscuro",th_sand:"Arena",th_forest:"Bosque"},
-  ar:{paste_l:"الصق هنا الرابط الذي وصلك بالبريد",paste_b:"تأكيد الرابط",ref_t:"رمز الدعوة الخاص بك: {c}",ref_p:"المدعوون المشتركون سنويًا: {n} من {m}. اثنان = سنة مجانية.",locked_aria:"للمشتركين فقط",n_locked:"هذه السورة للمشتركين فقط.",see_sub:"عرض الاشتراك",n_friday:"يوم استثنائي: سورة الكهف مجانية اليوم، الجمعة.",
+    
+    
+    theme:"Tema",th_auto:"Automático",th_light:"Claro",th_dark:"Oscuro",th_sand:"Arena",th_forest:"Bosque"},
+  ar:{n_friday:"يوم استثنائي: سورة الكهف مجانية اليوم، الجمعة.",
     play:"استمع",pause:"إيقاف مؤقت",loading:"جارٍ التحميل…",resume:"متابعة",resume_t:"كنت تستمع إلى السورة {s} عند {t}.",
-    login:"تسجيل الدخول",logout:"تسجيل الخروج",email:"بريدك الإلكتروني",send:"استلام الرابط",sent:"تم الإرسال. افتح الرابط في بريدك لتسجيل الدخول.",
-    acct_free:"وصول مجاني: الفاتحة وآخر 10 سور والكهف يوم الجمعة.",acct_full:"وصول كامل حتى {d}.",acct_grace:"انتهى وصولك. تبقّت أيام قليلة من المهلة.",
-    acct_ends:"ينتهي وصولك بعد {n} يوم.",hello:"مسجَّل: {e}",theme:"المظهر",th_auto:"تلقائي",th_light:"فاتح",th_dark:"داكن",th_sand:"رملي",th_forest:"غابة"},
-  tr:{paste_l:"E-postadaki bağlantıyı buraya yapıştırın",paste_b:"Bağlantıyı doğrula",ref_t:"Davet kodunuz: {c}",ref_p:"Yıllık abone olan davetliler: {n} / {m}. İki kişi = bir yıl ücretsiz.",locked_aria:"Yalnızca aboneler",n_locked:"Bu sure yalnızca abonelere açıktır.",see_sub:"Aboneliği gör",n_friday:"Özel gün: Kehf suresi bugün, cuma günü ücretsiz.",
+    
+    
+    theme:"المظهر",th_auto:"تلقائي",th_light:"فاتح",th_dark:"داكن",th_sand:"رملي",th_forest:"غابة"},
+  tr:{n_friday:"Özel gün: Kehf suresi bugün, cuma günü ücretsiz.",
     play:"Dinle",pause:"Duraklat",loading:"Yükleniyor…",resume:"Devam et",resume_t:"{s}. sureyi {t} noktasında dinliyordunuz.",
-    login:"Giriş yap",logout:"Çıkış yap",email:"E-posta adresiniz",send:"Bağlantıyı al",sent:"Gönderildi. Giriş yapmak için e-postadaki bağlantıyı açın.",
-    acct_free:"Ücretsiz erişim: Fâtiha, son 10 sure ve cuma günleri Kehf.",acct_full:"{d} tarihine kadar tam erişim.",acct_grace:"Erişiminiz sona erdi. Birkaç günlük tolerans kaldı.",
-    acct_ends:"Erişiminiz {n} gün sonra sona erecek.",hello:"Giriş yapıldı: {e}",theme:"Tema",th_auto:"Otomatik",th_light:"Açık",th_dark:"Koyu",th_sand:"Kum",th_forest:"Orman"}
+    
+    
+    theme:"Tema",th_auto:"Otomatik",th_light:"Açık",th_dark:"Koyu",th_sand:"Kum",th_forest:"Orman"}
   };
   function tx(k,v){var s=(X[ui]&&X[ui][k])||X.fr[k]||k;if(v)for(var a in v)s=s.replace("{"+a+"}",v[a]);return s}
   function nowS(){return Math.floor(Date.now()/1000)}
   function friday(){return new Date().getDay()===5}
   function isFree(n){return n===1||n>=105||(n===18&&friday())}
-  function locked(s){if(!PAYWALL)return false;if(isFree(s[0]))return false;return !(ent&&ent.until>nowS())}
+  function locked(s){return false}
   function fmtD(sec){try{return new Date(sec*1000).toLocaleDateString(ui,{day:"numeric",month:"long",year:"numeric"})}catch(e){return ""}}
   function post(path,body){var h={"Content-Type":"application/json"},se=sess();if(se)h.Authorization="Bearer "+se;return fetch(API+path,{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}})})}
 
@@ -604,7 +579,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     '.sv-btn{font:inherit;font-weight:700;padding:9px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}.sv-btn.ghost{background:transparent;color:var(--accent)}'+
     '.sv-resume{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}'+
     '.sv-theme{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}.sv-theme select{width:auto;padding:6px 8px;font-size:14px}'+
-    'body.app a[href="/abonnement"],body.app a[href="/don"],body.app .tiles a.hot{display:none!important}';
+    'body.app a[href="/don"],body.app .tiles a.hot{display:none!important}';
     document.head.appendChild(st);
   })();
   function applyTheme(t){
@@ -667,39 +642,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
   var strip=document.createElement("div");strip.className="sv-strip";strip.hidden=true;
   var cardEl=document.querySelector(".player .card");cardEl.parentNode.insertBefore(strip,cardEl);
   var showForm=false,sentOk=false;
-  function renderStrip(){
-    if(!APP){strip.hidden=true;return}
-    strip.hidden=false;strip.innerHTML="";
-    function p(t){var e=document.createElement("p");e.textContent=t;strip.appendChild(e);return e}
-    function btn(t,cls,fn){var b=document.createElement("button");b.type="button";b.className="sv-btn "+(cls||"");b.textContent=t;b.addEventListener("click",fn);strip.appendChild(b);return b}
-    if(!sess()||!me){
-      p(tx("acct_free"));
-      if(!showForm){btn(tx("login"),"",function(){showForm=true;renderStrip()});return}
-      var lab=document.createElement("label");lab.textContent=tx("email");lab.setAttribute("for","svmail");strip.appendChild(lab);
-      var inp=document.createElement("input");inp.type="email";inp.id="svmail";inp.autocomplete="email";inp.inputMode="email";strip.appendChild(inp);
-      btn(tx("send"),"",function(){
-        var m=(inp.value||"").trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return;
-        post("/auth/start",{email:m}).then(function(){sentOk=true;renderStrip()});
-      });
-      if(sentOk){
-        p(tx("sent"));
-        var lk=document.createElement("input");lk.type="text";lk.id="svlink";lk.placeholder=tx("paste_l");lk.autocomplete="off";strip.appendChild(lk);
-        btn(tx("paste_b"),"ghost",function(){
-          var v=(lk.value||"").trim(),t=v;
-          try{var u=new URL(v);t=u.searchParams.get("login")||""}catch(e){var mm=v.match(/login=([^&\s]+)/);if(mm)t=decodeURIComponent(mm[1])}
-          if(t)consume(t)
-        });
-      }
-      return;
-    }
-    p(tx("hello",{e:me.email}));
-    if(ent&&ent.until>nowS()){
-      if(ent.active)p(tx("acct_full",{d:fmtD(ent.periodEnd)}));else p(tx("acct_grace"));
-      if(ent.willEnd&&ent.active){var n=Math.max(1,Math.ceil((ent.periodEnd-nowS())/86400));if(n<=7)p(tx("acct_ends",{n:n}))}
-    }else p(tx("acct_free"));
-    if(me.refCode){var rc=p(tx("ref_t",{c:me.refCode}));var rf=me.referral||{pending:0,rewarded:0,needed:2};p(tx("ref_p",{n:rf.pending,m:rf.needed}))}
-    btn(tx("logout"),"ghost",function(){try{localStorage.removeItem("sv-session")}catch(e){}me=null;ent=null;tok=null;refreshAll()});
-  }
+  function renderStrip(){strip.hidden=true}
   function loadMe(){
     if(!sess()){me=null;ent=null;return Promise.resolve()}
     return post("/me").then(function(r){
@@ -747,7 +690,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
   $("favtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;favSeuls=b.getAttribute("data-v")==="1";
     Array.prototype.forEach.call($("favtabs").children,function(x){x.setAttribute("aria-pressed",String(x===b))});
     $("list").setAttribute("data-favs",favSeuls?"1":"0");filtrer()});
-  $("layers").addEventListener("change",function(){
+  if($("layers"))$("layers").addEventListener("change",function(){
     var r=resolve();noticeState=r.n;renderNotice();
     if(current!==null){var t=audio.currentTime,was=!audio.paused;
       if(r.src){setSource(SOURATES[current],was,t)}else{load(current,false)}}
