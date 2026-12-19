@@ -337,33 +337,43 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
   /* ===== Catalogue : [numéro, nom, titre FR, titre EN, nom arabe, durée en s] ===== */
   var SOURATES=[
     [1,"Al-Fâtiha","L'Ouverture","The Opening","الفاتحة",61],
-    [12,"Yûsuf","Joseph","Joseph","يوسف",2669],
-    [18,"Al-Kahf","La Caverne","The Cave","الكهف",2392],
-    [19,"Maryam","Marie","Mary","مريم",1530],
-    [31,"Luqmân","Louqmân","Luqman","لقمان",819],
+    [12,"Yûsuf","Joseph","Joseph","يوسف",2687],
+    [18,"Al-Kahf","La Caverne","The Cave","الكهف",2399],
+    [19,"Maryam","Marie","Mary","مريم",1562],
+    [31,"Luqmân","Louqmân","Luqman","لقمان",453],
     [32,"As-Sajda","La Prosternation","The Prostration","السجدة",567],
-    [36,"Yâ-Sîn","Yâ-Sîn","Ya-Sin","يس",1138],
-    [44,"Ad-Dukhân","La Fumée","The Smoke","الدخان",598],
-    [55,"Ar-Rahmân","Le Tout Miséricordieux","The Most Merciful","الرحمن",694],
+    [36,"Yâ-Sîn","Yâ-Sîn","Ya-Sin","يس",1157],
+    [44,"Ad-Dukhân","La Fumée","The Smoke","الدخان",606],
+    [49,"Al-Hujurât","Les Appartements","The Private Rooms","الحجرات",559],
+    [53,"An-Najm","L'Étoile","The Star","النجم",599],
+    [55,"Ar-Rahmân","Le Tout Miséricordieux","The Most Merciful","الرحمن",698],
     [56,"Al-Wâqi‘a","L'Événement","The Inevitable Event","الواقعة",740],
+    [57,"Al-Hadîd","Le Fer","The Iron","الحديد",919],
+    [58,"Al-Mujâdala","La Discussion","The Pleading Woman","المجادلة",727],
+    [59,"Al-Hashr","L'Exode","The Exile","الحشر",698],
+    [60,"Al-Mumtahana","L'Éprouvée","She That Is Examined","الممتحنة",551],
+    [61,"As-Saff","Le Rang","The Ranks","الصف",340],
+    [62,"Al-Jumu‘a","Le Vendredi","Friday","الجمعة",275],
+    [63,"Al-Munâfiqûn","Les Hypocrites","The Hypocrites","المنافقون",297],
+    [64,"At-Taghâbun","La Grande Perte","Mutual Disillusion","التغابن",428],
     [65,"At-Talâq","Le Divorce","Divorce","الطلاق",434],
-    [67,"Al-Mulk","La Royauté","The Sovereignty","الملك",515],
+    [67,"Al-Mulk","La Royauté","The Sovereignty","الملك",532],
     [69,"Al-Hâqqa","Celle qui montre la vérité","The Reality","الحاقة",455],
     [70,"Al-Ma'ârij","Les Voies d'ascension","The Ascending Stairways","المعارج",388],
     [72,"Al-Jinn","Les Djinns","The Jinn","الجن",436],
-    [73,"Al-Muzzammil","L'Enveloppé","The Enshrouded One","المزمل",331],
+    [73,"Al-Muzzammil","L'Enveloppé","The Enshrouded One","المزمل",339],
     [74,"Al-Muddaththir","Le Revêtu d'un manteau","The Cloaked One","المدثر",459],
     [75,"Al-Qiyâma","La Résurrection","The Resurrection","القيامة",310],
     [76,"Al-Insân","L'Homme","The Human","الإنسان",421],
     [77,"Al-Mursalât","Les Envoyés","Those Sent Forth","المرسلات",378],
-    [78,"An-Naba’","La Nouvelle","The Tidings","النبإ",337],
+    [78,"An-Naba’","La Nouvelle","The Tidings","النبإ",344],
     [79,"An-Nâzi‘ât","Les Anges qui arrachent","Those Who Pull Out","النازعات",347],
     [80,"‘Abasa","Il s'est renfrogné","He Frowned","عبس",271],
     [81,"At-Takwîr","L'Obscurcissement","The Overthrowing","التكوير",202],
     [82,"Al-Infitâr","La Rupture","The Cleaving","الانفطار",153],
     [83,"Al-Mutaffifîn","Les Fraudeurs","The Defrauders","المطففين",304],
     [84,"Al-Inshiqâq","La Déchirure","The Splitting Open","الانشقاق",200],
-    [85,"Al-Burûj","Les Constellations","The Mansions of the Stars","البروج",197],
+    [85,"Al-Burûj","Les Constellations","The Mansions of the Stars","البروج",201],
     [86,"At-Târiq","L'Astre nocturne","The Nightcomer","الطارق",126],
     [87,"Al-A‘lâ","Le Très-Haut","The Most High","الأعلى",145],
     [88,"Al-Ghâshiya","L'Enveloppante","The Overwhelming","الغاشية",173],
@@ -483,7 +493,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
       $("frseul").checked=!$("arabe").checked;$("arabeBox").hidden=false;renderList();renderNow();if(window.__svResume)window.__svResume();
     }).catch(function(){});
   }
-  var DUREE_FR={1:40,12:1378,18:1229,19:817,31:446,32:291,36:575,44:311,55:370,56:379,65:223,67:284,69:236,70:197,72:226,73:180,74:240,75:168,76:216,77:200,78:176,79:185,80:140,81:108,82:85,83:156,84:105,85:111,86:71,87:82,88:91,89:135,90:81,91:75,92:86,93:54,94:37,95:41,96:79,97:33,98:83,99:43,100:51,101:42,102:39,103:24,104:38,105:29,106:26,107:33,108:22,109:30,110:31,111:29,112:28,113:30,114:31};
+  var DUREE_FR={1:40,12:1380,18:1229,19:815,31:447,32:291,36:577,44:311,55:370,56:379,65:223,67:283,69:236,70:197,72:226,73:180,74:240,75:168,76:216,77:200,78:176,79:185,80:140,81:108,82:85,83:156,84:105,85:111,86:71,87:82,88:91,89:135,90:81,91:75,92:86,93:54,94:37,95:41,96:79,97:33,98:83,99:43,100:51,101:42,102:39,103:24,104:38,105:29,106:26,107:33,108:22,109:30,110:31,111:29,112:28,113:30,114:31};
   function duree(s){return avecArabe()?s[5]:DUREE_FR[s[0]]||s[5]}
   function playUrl(s){return getToken().then(function(t){return API+"/hls/"+(avecArabe()?"s":"fs")+pad(s[0])+"/index.m3u8?t="+encodeURIComponent(t)})}
   function setSource(s,play,seek){

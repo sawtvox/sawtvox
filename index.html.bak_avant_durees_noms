@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SawtVox · L'islam à écouter, dans votre langue</title>
+<meta name="description" content="Le Coran, puis d'autres textes islamiques, en audio pour les non-arabophones, avec une voix par personnage. Sourates gratuites pour commencer. Sawt = voix en arabe, Vox = voix en latin.">
+<link rel="canonical" href="https://sawtvox.com/">
+<meta name="theme-color" content="#12303a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SawtVox">
+<meta property="og:title" content="SawtVox · L'islam à écouter, dans votre langue">
+<meta property="og:description" content="Textes islamiques en audio, une voix par personnage, pour comprendre sans lire l'arabe. Sawt = voix en arabe, Vox = voix en latin.">
+<meta property="og:url" content="https://sawtvox.com/">
+<meta property="og:image" content="https://sawtvox.com/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sawtvox.com/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%2312303a'/%3E%3Cg fill='%235cc0d0'%3E%3Crect x='22' y='40' width='8' height='16' rx='4'/%3E%3Crect x='34' y='28' width='8' height='40' rx='4'/%3E%3Crect x='46' y='18' width='8' height='60' rx='4'/%3E%3Crect x='58' y='30' width='8' height='36' rx='4'/%3E%3Crect x='70' y='40' width='8' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SawtVox","url":"https://sawtvox.com/","inLanguage":["fr","en","es","ar","tr"],"description":"Le Coran puis d'autres textes islamiques en audio pour les non-arabophones, avec une voix par personnage. Sawt = voix en arabe, Vox = voix en latin."},{"@type":"Organization","name":"SawtVox","url":"https://sawtvox.com/","logo":"https://sawtvox.com/og.png","email":"contact@sawtvox.com","sameAs":["https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw","https://www.facebook.com/profile.php?id=61597533320427","https://www.instagram.com/sawtvox/"]}]}</script>
+<script>try{var __t=localStorage.getItem("sv-theme");if(__t&&__t!=="auto")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: page sobre, fond bleu-gris très clair, encre ardoise, accent bleu pétrole. Colonne unique, lecteur au centre. Interface multilingue (RTL pris en charge). */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#15222c; --muted:#5a6b78; --line:#d9e1e7;
+  --accent:#1f6b7a; --accent-ink:#ffffff; --accent-soft:#e1eff2; --warn-soft:#fff4dc; --warn-ink:#6b4a00;
+  --font-display:'Sora','Segoe UI',system-ui,sans-serif; --font-body:'Manrope','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1820; --surface:#16222c; --ink:#e8eef2; --muted:#9bacb8; --line:#27384a;
+  --accent:#5cc0d0; --accent-ink:#0b1a20; --accent-soft:#183540; --warn-soft:#3a2f12; --warn-ink:#f1d48a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1820; --surface:#16222c; --ink:#e8eef2; --muted:#9bacb8; --line:#27384a;
+  --accent:#5cc0d0; --accent-ink:#0b1a20; --accent-soft:#183540; --warn-soft:#3a2f12; --warn-ink:#f1d48a; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);line-height:1.3;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.donmini{margin:14px 0 0;font-size:15.5px;color:var(--muted)}
+.donmini a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cta-don{background:linear-gradient(135deg,#e0527a,#f08a4b);color:#fff!important;border-color:transparent!important;font-weight:700}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:22px;color:var(--ink);text-decoration:none;direction:ltr}
+.logo b{font-weight:700}.logo .w{font-weight:500;color:var(--muted)}
+.logo svg{display:block}
+.right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav.links{display:flex;gap:18px;font-size:15px;font-weight:600;flex-wrap:wrap}
+nav.links a{color:var(--muted);text-decoration:none}
+nav.links a:hover{color:var(--accent)}
+#ui{width:auto;padding:7px 10px;font-size:15px}
+.badge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut" aria-label="SawtVox">
+      <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><g fill="var(--accent)"><rect x="1" y="9" width="3.5" height="6" rx="1.7"/><rect x="7" y="4" width="3.5" height="16" rx="1.7"/><rect x="13" y="0" width="3.5" height="24" rx="1.7"/><rect x="19" y="5" width="3.5" height="14" rx="1.7"/><rect x="25" y="9" width="3.5" height="6" rx="1.7"/></g></svg>
+      <span><span class="w">sawt</span><b>vox</b></span>
+    </a>
+    <div class="right">
+      <nav class="links" aria-label="Navigation">
+        <a href="#ecouter" data-i="nav_listen"></a><a href="/invocations" data-i="nav_inv"></a><a href="#suivre" data-i="nav_follow"></a><a href="/don" data-i="nav_sub"></a><a href="/qui-sommes-nous" data-i="nav_about"></a><a href="/contact" data-i="nav_contact"></a>
+      </nav>
+      <select id="ui" aria-label="Langue du site / Site language">
+        <option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option><option value="tr">Türkçe</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 36px}
+.hero h1{font-size:clamp(30px,6vw,48px);font-weight:700;max-width:18ch}
+.hero p{max-width:60ch;color:var(--muted);font-size:19px;margin:18px 0 0}
+.hero .badge{display:inline-block;margin-top:22px}
+</style>
+<section class="stage" id="haut">
+  <div class="wrap">
+    <div class="shead">
+      <h1 data-i="hero_h1"></h1>
+      <p data-i="hero_p"></p>
+    </div>
+    <div class="pcard" id="pcard" data-playing="0">
+      <div class="art" id="art"><svg viewBox="0 0 30 24" aria-hidden="true"><g fill="#fff" class="eqbars"><rect x="1.0" y="9" width="3.5" height="6" rx="1.7" style="animation-delay:0.00s"/><rect x="7.0" y="4" width="3.5" height="16" rx="1.7" style="animation-delay:0.17s"/><rect x="13.0" y="0" width="3.5" height="24" rx="1.7" style="animation-delay:0.34s"/><rect x="19.0" y="5" width="3.5" height="14" rx="1.7" style="animation-delay:0.51s"/><rect x="25.0" y="8" width="3.5" height="8" rx="1.7" style="animation-delay:0.68s"/></g></svg></div>
+      <div class="pmeta">
+        <h2 id="pTitle">&nbsp;</h2>
+        <div class="psub" id="pSub">&nbsp;</div>
+      </div>
+      <div class="pseek"><span id="tCur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="tDur">0:00</span></div>
+      <div class="pctl">
+        <button id="bPrev" aria-label="Précédent"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+        <button id="bBack" aria-label="-15 s"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+        <button id="bPlay" class="play" aria-label="Lecture"><svg id="icoPlay" viewBox="0 0 24 24" width="38" height="38"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><svg id="icoPause" viewBox="0 0 24 24" width="38" height="38" hidden><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button id="bFwd" aria-label="+15 s"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg></button>
+        <button id="bNext" aria-label="Suivant"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
+      </div>
+      <div class="parabe" id="arabeBox" role="radiogroup" hidden><label><input type="radio" name="version" id="arabe" checked><span data-i="arabic">Arabe + français</span></label><label><input type="radio" name="version" id="frseul"><span data-i="fronly">Français seul</span></label></div>
+      <div class="voices"><span class="vl" data-i="f1"></span><ul id="voices"><li data-i="vox1"></li><li data-i="vox2"></li><li data-i="vox3"></li><li data-i="vox4"></li></ul></div>
+      <div class="plinks"><a href="#ecouter" data-i="choose"></a><a href="/don" class="cta-don" data-i="cta2"></a><button id="bRate" type="button">1×</button></div>
+    </div>
+    <p class="meaning" data-i="hero_m"></p>
+    <p class="donmini"><span data-i="don_t"></span> <a href="/don" data-i="don_b"></a> <span aria-hidden="true">♥</span></p>
+    <span class="badge" data-i="badge"></span>
+  </div>
+</section>
+
+<style>
+.player{padding:8px 0 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.player h2{font-size:26px;margin-bottom:6px}
+.player .lead{color:var(--muted);margin:0 0 20px}
+.opts{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:720px){.opts{grid-template-columns:240px 1fr}}
+.field .t{display:block;font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.layers{display:grid;gap:8px}
+.layer{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.layer:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.layer input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.layer strong{display:block;font-size:16px}
+.layer small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);margin-inline-start:8px;vertical-align:1px;white-space:nowrap}
+.tag.ok{background:var(--accent);color:var(--accent-ink)}
+.notice{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn-ink);font-size:15px}
+.notice[hidden]{display:none}
+.now{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.now h3{font-size:20px}
+.now .sub{color:var(--muted);font-size:15px;margin:2px 0 12px}
+audio{width:100%;display:block}
+.speed{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.speed select{width:auto}
+.list{list-style:none;margin:20px 0 0;padding:6px;display:grid;gap:6px;max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.list button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer}
+.list button:hover{background:var(--accent-soft)}
+.list button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.list .n{font-variant-numeric:tabular-nums;font-weight:700;min-width:2.4em;opacity:.8}
+.list .nm{flex:1;min-width:0}
+.list .nm small{display:block;opacity:.75;font-size:13px}
+.list .d{font-variant-numeric:tabular-nums;font-size:14px;opacity:.8;direction:ltr}
+.list button:focus-visible{outline:3px solid var(--accent);outline-offset:-2px}
+</style>
+<section class="player" id="ecouter">
+  <div class="wrap">
+    <div class="card">
+      <h2 data-i="listen_h2"></h2>
+      <p class="lead" data-i="listen_lead"></p>
+
+      <div class="opts">
+        <div class="field">
+          <label class="t" for="lang" data-i="lang_label"></label>
+          <select id="lang"></select>
+          <p class="hint" data-i="lang_hint"></p>
+        </div>
+      </div>
+
+      <div class="notice" id="notice" role="status" hidden></div>
+
+      <div class="now">
+        <h3 id="nowTitle"></h3>
+        <p class="sub" id="nowSub"></p>
+        <audio id="audio" controls controlsList="nodownload noplaybackrate" preload="none" oncontextmenu="return false"></audio>
+        <div class="speed">
+          <label for="rate" data-i="speed"></label>
+          <select id="rate"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
+        </div>
+      </div>
+
+      <div class="favtabs" id="favtabs"><button type="button" data-v="0" aria-pressed="true" data-i="all">Tout</button><button type="button" data-v="1" aria-pressed="false" data-i="favs">★ Mes favoris</button></div>
+      <p class="hint" id="favVide" data-i="fav_empty" hidden></p>
+
+      <ul class="list" id="list"></ul>
+      <p class="hint" data-i="list_hint"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.start{padding:16px 0 48px}
+.start h2{font-size:26px;margin-bottom:18px}
+.three{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card h3{font-size:18px;margin-bottom:6px}
+.three .card p{margin:0;color:var(--muted);font-size:16px}
+</style>
+
+<style>
+.follow{padding:8px 0 48px}
+.follow h2{font-size:26px;margin-bottom:6px}
+.follow .lead{color:var(--muted);margin:0 0 18px}
+.nets{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:720px){.nets{grid-template-columns:repeat(4,1fr)}}
+.net.logo{align-items:center;text-align:center;gap:6px;padding:16px}.net.logo .sub{color:var(--accent);font-weight:700;font-size:14px}
+a.net{text-decoration:none;color:inherit}a.net:hover{border-color:var(--accent)}.net{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.net b{font-family:var(--font-display)}.net span{color:var(--muted);font-size:14px}
+</style>
+<section class="follow" id="suivre">
+  <div class="wrap big">
+    <div class="nets">
+      <a class="net logo" href="https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw?sub_confirmation=1" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="#ff0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><b>YouTube</b><span class="sub" data-k="s"></span></a>
+      <a class="net logo" href="https://www.facebook.com/profile.php?id=61597533320427" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path d="M13.2 19v-6h2l.4-2.4h-2.4V9.2c0-.7.3-1.2 1.3-1.2h1.2V6c-.3 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.6H8.8V13h2.1v6z" fill="#fff"/></svg><b>Facebook</b><span class="sub" data-k="f"></span></a>
+      <a class="net logo" href="https://www.instagram.com/sawtvox/" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#ig)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/></svg><b>Instagram</b><span class="sub" data-k="f"></span></a>
+      <a class="net logo" href="/contact" ><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="3" fill="#5cc0d0"/><path d="M3 7l9 6 9-6" fill="none" stroke="#0f1820" stroke-width="2"/></svg><b>E-mail</b><span class="sub" data-k="m"></span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:8px 0 56px}
+.contact h2{font-size:26px;margin-bottom:8px}
+.contact p{margin:0;color:var(--muted)}
+.contact .addr{font-weight:700;color:var(--ink);font-size:19px;direction:ltr;unicode-bidi:isolate;text-align:start}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0;color:var(--muted);font-size:14px}
+</style>
+<footer><div class="wrap"><div data-i="footer"></div><p style="margin:10px 0 0"><a href="/don" style="color:var(--accent);font-weight:700">♥ Soutenir SawtVox</a> · <a href="https://ko-fi.com/sawtvox" style="color:var(--accent)">Ko-fi</a> · <a href="https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw" style="color:var(--accent)">YouTube</a> · <a href="https://www.facebook.com/profile.php?id=61597533320427" style="color:var(--accent)">Facebook</a> · <a href="https://www.instagram.com/sawtvox/" style="color:var(--accent)">Instagram</a> · <a href="/contact" style="color:var(--accent)">E-mail</a> · <a href="/confidentialite" style="color:var(--accent)">Confidentialité</a></p></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="/assets/parties.js"></script>
+<script src="/lecture.js"></script>
+<script src="/hadiths.js"></script>
+<script>
+(function(){
+  /* ===== Textes de l'interface, par langue ===== */
+  var T={
+  fr:{don_t:"Aidez-moi à propager les bonnes paroles en faisant un don.",don_b:"Faire un don",all:"Tout",favs:"★ Mes favoris",fav_empty:"Touchez l’étoile d’un audio pour l’ajouter ici.",fav:"Favori",arabic:"Arabe + français",fronly:"Français seul",nav_inv:"Invocations",nav_listen:"Écouter",nav_start:"Pour commencer",nav_follow:"Nous suivre",nav_contact:"Contact",nav_sub:"Faire un don",nav_about:"Qui sommes-nous",
+    hero_h1:"L'islam à écouter, dans votre langue.",
+    hero_p:"Le Coran, puis d'autres textes islamiques, en audio, avec une voix par personnage. Pour comprendre sans lire l'arabe, à votre rythme.",th_label:"Thème",th_auto:"Auto",th_light:"Clair",th_dark:"Sombre",th_sand:"Sable",th_forest:"Forêt",choose:"Choisir une sourate",vox1:"Narrateur",vox2:"Moïse",vox3:"Pharaon",vox4:"Les anges",cta1:"Écouter maintenant",cta2:"♥ Faire un don",f1:"Une voix par personnage",f2:"Aucun prérequis",f3:"Sourates gratuites pour commencer",hero_m:"SawtVox : « Sawt » (صوت) signifie « voix » en arabe, « Vox » signifie « voix » en latin. La voix, deux fois.",
+    badge:"Voix générées par intelligence artificielle",
+    listen_h2:"Écouter",listen_lead:"Choisissez votre langue, puis ce que vous voulez entendre. Vous pouvez cocher autant de choix que vous voulez.",
+    lang_label:"Langue de l'audio",lang_hint:"D'autres langues arriveront au fur et à mesure.",
+    ok:"disponible",soon:"bientôt",
+    n_none:"Cochez au moins un choix pour lancer l'écoute.",
+    n_fallback:"Cette version n'est pas encore enregistrée. En attendant, vous écoutez la traduction complète.",
+    n_error:"Lecture momentanément indisponible. Réessayez dans un instant.",
+    now_t:"Choisissez une sourate",now_s:"Pour une première écoute, une sourate courte comme Al-Ikhlâs (moins d'une minute) est un bon départ.",
+    surah:"Sourate",speed:"Vitesse",list_label:"Sourates disponibles",list_hint:"Les autres sourates seront ajoutées régulièrement.",
+    start_h2:"Pour commencer",
+    c1_h:"Aucun prérequis",c1_p:"Le texte est lu en français, à voix claire. Les mots arabes les plus importants sont prononcés avec soin.",
+    c2_h:"Une voix par personnage",c2_p:"Quand le texte change d'interlocuteur, la voix change aussi. C'est plus simple de suivre qui parle.",
+    c3_h:"À votre rythme",c3_p:"Écoutez une sourate courte, mettez en pause, réglez la vitesse. Rien d'autre à faire.",
+    follow_h2:"Nous suivre",follow_lead:"Retrouvez chaque nouvelle sourate en vidéo sur nos comptes.",
+    contact_h2:"Contact",contact_p:"Une question, une remarque, une langue que vous aimeriez entendre ?",contact_hint:"Nous répondons dès que possible.",
+    footer:"SawtVox est le travail d’une personne qui s’efforce, avec sérieux et persévérance, de faciliter l’accès à l’islam et sa compréhension. Les voix de ce site sont générées par intelligence artificielle."},
+  en:{don_t:"Help me spread the good words by making a donation.",don_b:"Donate",all:"All",favs:"★ My favorites",fav_empty:"Tap the star next to an audio to add it here.",fav:"Favorite",arabic:"Arabic + French",fronly:"French only",nav_inv:"Supplications",nav_listen:"Listen",nav_start:"Getting started",nav_follow:"Follow us",nav_contact:"Contact",nav_sub:"Donate",nav_about:"About us",
+    hero_h1:"Islam to listen to, in your language.",
+    hero_p:"The Quran, then other Islamic texts, in audio, with one voice per speaker. Understand without reading Arabic, at your own pace.",th_label:"Theme",th_auto:"Auto",th_light:"Light",th_dark:"Dark",th_sand:"Sand",th_forest:"Forest",choose:"Choose a surah",vox1:"Narrator",vox2:"Moses",vox3:"Pharaoh",vox4:"The angels",cta1:"Listen now",cta2:"♥ Donate",f1:"One voice per speaker",f2:"No prior knowledge needed",f3:"Free surahs to start",hero_m:"SawtVox: “Sawt” (صوت) means “voice” in Arabic, “Vox” means “voice” in Latin. Voice, twice over.",
+    badge:"Voices generated by artificial intelligence",
+    listen_h2:"Listen",listen_lead:"Choose your language, then what you want to hear. You can tick as many options as you like.",
+    lang_label:"Audio language",lang_hint:"More languages will follow.",
+    ok:"available",soon:"soon",
+    n_none:"Tick at least one option to start listening.",
+    n_fallback:"This version isn't recorded yet. For now, you're hearing the full translation.",
+    n_error:"Playback is temporarily unavailable. Please try again shortly.",
+    now_t:"Choose a surah",now_s:"For a first listen, a short surah like Al-Ikhlas (under a minute) is a good start.",
+    surah:"Surah",speed:"Speed",list_label:"Available surahs",list_hint:"More surahs will be added regularly.",
+    start_h2:"Getting started",
+    c1_h:"No prior knowledge",c1_p:"The text is read in French, in a clear voice. The most important Arabic words are pronounced with care.",
+    c2_h:"One voice per speaker",c2_p:"When the speaker changes in the text, the voice changes too. It's easier to follow who is speaking.",
+    c3_h:"At your own pace",c3_p:"Listen to a short surah, pause, adjust the speed. Nothing else to do.",
+    follow_h2:"Follow us",follow_lead:"Find every new surah as a video on our accounts.",
+    contact_h2:"Contact",contact_p:"A question, a remark, a language you'd like to hear?",contact_hint:"We reply as soon as we can.",
+    footer:"SawtVox is the work of one person who works hard, with care and perseverance, to make Islam easier to access and understand. The voices on this site are generated by artificial intelligence."},
+  es:{don_t:"Ayúdame a difundir las buenas palabras con una donación.",don_b:"Donar",all:"Todo",favs:"★ Mis favoritos",fav_empty:"Toca la estrella de un audio para añadirlo aquí.",fav:"Favorito",arabic:"Árabe + francés",fronly:"Solo francés",nav_inv:"Invocaciones",nav_listen:"Escuchar",nav_start:"Para empezar",nav_follow:"Síguenos",nav_contact:"Contacto",nav_sub:"Donar",nav_about:"Quiénes somos",
+    hero_h1:"El islam para escuchar, en tu idioma.",
+    hero_p:"El Corán y luego otros textos islámicos, en audio, con una voz por personaje. Para entender sin leer árabe, a tu ritmo.",th_label:"Tema",th_auto:"Auto",th_light:"Claro",th_dark:"Oscuro",th_sand:"Arena",th_forest:"Bosque",choose:"Elegir una sura",vox1:"Narrador",vox2:"Moisés",vox3:"Faraón",vox4:"Los ángeles",cta1:"Escuchar ahora",cta2:"♥ Donar",f1:"Una voz por personaje",f2:"Sin conocimientos previos",f3:"Suras gratis para empezar",hero_m:"SawtVox: «Sawt» (صوت) significa «voz» en árabe, «Vox» significa «voz» en latín. La voz, dos veces.",
+    badge:"Voces generadas por inteligencia artificial",
+    listen_h2:"Escuchar",listen_lead:"Elige tu idioma y lo que quieres escuchar. Puedes marcar tantas opciones como quieras.",
+    lang_label:"Idioma del audio",lang_hint:"Iremos añadiendo más idiomas.",
+    ok:"disponible",soon:"pronto",
+    n_none:"Marca al menos una opción para empezar a escuchar.",
+    n_fallback:"Esta versión aún no está grabada. Mientras tanto, escuchas la traducción completa.",
+    n_error:"Reproducción no disponible por el momento. Inténtalo de nuevo en unos instantes.",
+    now_t:"Elige una sura",now_s:"Para una primera escucha, una sura corta como Al-Ikhlas (menos de un minuto) es un buen comienzo.",
+    surah:"Sura",speed:"Velocidad",list_label:"Suras disponibles",list_hint:"Se añadirán más suras con regularidad.",
+    start_h2:"Para empezar",
+    c1_h:"Sin conocimientos previos",c1_p:"El texto se lee en francés, con voz clara. Las palabras árabes más importantes se pronuncian con cuidado.",
+    c2_h:"Una voz por personaje",c2_p:"Cuando cambia el interlocutor en el texto, cambia también la voz. Es más fácil seguir quién habla.",
+    c3_h:"A tu ritmo",c3_p:"Escucha una sura corta, pausa, ajusta la velocidad. No hay nada más que hacer.",
+    follow_h2:"Síguenos",follow_lead:"Encuentra cada nueva sura en vídeo en nuestras cuentas.",
+    contact_h2:"Contacto",contact_p:"¿Una pregunta, un comentario, un idioma que te gustaría escuchar?",contact_hint:"Respondemos lo antes posible.",
+    footer:"SawtVox es el trabajo de una persona que se esfuerza, con seriedad y constancia, por facilitar el acceso al islam y su comprensión. Las voces de este sitio están generadas por inteligencia artificial."},
+  ar:{don_t:"ساعدني في نشر الكلمات الطيبة بتبرّعك.",don_b:"تبرّع",all:"الكل",favs:"★ المفضلة",fav_empty:"اضغط على نجمة مقطع لإضافته هنا.",fav:"مفضّل",arabic:"العربية + الفرنسية",fronly:"الفرنسية فقط",nav_inv:"الأدعية",nav_listen:"استمع",nav_start:"للبدء",nav_follow:"تابعنا",nav_contact:"تواصل معنا",nav_sub:"تبرّع",nav_about:"من نحن",
+    hero_h1:"الإسلام للاستماع، بلغتك.",
+    hero_p:"القرآن ثم نصوص إسلامية أخرى بالصوت، بصوت لكل شخصية. لتفهم دون قراءة العربية وبالإيقاع الذي يناسبك.",th_label:"المظهر",th_auto:"تلقائي",th_light:"فاتح",th_dark:"داكن",th_sand:"رملي",th_forest:"غابة",choose:"اختر سورة",vox1:"الراوي",vox2:"موسى",vox3:"فرعون",vox4:"الملائكة",cta1:"استمع الآن",cta2:"♥ تبرّع",f1:"صوت لكل شخصية",f2:"دون أي معرفة مسبقة",f3:"سور مجانية للبدء",hero_m:"SawtVox: «صوت» (Sawt) بالعربية و«Vox» باللاتينية، وكلتاهما تعني «الصوت». الصوت مرتين.",
+    badge:"أصوات مولّدة بالذكاء الاصطناعي",
+    listen_h2:"استمع",listen_lead:"اختر لغتك ثم ما تريد سماعه. يمكنك تحديد أي عدد من الخيارات.",
+    lang_label:"لغة الصوت",lang_hint:"ستُضاف لغات أخرى تدريجيًا.",
+    ok:"متاح",soon:"قريبًا",
+    n_none:"حدّد خيارًا واحدًا على الأقل لبدء الاستماع.",
+    n_fallback:"هذه النسخة لم تُسجَّل بعد. في الأثناء تستمع إلى الترجمة الكاملة.",
+    n_error:"التشغيل غير متاح مؤقتًا. حاول مرة أخرى بعد قليل.",
+    now_t:"اختر سورة",now_s:"للاستماع الأول، سورة قصيرة مثل الإخلاص (أقل من دقيقة) بداية جيدة.",
+    surah:"سورة",speed:"السرعة",list_label:"السور المتاحة",list_hint:"ستُضاف سور أخرى بانتظام.",
+    start_h2:"للبدء",
+    c1_h:"لا حاجة إلى معرفة مسبقة",c1_p:"يُقرأ النص بالفرنسية بصوت واضح، وتُنطق أهم الكلمات العربية بعناية.",
+    c2_h:"صوت لكل متحدث",c2_p:"عندما يتغير المتحدث في النص يتغير الصوت أيضًا، فيسهل تتبّع من يتكلم.",
+    c3_h:"بالإيقاع الذي يناسبك",c3_p:"استمع إلى سورة قصيرة، وأوقف، واضبط السرعة. لا شيء آخر.",
+    follow_h2:"تابعنا",follow_lead:"تجد كل سورة جديدة بالفيديو على حساباتنا.",
+    contact_h2:"تواصل معنا",contact_p:"سؤال أو ملاحظة أو لغة تود سماعها؟",contact_hint:"نردّ في أقرب وقت ممكن.",
+    footer:"SawtVox عملُ شخصٍ يجتهد بجدٍّ وإخلاص لتسهيل الوصول إلى الإسلام وفهمه. أصوات هذا الموقع مولّدة بالذكاء الاصطناعي."},
+  tr:{don_t:"Güzel sözleri yaymama bir bağışla yardım edin.",don_b:"Bağış yap",all:"Tümü",favs:"★ Favorilerim",fav_empty:"Buraya eklemek için bir sesin yıldızına dokunun.",fav:"Favori",arabic:"Arapça + Fransızca",fronly:"Yalnız Fransızca",nav_inv:"Dualar",nav_listen:"Dinle",nav_start:"Başlarken",nav_follow:"Bizi takip edin",nav_contact:"İletişim",nav_sub:"Bağış yap",nav_about:"Hakkımızda",
+    hero_h1:"Dinlenecek İslam, kendi dilinizde.",
+    hero_p:"Kur'an, ardından diğer İslami metinler, her konuşana ayrı bir sesle sesli olarak. Arapça okumadan, kendi hızınızda anlamak için.",th_label:"Tema",th_auto:"Otomatik",th_light:"Açık",th_dark:"Koyu",th_sand:"Kum",th_forest:"Orman",choose:"Sure seç",vox1:"Anlatıcı",vox2:"Musa",vox3:"Firavun",vox4:"Melekler",cta1:"Şimdi dinle",cta2:"♥ Bağış yap",f1:"Her konuşana bir ses",f2:"Ön bilgi gerekmez",f3:"Başlamak için ücretsiz sureler",hero_m:"SawtVox: “Sawt” (صوت) Arapçada, “Vox” Latincede “ses” demektir. İki kez ses.",
+    badge:"Sesler yapay zekâ ile üretilmiştir",
+    listen_h2:"Dinle",listen_lead:"Dilinizi, ardından duymak istediklerinizi seçin. İstediğiniz kadar seçenek işaretleyebilirsiniz.",
+    lang_label:"Ses dili",lang_hint:"Başka diller zamanla eklenecek.",
+    ok:"mevcut",soon:"yakında",
+    n_none:"Dinlemeye başlamak için en az bir seçenek işaretleyin.",
+    n_fallback:"Bu sürüm henüz kaydedilmedi. Şimdilik tam çeviriyi dinliyorsunuz.",
+    n_error:"Oynatma geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.",
+    now_t:"Bir sure seçin",now_s:"İlk dinleme için İhlâs gibi kısa bir sure (bir dakikadan az) iyi bir başlangıçtır.",
+    surah:"Sure",speed:"Hız",list_label:"Mevcut sureler",list_hint:"Diğer sureler düzenli olarak eklenecek.",
+    start_h2:"Başlarken",
+    c1_h:"Ön bilgi gerekmez",c1_p:"Metin Fransızca olarak, net bir sesle okunur. En önemli Arapça sözcükler özenle telaffuz edilir.",
+    c2_h:"Her konuşana bir ses",c2_p:"Metinde konuşan değişince ses de değişir. Kimin konuştuğunu takip etmek kolaylaşır.",
+    c3_h:"Kendi hızınızda",c3_p:"Kısa bir sure dinleyin, duraklatın, hızı ayarlayın. Başka bir şey gerekmez.",
+    follow_h2:"Bizi takip edin",follow_lead:"Her yeni sureyi hesaplarımızda video olarak bulabilirsiniz.",
+    contact_h2:"İletişim",contact_p:"Bir sorunuz, bir görüşünüz ya da duymak istediğiniz bir dil var mı?",contact_hint:"En kısa sürede yanıtlıyoruz.",
+    footer:"SawtVox, İslam’a erişimi ve onun anlaşılmasını kolaylaştırmak için özveriyle çalışan bir kişinin emeğidir. Bu sitedeki sesler yapay zekâ ile üretilmiştir."}
+  };
+
+  /* ===== Catalogue : [numéro, nom, titre FR, titre EN, nom arabe, durée en s] ===== */
+  var SOURATES=[
+    [1,"Al-Fâtiha","L'Ouverture","The Opening","الفاتحة",61],
+    [12,"Yûsuf","Joseph","Joseph","يوسف",2669],
+    [18,"Al-Kahf","La Caverne","The Cave","الكهف",2392],
+    [19,"Maryam","Marie","Mary","مريم",1527],
+    [31,"Luqmân","Louqmân","Luqman","لقمان",819],
+    [32,"As-Sajda","La Prosternation","The Prostration","السجدة",567],
+    [36,"Yâ-Sîn","Yâ-Sîn","Ya-Sin","يس",1138],
+    [44,"Ad-Dukhân","La Fumée","The Smoke","الدخان",598],
+    [49,"Al-Hujurât","Les Appartements","The Private Rooms","الحجرات",543],
+    [53,"An-Najm","L'Étoile","The Star","النجم",596],
+    [55,"Ar-Rahmân","Le Tout Miséricordieux","The Most Merciful","الرحمن",694],
+    [56,"Al-Wâqi‘a","L'Événement","The Inevitable Event","الواقعة",740],
+    [57,"Al-Hadîd","Le Fer","The Iron","الحديد",909],
+    [58,"Al-Mujâdala","La Discussion","The Pleading Woman","المجادلة",713],
+    [59,"Al-Hashr","L'Exode","The Exile","الحشر",683],
+    [60,"Al-Mumtahana","L'Éprouvée","She That Is Examined","الممتحنة",538],
+    [61,"As-Saff","Le Rang","The Ranks","الصف",334],
+    [62,"Al-Jumu‘a","Le Vendredi","Friday","الجمعة",270],
+    [63,"Al-Munâfiqûn","Les Hypocrites","The Hypocrites","المنافقون",292],
+    [64,"At-Taghâbun","La Grande Perte","Mutual Disillusion","التغابن",417],
+    [65,"At-Talâq","Le Divorce","Divorce","الطلاق",434],
+    [67,"Al-Mulk","La Royauté","The Sovereignty","الملك",515],
+    [69,"Al-Hâqqa","Celle qui montre la vérité","The Reality","الحاقة",455],
+    [70,"Al-Ma'ârij","Les Voies d'ascension","The Ascending Stairways","المعارج",388],
+    [72,"Al-Jinn","Les Djinns","The Jinn","الجن",436],
+    [73,"Al-Muzzammil","L'Enveloppé","The Enshrouded One","المزمل",331],
+    [74,"Al-Muddaththir","Le Revêtu d'un manteau","The Cloaked One","المدثر",459],
+    [75,"Al-Qiyâma","La Résurrection","The Resurrection","القيامة",310],
+    [76,"Al-Insân","L'Homme","The Human","الإنسان",421],
+    [77,"Al-Mursalât","Les Envoyés","Those Sent Forth","المرسلات",378],
+    [78,"An-Naba’","La Nouvelle","The Tidings","النبإ",337],
+    [79,"An-Nâzi‘ât","Les Anges qui arrachent","Those Who Pull Out","النازعات",347],
+    [80,"‘Abasa","Il s'est renfrogné","He Frowned","عبس",271],
+    [81,"At-Takwîr","L'Obscurcissement","The Overthrowing","التكوير",202],
+    [82,"Al-Infitâr","La Rupture","The Cleaving","الانفطار",153],
+    [83,"Al-Mutaffifîn","Les Fraudeurs","The Defrauders","المطففين",304],
+    [84,"Al-Inshiqâq","La Déchirure","The Splitting Open","الانشقاق",200],
+    [85,"Al-Burûj","Les Constellations","The Mansions of the Stars","البروج",197],
+    [86,"At-Târiq","L'Astre nocturne","The Nightcomer","الطارق",126],
+    [87,"Al-A‘lâ","Le Très-Haut","The Most High","الأعلى",145],
+    [88,"Al-Ghâshiya","L'Enveloppante","The Overwhelming","الغاشية",173],
+    [89,"Al-Fajr","L'Aube","The Dawn","الفجر",254],
+    [90,"Al-Balad","La Cité","The City","البلد",149],
+    [91,"Ash-Shams","Le Soleil","The Sun","الشمس",126],
+    [92,"Al-Layl","La Nuit","The Night","الليل",152],
+    [93,"Ad-Duhâ","Le Jour montant","The Morning Hours","الضحى",90],
+    [94,"Ash-Sharh","L'Ouverture de la poitrine","The Relief","الشرح",60],
+    [95,"At-Tîn","Le Figuier","The Fig","التين",71],
+    [96,"Al-‘Alaq","L'Adhérence","The Clot","العلق",137],
+    [97,"Al-Qadr","La Destinée","The Night of Power","القدر",56],
+    [98,"Al-Bayyina","La Preuve","The Clear Proof","البينة",152],
+    [99,"Az-Zalzala","La Secousse","The Earthquake","الزلزلة",73],
+    [100,"Al-‘Âdiyât","Les Coursiers","The Chargers","العاديات",83],
+    [101,"Al-Qâri‘a","Le Fracas","The Calamity","القارعة",74],
+    [102,"At-Takâthur","La Course aux richesses","Rivalry in Worldly Increase","التكاثر",66],
+    [103,"Al-‘Asr","Le Temps","The Time","العصر",36],
+    [104,"Al-Humaza","Le Calomniateur","The Slanderer","الهمزة",65],
+    [105,"Al-Fîl","L'Éléphant","The Elephant","الفيل",45],
+    [106,"Quraysh","Quraysh","Quraysh","قريش",39],
+    [107,"Al-Mâ‘ûn","L'Ustensile","Small Kindnesses","الماعون",54],
+    [108,"Al-Kawthar","L'Abondance","Abundance","الكوثر",31],
+    [109,"Al-Kâfirûn","Les Infidèles","The Disbelievers","الكافرون",49],
+    [110,"An-Nasr","Le Secours","Divine Support","النصر",42],
+    [111,"Al-Masad","Les Fibres","The Palm Fiber","المسد",45],
+    [112,"Al-Ikhlâs","Le Monothéisme pur","Sincerity","الإخلاص",36],
+    [113,"Al-Falaq","L'Aube naissante","The Daybreak","الفلق",45],
+    [114,"An-Nâs","Les Hommes","Mankind","الناس",47]
+  ];
+  var LANGS=[["fr","Français",true],["en","English",false],["es","Español",false],["ar","العربية",false],["tr","Türkçe",false],["de","Deutsch",false]];
+  /* Couches : seule "complet" existe. Chaque combinaison disponible se déclare dans DISPO (clé = couches triées jointes par +). */
+  var LAYERS=[["complet",true],["mots",false],["noms",false],["invoc",false],["versets",false]];
+  var DISPO={"fr":{"complet":true}};
+
+  var $=function(i){return document.getElementById(i)};
+  var audio=$("audio"),notice=$("notice"),current=null,ui="fr";
+  var pad=function(n){return ("00"+n).slice(-3)};
+  var mmss=function(s){var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;return (h?h+":"+("0"+m).slice(-2):m)+":"+("0"+r).slice(-2)};
+  var tt=function(k){return (T[ui]&&T[ui][k])||T.fr[k]};
+  var noticeState="";
+
+  function renderStatic(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=tt(e.getAttribute("data-i"))});
+    Array.prototype.forEach.call(document.querySelectorAll(".soonw"),function(e){e.textContent=tt("soon")});
+    $("list").setAttribute("aria-label",tt("list_label"));
+  }
+  function renderLangs(){
+    var sel=$("lang"),v=sel.value||"fr";sel.innerHTML="";
+    LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1]+(l[2]?"":" ("+tt("soon")+")");o.disabled=!l[2];sel.appendChild(o)});
+    sel.value=v;
+  }
+  function renderLayers(){if(!$("layers"))return;
+    var checked={};Array.prototype.forEach.call(document.querySelectorAll("#layers input"),function(x){checked[x.value]=x.checked});
+    var first=!document.querySelector("#layers input");
+    $("layers").innerHTML="";
+    LAYERS.forEach(function(l,i){
+      var txt=tt("l_"+l[0]),lab=document.createElement("label");lab.className="layer";
+      var on=first?(i===0):!!checked[l[0]];
+      lab.innerHTML='<input type="checkbox" value="'+l[0]+'" id="layer-'+l[0]+'"'+(on?" checked":"")+'><span><strong>'+txt[0]+'<span class="tag'+(l[1]?" ok":"")+'">'+tt(l[1]?"ok":"soon")+'</span></strong><small>'+txt[1]+'</small></span>';
+      $("layers").appendChild(lab);
+    });
+  }
+  /* Favoris : gardés sur l'appareil */
+  var FAV=[],favSeuls=false;
+  try{FAV=JSON.parse(localStorage.getItem("sv-fav")||"[]")}catch(e){}
+  if(!Array.isArray(FAV))FAV=[];
+  function estFav(k){return FAV.indexOf(k)>-1}
+  function basculeFav(k){var i=FAV.indexOf(k);if(i<0)FAV.push(k);else FAV.splice(i,1);try{localStorage.setItem("sv-fav",JSON.stringify(FAV))}catch(e){}}
+  function subtitle(s){return ui==="fr"?s[2]:ui==="ar"?s[4]:s[3]}
+  function renderList(){
+    $("list").innerHTML="";
+    SOURATES.forEach(function(s,i){
+      var li=document.createElement("li");
+      li.innerHTML='<button type="button" data-i2="'+i+'"><span class="n">'+s[0]+'</span><span class="nm">'+s[1]+'<small>'+subtitle(s)+'</small></span><span class="d">'+(locked(s)?'':"")+mmss(duree(s))+'</span></button><button type="button" class="fav" data-fav="s'+s[0]+'" aria-pressed="'+estFav("s"+s[0])+'" aria-label="'+tt("fav")+' · '+s[0]+'">'+(estFav("s"+s[0])?"★":"☆")+'</button>';
+      li.setAttribute("data-on",estFav("s"+s[0])?"1":"0");
+      $("list").appendChild(li);
+    });
+    mark();filtrer();
+  }
+  function filtrer(){$("favVide").hidden=!(favSeuls&&!SOURATES.some(function(x){return estFav("s"+x[0])}));if(window.__svFilt)window.__svFilt()}
+  function mark(){Array.prototype.forEach.call(document.querySelectorAll("#list button[data-i2]"),function(b){b.setAttribute("aria-current",String(current!==null&&+b.getAttribute("data-i2")===current))})}
+  function renderNow(){
+    if(current===null){$("nowTitle").textContent=tt("now_t");$("nowSub").textContent=tt("now_s");return}
+    var s=SOURATES[current];$("nowTitle").textContent=tt("surah")+" "+s[0]+" · "+s[1];$("nowSub").textContent=subtitle(s)+" · "+mmss(duree(s));
+    /* les repères des parties sont calés sur l'audio arabe + français */
+    if(window.__svParts)window.__svParts(avecArabe()?s[0]:0);
+  }
+  function renderNotice(){
+    notice.hidden=!noticeState;
+    notice.textContent=noticeState?(tt(noticeState)||tx(noticeState)):"";
+  }
+
+  function chosen(){return ["complet"]}
+  function resolve(){
+    var lang=$("lang").value,k=chosen().sort().join("+"),have=DISPO[lang]||{};
+    if(!k)return {src:null,n:"n_none"};
+    if(have[k])return {src:"audio/"+lang+"/"+k.replace(/\+/g,"-")+"/",n:""};
+    return {src:"audio/"+lang+"/complet/",n:"n_fallback"};
+  }
+  var API="https://throbbing-sea-426f.raspy-cake-405c.workers.dev",hls=null,tok=null,tokExp=0;
+  var PAYWALL=false;   /* passe à true le jour où le serveur applique le paiement (PAYWALL=on) */
+  var APP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  var ent=null,me=null,tokSess="";
+  function sess(){try{return localStorage.getItem("sv-session")||""}catch(e){return ""}}
+  function getToken(){
+    if(tok&&Date.now()<tokExp&&tokSess===sess())return Promise.resolve(tok);
+    var h={},se=sess();if(se)h.Authorization="Bearer "+se;
+    return fetch(API+"/token?tz="+(-new Date().getTimezoneOffset()),{cache:"no-store",headers:h}).then(function(r){if(!r.ok)throw new Error("token");return r.text()}).then(function(t){tok=t;tokSess=se;tokExp=Date.now()+10*60*1000;return t});
+  }
+  /* Case "Arabe" : affichée seulement quand les audios français seuls (fs###) sont en ligne */
+  function avecArabe(){return $("arabeBox").hidden||$("arabe").checked}
+  function chercherFrancaisSeul(){
+    getToken().then(function(t){return fetch(API+"/hls/fs001/index.m3u8?t="+encodeURIComponent(t),{cache:"no-store"})}).then(function(r){
+      if(!r.ok)return;
+      try{$("arabe").checked=localStorage.getItem("sv-arabe")!=="0"}catch(e){}
+      $("frseul").checked=!$("arabe").checked;$("arabeBox").hidden=false;renderList();renderNow();if(window.__svResume)window.__svResume();
+    }).catch(function(){});
+  }
+  var DUREE_FR={1:40,12:1378,18:1229,19:817,31:446,32:291,36:575,44:311,55:370,56:379,65:223,67:284,69:236,70:197,72:226,73:180,74:240,75:168,76:216,77:200,78:176,79:185,80:140,81:108,82:85,83:156,84:105,85:111,86:71,87:82,88:91,89:135,90:81,91:75,92:86,93:54,94:37,95:41,96:79,97:33,98:83,99:43,100:51,101:42,102:39,103:24,104:38,105:29,106:26,107:33,108:22,109:30,110:31,111:29,112:28,113:30,114:31};
+  function duree(s){return avecArabe()?s[5]:DUREE_FR[s[0]]||s[5]}
+  function playUrl(s){return getToken().then(function(t){return API+"/hls/"+(avecArabe()?"s":"fs")+pad(s[0])+"/index.m3u8?t="+encodeURIComponent(t)})}
+  function setSource(s,play,seek){
+    return playUrl(s).then(function(u){
+      if(hls){hls.destroy();hls=null}
+      var go=function(){audio.playbackRate=+$("rate").value;if(seek)audio.currentTime=seek;if(play){var p=audio.play();if(p&&p.catch)p.catch(function(){})}};
+      if(window.Hls&&Hls.isSupported()){
+        hls=new Hls({maxBufferLength:30,xhrSetup:function(x){x.withCredentials=false}});
+        hls.loadSource(u);hls.attachMedia(audio);
+        hls.on(Hls.Events.MANIFEST_PARSED,go);
+        hls.on(Hls.Events.ERROR,function(e,d){
+          if(d&&d.fatal&&d.type===Hls.ErrorTypes.NETWORK_ERROR){
+            var c=d.response&&d.response.code;
+            if(c===403){noticeState="n_locked";renderNotice();try{hls.destroy()}catch(x){}hls=null;return}
+            tok=null;
+          }});
+      }else if(audio.canPlayType("application/vnd.apple.mpegurl")){
+        audio.src=u;audio.addEventListener("loadedmetadata",function f(){audio.removeEventListener("loadedmetadata",f);go()});
+      }
+    }).catch(function(){noticeState="n_error";renderNotice()});
+  }
+  function load(i,play){
+    current=i;var s=SOURATES[i],r=resolve();
+    noticeState=r.n;
+    if(s[0]===18&&friday()&&!(ent&&ent.until>nowS())&&!noticeState)noticeState="n_friday";
+    renderNotice();renderNow();mark();
+    if(locked(s)){noticeState="n_locked";renderNotice();if(hls){hls.destroy();hls=null}audio.removeAttribute("src");audio.load();return}
+    if(!r.src){if(hls){hls.destroy();hls=null}audio.removeAttribute("src");audio.load();return}
+    setSource(s,play,0);
+  }
+  window.__svGo=function(t){
+    if(current===null||locked(SOURATES[current])||!resolve().src)return false;
+    if(audio.readyState>0&&(hls||audio.getAttribute("src"))){audio.currentTime=t;var p=audio.play();if(p&&p.catch)p.catch(function(){})}
+    else setSource(SOURATES[current],true,t).then(function(){if(!hls&&audio.getAttribute("src")){audio.preload="auto";audio.load()}});
+  };
+  function setUI(l){
+    ui=T[l]?l:"fr";
+    document.documentElement.lang=ui;document.documentElement.dir=ui==="ar"?"rtl":"ltr";
+    $("ui").value=ui;
+    renderStatic();renderLangs();renderLayers();renderList();renderNow();
+    var r=resolve();noticeState=(current!==null||!chosen().length)?r.n:"";renderNotice();
+    try{localStorage.setItem("sawtvox-ui",ui)}catch(e){}
+    if(window.__svRefresh)window.__svRefresh();
+  }
+
+
+  /* ===== Accès, compte, reprise, thèmes, bouton lecture/pause ===== */
+  var X={
+  fr:{n_friday:"Jour exceptionnel : Al-Kahf est gratuite aujourd'hui, vendredi.",
+    play:"Écouter",pause:"Pause",loading:"Chargement…",resume:"Reprendre",resume_t:"Vous écoutiez la sourate {s} à {t}.",
+    
+    
+    theme:"Thème",th_auto:"Automatique",th_light:"Clair",th_dark:"Sombre",th_sand:"Sable",th_forest:"Forêt"},
+  en:{n_friday:"Special day: Al-Kahf is free today, Friday.",
+    play:"Play",pause:"Pause",loading:"Loading…",resume:"Resume",resume_t:"You were listening to surah {s} at {t}.",
+    
+    
+    theme:"Theme",th_auto:"Automatic",th_light:"Light",th_dark:"Dark",th_sand:"Sand",th_forest:"Forest"},
+  es:{n_friday:"Día excepcional: Al-Kahf es gratis hoy, viernes.",
+    play:"Escuchar",pause:"Pausa",loading:"Cargando…",resume:"Continuar",resume_t:"Escuchabas la sura {s} en {t}.",
+    
+    
+    theme:"Tema",th_auto:"Automático",th_light:"Claro",th_dark:"Oscuro",th_sand:"Arena",th_forest:"Bosque"},
+  ar:{n_friday:"يوم استثنائي: سورة الكهف مجانية اليوم، الجمعة.",
+    play:"استمع",pause:"إيقاف مؤقت",loading:"جارٍ التحميل…",resume:"متابعة",resume_t:"كنت تستمع إلى السورة {s} عند {t}.",
+    
+    
+    theme:"المظهر",th_auto:"تلقائي",th_light:"فاتح",th_dark:"داكن",th_sand:"رملي",th_forest:"غابة"},
+  tr:{n_friday:"Özel gün: Kehf suresi bugün, cuma günü ücretsiz.",
+    play:"Dinle",pause:"Duraklat",loading:"Yükleniyor…",resume:"Devam et",resume_t:"{s}. sureyi {t} noktasında dinliyordunuz.",
+    
+    
+    theme:"Tema",th_auto:"Otomatik",th_light:"Açık",th_dark:"Koyu",th_sand:"Kum",th_forest:"Orman"}
+  };
+  function tx(k,v){var s=(X[ui]&&X[ui][k])||X.fr[k]||k;if(v)for(var a in v)s=s.replace("{"+a+"}",v[a]);return s}
+  function nowS(){return Math.floor(Date.now()/1000)}
+  function friday(){return new Date().getDay()===5}
+  function isFree(n){return n===1||n>=105||(n===18&&friday())}
+  function locked(s){return false}
+  function fmtD(sec){try{return new Date(sec*1000).toLocaleDateString(ui,{day:"numeric",month:"long",year:"numeric"})}catch(e){return ""}}
+  function post(path,body){var h={"Content-Type":"application/json"},se=sess();if(se)h.Authorization="Bearer "+se;return fetch(API+path,{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}})})}
+
+  /* -- Thèmes */
+  var THEMES=["auto","light","dark","sand","forest"];
+  (function(){
+    var st=document.createElement("style");
+    st.textContent=':root[data-theme="sand"]{--bg:#f6efe2;--surface:#fffaf0;--ink:#3a2a14;--muted:#7a6444;--line:#e3d6bb;--accent:#b5651d;--accent-ink:#fff;--accent-soft:#f6e3c8;--warn-soft:#fff1d1;--warn-ink:#6b4a00;color-scheme:light}'+
+    ':root[data-theme="forest"]{--bg:#0e1b14;--surface:#142a1f;--ink:#e6f2ea;--muted:#9ab8a5;--line:#244034;--accent:#6fcf97;--accent-ink:#06210f;--accent-soft:#1c3a2a;--warn-soft:#3a3412;--warn-ink:#f1e08a;color-scheme:dark}'+
+    ':root[data-theme="light"]{--bg:#f3f6f8;--surface:#fff;--ink:#15222c;--muted:#5a6b78;--line:#d9e1e7;--accent:#1f6b7a;--accent-ink:#fff;--accent-soft:#e1eff2;color-scheme:light}'+
+    '#pp{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 12px;padding:16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:700 19px var(--font-display);cursor:pointer;text-align:center}'+
+    '#pp:focus-visible{outline:3px solid var(--ink);outline-offset:2px}#pp[disabled]{opacity:.5;cursor:default}'+
+    '.sv-strip{margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:15px}.sv-strip p{margin:0 0 8px}.sv-strip input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 8px}'+
+    '.sv-btn{font:inherit;font-weight:700;padding:9px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}.sv-btn.ghost{background:transparent;color:var(--accent)}'+
+    '.sv-resume{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}'+
+    '.sv-theme{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}.sv-theme select{width:auto;padding:6px 8px;font-size:14px}'+
+    'body.app a[href="/don"],body.app .tiles a.hot{display:none!important}';
+    document.head.appendChild(st);
+  })();
+  function applyTheme(t){
+    if(THEMES.indexOf(t)<0)t="auto";
+    if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);
+    try{localStorage.setItem("sv-theme",t)}catch(e){}
+  }
+  var themeBox=document.createElement("div");themeBox.className="sv-theme";
+  function renderTheme(){
+    var cur="auto";try{cur=localStorage.getItem("sv-theme")||"auto"}catch(e){}
+    themeBox.innerHTML='<label for="svtheme">'+tx("theme")+'</label><select id="svtheme">'+THEMES.map(function(t){return '<option value="'+t+'"'+(t===cur?" selected":"")+'>'+tx("th_"+t)+'</option>'}).join("")+'</select>';
+    $("svtheme").addEventListener("change",function(){applyTheme(this.value)});
+  }
+  (function(){var t="auto";try{t=localStorage.getItem("sv-theme")||"auto"}catch(e){}applyTheme(t)})();
+  var foot=document.querySelector("footer .wrap");if(foot)foot.appendChild(themeBox);
+  if(APP)document.body.classList.add("app");
+
+  /* -- Bouton Lecture / Pause (clair et rapide) */
+  var pp=document.createElement("button");pp.type="button";pp.id="pp";pp.setAttribute("aria-live","polite");
+  audio.parentNode.insertBefore(pp,audio);
+  var ppState="idle";
+  function renderPP(){
+    pp.textContent=ppState==="playing"?"⏸ "+tx("pause"):ppState==="loading"?"… "+tx("loading"):"▶ "+tx("play");
+    pp.disabled=(current===null);
+  }
+  pp.addEventListener("click",function(){if(current===null)return;if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){})}else audio.pause()});
+  ["play","playing"].forEach(function(ev){audio.addEventListener(ev,function(){ppState=ev==="playing"?"playing":"loading";renderPP()})});
+  ["pause","ended","error"].forEach(function(ev){audio.addEventListener(ev,function(){ppState="idle";renderPP()})});
+  audio.addEventListener("waiting",function(){if(!audio.paused){ppState="loading";renderPP()}});
+
+  /* -- Reprendre là où on s'est arrêté */
+  var resumeBox=document.createElement("div");resumeBox.className="sv-resume";resumeBox.hidden=true;
+  var nowEl=document.querySelector(".now");nowEl.parentNode.insertBefore(resumeBox,nowEl);
+  var lastSave=0;
+  function saveResume(force){
+    if(current===null)return;var t=Math.floor(audio.currentTime||0);
+    if(!force&&Date.now()-lastSave<5000)return;lastSave=Date.now();
+    try{localStorage.setItem("sv-resume",JSON.stringify({n:SOURATES[current][0],t:t,a:avecArabe()?1:0}))}catch(e){}
+  }
+  audio.addEventListener("timeupdate",function(){saveResume(false)});
+  audio.addEventListener("pause",function(){saveResume(true)});
+  audio.addEventListener("ended",function(){try{localStorage.removeItem("sv-resume")}catch(e){}});
+  window.addEventListener("pagehide",function(){saveResume(true)});
+  function renderResume(){
+    var r=null;try{r=JSON.parse(localStorage.getItem("sv-resume")||"null")}catch(e){}
+    if(!r||current!==null||!(r.t>5)||(r.a===0)===avecArabe()){resumeBox.hidden=true;return}
+    var idx=-1;SOURATES.forEach(function(s,i){if(s[0]===r.n)idx=i});
+    if(idx<0||locked(SOURATES[idx])){resumeBox.hidden=true;return}
+    resumeBox.hidden=false;resumeBox.innerHTML="";
+    var sp=document.createElement("span");sp.textContent=tx("resume_t",{s:SOURATES[idx][0]+" "+SOURATES[idx][1],t:mmss(r.t)});
+    var b=document.createElement("button");b.type="button";b.className="sv-btn";b.textContent=tx("resume");
+    b.addEventListener("click",function(){
+      current=idx;var s=SOURATES[idx];noticeState=resolve().n;renderNotice();renderNow();mark();resumeBox.hidden=true;
+      setSource(s,true,r.t);
+    });
+    resumeBox.appendChild(sp);resumeBox.appendChild(b);
+  }
+
+  /* -- Bandeau compte (dans l'app) */
+  var strip=document.createElement("div");strip.className="sv-strip";strip.hidden=true;
+  var cardEl=document.querySelector(".player .card");cardEl.parentNode.insertBefore(strip,cardEl);
+  var showForm=false,sentOk=false;
+  function renderStrip(){strip.hidden=true}
+  function loadMe(){
+    if(!sess()){me=null;ent=null;return Promise.resolve()}
+    return post("/me").then(function(r){
+      if(r.ok&&r.j&&r.j.entitlement){me=r.j;ent=r.j.entitlement;try{if(r.j.receipt)localStorage.setItem("sv-receipt",r.j.receipt)}catch(e){}}
+      else if(r.status===401){try{localStorage.removeItem("sv-session")}catch(e){}me=null;ent=null}
+    }).catch(function(){})
+  }
+  function refreshAll(){renderList();renderStrip();renderResume();renderPP();renderTheme();var r=resolve();if(current!==null&&locked(SOURATES[current])){noticeState="n_locked";renderNotice()}}
+  function consume(token){
+    return post("/auth/verify",{token:token}).then(function(r){
+      if(r.ok&&r.j&&r.j.session){try{localStorage.setItem("sv-session",r.j.session)}catch(e){}tok=null;return loadMe().then(function(){refreshAll();pushDone=false;initPush()})}
+    })
+  }
+  /* lien de connexion reçu par e-mail : ouvert par l'app (lien Android) ou dans le navigateur */
+  (function(){
+    var q=new URLSearchParams(location.search),t=q.get("login");if(t){consume(t);try{history.replaceState(null,"",location.pathname)}catch(e){}}
+    /* lien partagé sawtvox.com/ecouter?surah=36 : affiche la sourate */
+    var sq=q.get("surah");if(sq)SOURATES.forEach(function(x,i){if(String(x[0])===sq){load(i,false);setTimeout(function(){$("ecouter").scrollIntoView()},0)}});
+    var A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;
+    if(A&&A.addListener)A.addListener("appUrlOpen",function(ev){
+      try{var u=new URL(ev.url);var lt=u.searchParams.get("login");if(lt)consume(lt);var s=u.searchParams.get("surah");if(s){var idx=-1;SOURATES.forEach(function(x,i){if(String(x[0])===s)idx=i});if(idx>=0)load(idx,u.searchParams.get("autoplay")==="1")}}catch(e){}
+    });
+  })();
+  window.__svRefresh=refreshAll;
+
+  /* -- Notifications (app Android, si le projet Firebase est branché) : vendredi 8 h et fin d'abonnement */
+  var pushDone=false;
+  function initPush(){
+    var PN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications;
+    if(!APP||!window.SV_PUSH||!PN||pushDone)return;pushDone=true;
+    PN.addListener("registration",function(t){
+      post("/push/register",{token:t.value,tz:-new Date().getTimezoneOffset(),lang:ui,friday:true,renewal:true}).catch(function(){});
+    });
+    PN.addListener("pushNotificationActionPerformed",function(a){
+      var d=(a&&a.notification&&a.notification.data)||{};
+      if(d.surah){var idx=-1;SOURATES.forEach(function(x,i){if(String(x[0])===String(d.surah))idx=i});if(idx>=0)load(idx,d.autoplay==="1")}
+      else if(d.url){try{window.open(d.url,"_blank")}catch(e){}}
+    });
+    PN.requestPermissions().then(function(r){if(r&&r.receive==="granted")PN.register()}).catch(function(){});
+  }
+
+  $("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    var k=b.getAttribute("data-fav");if(k){basculeFav(k);renderList();var n=document.querySelector('#list [data-fav="'+k+'"]');if(n&&!n.parentNode.hidden)n.focus({preventScroll:true});return}
+    load(+b.getAttribute("data-i2"),true)});
+  $("favtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;favSeuls=b.getAttribute("data-v")==="1";
+    Array.prototype.forEach.call($("favtabs").children,function(x){x.setAttribute("aria-pressed",String(x===b))});
+    $("list").setAttribute("data-favs",favSeuls?"1":"0");filtrer()});
+  if($("layers"))$("layers").addEventListener("change",function(){
+    var r=resolve();noticeState=r.n;renderNotice();
+    if(current!==null){var t=audio.currentTime,was=!audio.paused;
+      if(r.src){setSource(SOURATES[current],was,t)}else{load(current,false)}}
+  });
+  $("lang").addEventListener("change",function(){if(current!==null)load(current,false)});
+  $("ui").addEventListener("change",function(){setUI($("ui").value)});
+  $("rate").addEventListener("change",function(){audio.playbackRate=+$("rate").value});
+  $("arabeBox").addEventListener("change",function(){
+    try{localStorage.setItem("sv-arabe",$("arabe").checked?"1":"0")}catch(e){}
+    renderList();renderNow();renderResume();
+    /* les deux versions n'ont pas la même durée : la sourate en cours repart du début */
+    if(current!==null&&!locked(SOURATES[current]))setSource(SOURATES[current],!audio.paused,0);
+  });
+  window.__svResume=renderResume;chercherFrancaisSeul();
+  /* -- Icône qui suit le son : lit volume/<audio>.json (marche aussi sur iPhone) */
+  var vol=null,volId="",raf=0,niv=0,calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function chargerVolume(){
+    if(current===null||calme)return;var id=(avecArabe()?"s":"fs")+pad(SOURATES[current][0]);
+    if(id===volId)return;volId=id;vol=null;dessiner(0,0);$("pcard").removeAttribute("data-vol");
+    fetch("/volume/"+id+".json").then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(id!==volId||!j||!j.pas||!j.v)return;vol=j;$("pcard").setAttribute("data-vol","1");
+    }).catch(function(){});
+  }
+  function dessiner(n,t){
+    var c=$("pcard");if(!c)return;c.style.setProperty("--g",(1+.07*n).toFixed(3));
+    Array.prototype.forEach.call(c.querySelectorAll(".eqbars rect"),function(r,i){r.style.setProperty("--s",(.4+.6*n*(.75+.25*Math.sin(t*9+i*1.7))).toFixed(3))});
+  }
+  function animer(){
+    var t=audio.currentTime,cible=0;
+    if(vol&&!audio.paused){cible=Math.min(1,Math.max(0,(vol.v[Math.floor(t/vol.pas)]||0)/100))}
+    niv+=(cible-niv)*(cible>niv?.5:.2);if(niv<.02)niv=0;
+    if(vol)dessiner(niv,t);
+    raf=(!audio.paused||niv>0)?requestAnimationFrame(animer):0;
+  }
+  audio.addEventListener("playing",function(){chargerVolume();if(!raf)raf=requestAnimationFrame(animer)});
+
+  var counted=-1;
+  audio.addEventListener("play",function(){audio.playbackRate=+$("rate").value;
+    if(current!==null&&counted!==current){counted=current;try{fetch(API+"/stats/play",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({surah:SOURATES[current][0]})}).catch(function(){})}catch(e){}}});
+  audio.addEventListener("ended",function(){
+    if(current===null)return;
+    var L=[];SOURATES.forEach(function(x,i){if((i===current||!locked(x))&&(!favSeuls||estFav("s"+x[0])))L.push(i)});
+    var n=SVL.suivant(L,current,1);if(n!==null)load(n,true)});
+
+  var start="fr";
+  try{start=localStorage.getItem("sawtvox-ui")||""}catch(e){}
+  if(!start){var nl=((navigator.language||"fr")+"").slice(0,2).toLowerCase();start=T[nl]?nl:"fr"}
+  setUI(start);
+  loadMe().then(function(){refreshAll();initPush()});
+})();
+</script>
+<style>
+/* Confort d'usage, comme dans l'appli */
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 4px}
+.cta a,.cta button{all:unset;box-sizing:border-box;cursor:pointer;padding:15px 22px;border-radius:14px;font:700 17px Sora,system-ui,sans-serif;text-align:center}
+.cta .go{background:var(--accent);color:var(--accent-ink,#0b1a20)}
+.cta .alt{border:1px solid var(--line);background:var(--surface);color:var(--ink,#e8eef2)}
+.cta :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sfind{display:block;width:100%;margin:18px 0 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:17px inherit;font-family:inherit}
+.list{max-height:520px}
+.list button{padding:15px 14px}
+#mini{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+#mini.on{display:flex}
+#mini .t{flex:1;min-width:0;cursor:pointer;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .t small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+#mini button{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--accent-ink,#0b1a20);display:grid;place-items:center;font-size:20px}
+#mini button:focus-visible{outline:3px solid var(--ink,#fff);outline-offset:2px}
+body.hasmini{padding-bottom:76px}
+</style>
+<div id="mini" role="region" aria-label="Lecteur"><div class="t" id="miniT"></div><button id="miniB" type="button" aria-label="Lecture / pause">▶</button></div>
+<script>
+(function(){
+  var L={fr:["Écouter maintenant","Commencer par Al-Ikhlas (1 min)","Chercher une sourate (nom ou numéro)","Aucune sourate trouvée"],
+         en:["Listen now","Start with Al-Ikhlas (1 min)","Search a surah (name or number)","No surah found"],
+         es:["Escuchar ahora","Empezar con Al-Ikhlas (1 min)","Buscar una sura (nombre o número)","Ninguna sura encontrada"],
+         ar:["استمع الآن","ابدأ بسورة الإخلاص (دقيقة)","ابحث عن سورة (الاسم أو الرقم)","لا توجد سورة"],
+         tr:["Şimdi dinle","İhlas ile başla (1 dk)","Sure ara (ad veya numara)","Sure bulunamadı"]};
+  var g=function(i){return document.getElementById(i)};
+  var lg=function(){return L[document.documentElement.lang]||L.fr};
+  var hero=document.querySelector(".hero .wrap");
+  if(hero&&!document.querySelector(".cta")){
+    var c=document.createElement("div");c.className="cta";
+    c.innerHTML='<a class="go" href="#ecouter" id="ctaGo"></a><button type="button" class="alt" id="ctaIk"></button>';
+    hero.appendChild(c);
+    g("ctaGo").addEventListener("click",function(e){e.preventDefault();g("ecouter").scrollIntoView({behavior:"smooth"})});
+    g("ctaIk").addEventListener("click",function(){
+      var bs=document.querySelectorAll("#list button[data-i2]");
+      for(var i=0;i<bs.length;i++){if(bs[i].querySelector(".n").textContent.trim()==="112"){bs[i].click();break}}
+      g("ecouter").scrollIntoView({behavior:"smooth"});
+    });
+  }
+  var list=g("list"),q=document.createElement("input");
+  q.type="search";q.className="sfind";q.autocomplete="off";
+  list.parentNode.insertBefore(q,list);
+  var none=document.createElement("p");none.className="hint";none.hidden=true;list.parentNode.insertBefore(none,list.nextSibling);
+  function norm(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’\-\s]/g,"")}
+  function filt(){
+    var v=norm(q.value),n=0;
+    Array.prototype.forEach.call(list.children,function(li){var ok=!v||norm(li.textContent).indexOf(v)>-1;if(list.getAttribute("data-favs")==="1"&&li.getAttribute("data-on")!=="1")ok=false;li.hidden=!ok;if(ok)n++});
+    none.hidden=!!n||!v;
+  }
+  window.__svFilt=filt;
+  function lab(){var l=lg();var a=g("ctaGo"),b=g("ctaIk");if(a)a.textContent="▶ "+l[0];if(b)b.textContent=l[1];q.placeholder=l[2];none.textContent=l[3]}
+  q.addEventListener("input",filt);
+  new MutationObserver(function(){filt()}).observe(list,{childList:true});
+  new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  lab();
+  var au=g("audio"),mini=g("mini"),mb=g("miniB"),mt=g("miniT");
+  function st(){mb.textContent=au.paused?"▶":"❚❚";var h=g("nowTitle");mt.innerHTML="";var d=document.createElement("div");d.textContent=h?h.textContent:"";mt.appendChild(d)}
+  au.addEventListener("play",function(){mini.classList.add("on");document.body.classList.add("hasmini");st()});
+  au.addEventListener("pause",st);au.addEventListener("loadedmetadata",st);au.addEventListener("ended",st);
+  new MutationObserver(st).observe(g("nowTitle"),{childList:true,characterData:true,subtree:true});
+  mb.addEventListener("click",function(){if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()});
+  mt.addEventListener("click",function(){g("ecouter").scrollIntoView({behavior:"smooth"})});
+})();
+</script>
+<style>
+/* Mise en page « application » : tout est visible d'un coup, sans défiler */
+.wrap.big{max-width:1180px}
+.hero{padding:18px 0 6px!important}
+.hero h1{font-size:clamp(26px,3.6vw,38px)!important;margin:0 0 6px!important}
+.hero p{margin:4px 0!important;font-size:16px!important}
+.hero .meaning{font-size:14px!important}
+.hero .badge{display:inline-block;margin-top:4px}
+.cta{margin:12px 0 0!important}
+.cta a,.cta button{padding:12px 18px!important;font-size:16px!important}
+.player{padding:10px 0 24px!important}
+.player .card{padding:16px}
+.player .colL h2{font-size:22px;margin:0 0 4px}
+.player .colR .lead{font-size:14px;margin:12px 0 0}
+.player .colR{display:flex;flex-direction:column;gap:16px;min-width:0}
+.player .colL{min-width:0}
+.player .now{margin:0!important;border:0!important;padding:0!important;background:var(--accent-soft);border-radius:14px;padding:16px!important}
+.player .now h3{font-size:22px}
+.player .opts{margin:0}
+.player .card.app{display:flex;flex-direction:column;gap:16px}
+.player .card.app .colR{order:1}.player .card.app .colL{order:2}
+@media (min-width:900px){
+  .player .card.app{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:24px;align-items:start}
+  .player .card.app .colL{order:1}.player .card.app .colR{order:2;position:sticky;top:10px}
+  .list{max-height:calc(100vh - 290px)!important;min-height:360px}
+  .opts{grid-template-columns:1fr!important}
+  .player .layers{grid-template-columns:repeat(2,1fr)}
+}
+.player .card.app>.hint{order:3;grid-column:1/-1;margin:0;font-size:13px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);padding:0 0 28px}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:720px) and (max-width:1099px){.list{grid-template-columns:1fr 1fr}.nav{flex-wrap:wrap}}
+.tiles a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:inherit}
+.tiles a:hover{border-color:var(--accent)}
+.tiles a.hot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tiles b{font-family:var(--font-display);font-size:16px}.tiles span{font-size:13px;opacity:.8}
+</style>
+<script>
+(function(){
+  var g=function(i){return document.getElementById(i)};
+  var P=document.querySelector(".player"),card=P&&P.querySelector(".card");
+  if(!card||card.classList.contains("app"))return;
+  Array.prototype.forEach.call(document.querySelectorAll(".hero .wrap,.player .wrap"),function(w){w.classList.add("big")});
+  var h2=card.querySelector("h2"),lead=card.querySelector(".lead"),opts=card.querySelector(".opts"),notice=g("notice"),now=card.querySelector(".now"),sf=card.querySelector(".sfind"),list=g("list"),hint=card.querySelector(":scope > .hint");
+  var L=document.createElement("div");L.className="colL";var R=document.createElement("div");R.className="colR";
+  [h2,card.querySelector("#favtabs"),sf,g("favVide"),list,hint].forEach(function(e){if(e)L.appendChild(e)});
+  [now,notice,opts,lead].forEach(function(e){if(e)R.appendChild(e)});
+  card.appendChild(L);card.appendChild(R);card.classList.add("app");
+  var T={fr:["Soutenir","Gratuit, merci !","Nous écrire","Une remarque ?","Suivre"],en:["Support","Free, thank you!","Write to us","A comment?","Follow"],es:["Apoyar","Gratis, ¡gracias!","Escríbenos","¿Un comentario?","Seguir"],ar:["ادعمنا","مجاني، شكراً!","راسلنا","ملاحظة؟","تابع"],tr:["Destekle","Ücretsiz, teşekkürler!","Bize yazın","Bir yorum?","Takip"]};
+  var t=document.createElement("div");t.className="wrap big";
+  t.innerHTML='<div class="tiles"><a class="hot" href="/don"><b id="t1">♥</b><span id="t1s"></span></a><a href="/contact"><b id="t2"></b><span id="t2s"></span></a><a href="https://www.youtube.com/channel/UC4pUAEWrUpI9LYKUfOWAucw" target="_blank" rel="noopener"><b>YouTube</b><span id="t3s"></span></a><a href="https://www.facebook.com/profile.php?id=61597533320427" target="_blank" rel="noopener"><b>Facebook</b><span id="t4s"></span></a><a href="https://www.instagram.com/sawtvox/" target="_blank" rel="noopener"><b>Instagram</b><span id="t5s"></span></a></div>';
+  
+  function lab(){if(!g("t1"))return;var l=T[document.documentElement.lang]||T.fr;
+    g("t1").textContent="♥ "+l[0];g("t1s").textContent=l[1];g("t2").textContent="✉ "+l[2];g("t2s").textContent=l[3];
+    ["t3s","t4s","t5s"].forEach(function(i){g(i).textContent=l[4]})}
+  new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});lab();
+})();
+</script>
+<script>(function(){var T={fr:{s:"S'abonner",f:"S'abonner",m:"Nous écrire"},en:{s:"Subscribe",f:"Follow",m:"Write to us"},es:{s:"Suscribirse",f:"Seguir",m:"Escríbenos"},ar:{s:"اشترك",f:"تابع",m:"راسلنا"},tr:{s:"Abone ol",f:"Takip et",m:"Bize yazın"}};
+function l(){var x=T[document.documentElement.lang]||T.fr;[].forEach.call(document.querySelectorAll(".sub"),function(e){e.textContent=x[e.getAttribute("data-k")]})}
+new MutationObserver(l).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});l()})();</script>
+<style>
+/* accueil : le lecteur est la page (même esprit que l'appli) */
+.stage{padding:30px 0 22px;background:radial-gradient(900px 420px at 50% 0%,var(--accent-soft),transparent 70%)}
+.stage .wrap{max-width:560px;text-align:center}
+.stage .shead h1{font-size:clamp(26px,6.4vw,38px);margin:0 0 8px;max-width:none}
+.stage .shead p{color:var(--muted);font-size:16.5px;margin:0 auto 18px;max-width:46ch}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:26px 22px 20px;box-shadow:0 24px 60px rgba(15,40,50,.14);display:flex;flex-direction:column;align-items:center;gap:10px}
+.pcard .art{width:min(58vw,210px);aspect-ratio:1;border-radius:28px;background:linear-gradient(145deg,var(--accent),#164f5b);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.2);position:relative}
+.pcard .art::after{content:"";position:absolute;inset:-9px;border-radius:36px;border:2px solid var(--accent);opacity:0;transition:opacity .3s}
+.pcard[data-playing="1"] .art::after{opacity:.35;animation:ring 2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.97);opacity:.5}100%{transform:scale(1.07);opacity:0}}
+.pcard .art svg{width:56%}
+.eqbars rect{transform-box:fill-box;transform-origin:center}
+.pcard[data-playing="1"] .eqbars rect{animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.pmeta h2{font-size:26px;margin:6px 0 0}
+.psub{color:var(--muted);font-size:15px;min-height:1.4em}
+.pseek{width:100%;display:flex;align-items:center;gap:10px;direction:ltr;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pseek input{flex:1;accent-color:var(--accent);height:30px}
+.pctl{display:flex;align-items:center;justify-content:center;gap:10px}
+.pctl button{all:unset;box-sizing:border-box;width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.pctl button:hover{background:var(--accent-soft)}
+.pctl button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pctl .play{width:84px;height:84px;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px rgba(31,107,122,.4)}
+.pctl .play:hover{background:var(--accent);filter:brightness(1.08)}
+.voices{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px}
+.voices .vl{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.voices ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0;padding:0}
+.voices li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted);transition:all .3s}
+.voices li::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--line) radial-gradient(circle at 50% 36%,var(--muted) 0 28%,transparent 30%),linear-gradient(var(--line),var(--line));flex:none}
+.voices li.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 6px 16px rgba(31,107,122,.35);transform:translateY(-2px)}
+.voices li.on::before{background:rgba(255,255,255,.9) radial-gradient(circle at 50% 36%,var(--accent) 0 28%,transparent 30%)}
+.plinks{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.plinks a,.plinks button{all:unset;box-sizing:border-box;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:15px;color:var(--accent);cursor:pointer;text-decoration:none}
+.plinks a:hover,.plinks button:hover{background:var(--accent-soft)}
+.stage .meaning{font-size:13.5px;color:var(--muted);margin:16px auto 8px;max-width:50ch}
+.stage .badge{display:inline-block}
+.cta,.now{display:none!important}
+.pctl svg[hidden]{display:none!important}
+.pmeta h2{margin-top:14px}
+.favtabs{display:flex;gap:6px;justify-content:center;margin:14px 0 0}
+.favtabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:14.5px}
+.favtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.favtabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.list li{display:flex;align-items:center;gap:2px;min-width:0}.list li[hidden]{display:none}
+.list li button[data-i2]{flex:1;min-width:0;width:auto}
+.list li button.fav{width:44px;height:44px;padding:0;flex:none;justify-content:center;font-size:24px;line-height:1;color:var(--muted)}
+.list li button.fav[aria-pressed="true"]{color:#f5b301}
+/* icône qui suit le son (quand le fichier de volume existe) */
+.pcard[data-vol="1"] .art{transform:scale(var(--g,1))}
+.pcard[data-vol="1"] .art::after{display:none}
+.pcard[data-vol="1"] .eqbars rect{animation:none;transform:scaleY(var(--s,.4))}
+.parabe{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:24px}
+.parabe[hidden]{display:none}.parabe label{position:relative;cursor:pointer}
+.parabe input{position:absolute;opacity:0}.parabe span{display:block;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.parabe input:checked+span{background:var(--accent);color:var(--accent-ink)}.parabe input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<style>.sv-resume[hidden]{display:none!important}
+:root[data-theme="sand"]{--bg:#f6efe2;--surface:#fffaf0;--ink:#3a2a14;--muted:#7a6444;--line:#e3d6bb;--accent:#b5651d;--accent-ink:#fff;--accent-soft:#f6e3c8;--warn-soft:#fff1d1;--warn-ink:#6b4a00;color-scheme:light}
+:root[data-theme="forest"]{--bg:#0e1b14;--surface:#142a1f;--ink:#e6f2ea;--muted:#9ab8a5;--line:#244034;--accent:#6fcf97;--accent-ink:#06210f;--accent-soft:#1c3a2a;--warn-soft:#3a3412;--warn-ink:#f1e08a;color-scheme:dark}
+.top .logo{font-size:clamp(30px,5.2vw,44px)!important;gap:12px!important}
+.top .logo svg{width:clamp(38px,6vw,54px);height:auto}
+.top .logo .w{color:var(--accent)!important}
+.pcard .art{background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#000))!important}
+.pcard{box-shadow:0 24px 60px color-mix(in srgb,var(--accent) 18%,transparent)}
+</style>
+<script>
+(function(){
+  var a=document.getElementById("audio"),$=function(i){return document.getElementById(i)};
+  if(!a)return;
+  var card=$("pcard"),fmt=function(t){if(!isFinite(t))return"0:00";t=Math.max(0,Math.floor(t));var m=Math.floor(t/60),s=t%60;return m+":"+(s<10?"0":"")+s};
+  function sync(){var t=$("nowTitle"),u=$("nowSub");if(t&&t.textContent.trim())$("pTitle").textContent=t.textContent;if(u&&u.textContent.trim())$("pSub").textContent=u.textContent}
+  var nt=$("nowTitle"),ns=$("nowSub");
+  if(window.MutationObserver){var mo=new MutationObserver(sync);[nt,ns].forEach(function(n){if(n)mo.observe(n,{childList:true,characterData:true,subtree:true})})}
+  sync();
+  function items(){var f=$("list").getAttribute("data-favs")==="1";return[].slice.call(document.querySelectorAll("#list button[data-i2]")).filter(function(b){return!f||b.parentNode.getAttribute("data-on")==="1"})}
+  function cur(){var l=items();for(var i=0;i<l.length;i++)if(l[i].getAttribute("aria-current")==="true")return i;return -1}
+  function go(d){var l=items(),i=cur();if(!l.length)return;var cible=l[0];if(i>=0){var L=[];l.forEach(function(b,k){if(k===i||b.textContent.indexOf("🔒")<0)L.push(+b.getAttribute("data-i2"))});var n=SVL.suivant(L,+l[i].getAttribute("data-i2"),d);l.forEach(function(b){if(+b.getAttribute("data-i2")===n)cible=b})}cible.click();setTimeout(function(){a.play&&a.play().catch(function(){})},400)}
+  $("bPlay").onclick=function(){
+    if(!a.currentSrc&&!a.src){var l=items();if(l.length){l[0].click();setTimeout(function(){a.play&&a.play().catch(function(){})},400)}return}
+    if(a.paused)a.play().catch(function(){});else a.pause()};
+  $("bPrev").onclick=function(){go(-1)};$("bNext").onclick=function(){go(1)};
+  $("bBack").onclick=function(){a.currentTime=Math.max(0,a.currentTime-15)};
+  $("bFwd").onclick=function(){a.currentTime=Math.min(a.duration||1e9,a.currentTime+15)};
+  var seek=$("seek"),drag=false;
+  seek.oninput=function(){drag=true;if(isFinite(a.duration))$("tCur").textContent=fmt(a.duration*seek.value/1000)};
+  seek.onchange=function(){if(isFinite(a.duration))a.currentTime=a.duration*seek.value/1000;drag=false};
+  function ui(){var p=!a.paused&&!a.ended;card.setAttribute("data-playing",p?"1":"0");$("icoPlay").hidden=p;$("icoPause").hidden=!p}
+  ["play","pause","ended","playing","waiting"].forEach(function(e){a.addEventListener(e,ui)});
+  ["timeupdate","loadedmetadata","durationchange"].forEach(function(e){a.addEventListener(e,function(){
+    $("tDur").textContent=fmt(a.duration);if(!drag){$("tCur").textContent=fmt(a.currentTime);if(isFinite(a.duration)&&a.duration>0)seek.value=Math.round(1000*a.currentTime/a.duration)}})});
+  var rates=[1,1.15,1.3,0.85],ri=0;
+  $("bRate").onclick=function(){ri=(ri+1)%rates.length;var r=rates[ri];$("bRate").textContent=r+"×";var sel=$("rate");if(sel){sel.value=String(r);sel.dispatchEvent(new Event("change",{bubbles:true}))}a.playbackRate=r};
+  var v=document.querySelectorAll("#voices li"),k=0;
+  setInterval(function(){if(card.getAttribute("data-playing")!=="1"){v.forEach(function(x){x.classList.remove("on")});return}
+    v.forEach(function(x,i){x.classList.toggle("on",i===k%v.length)});k++},1800);
+})();
+</script>
+</body>
+</html>
