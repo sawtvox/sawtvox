@@ -174,11 +174,13 @@ a.addEventListener("timeupdate",function(){
   last=t;paint()});
 a.addEventListener("loadedmetadata",function(){fresh=false;last=null});
 a.addEventListener("seeked",function(){if(!fresh){wanted=null;last=null;paint()}});
-window.__svParts=function(num,fr,dur){var k=num+"|"+!!fr;if(k!==key){key=k;n=num;wanted=null;last=null;fresh=true}cur=eff(num,!!fr,dur);build()};
+window.__svParts=function(num,fr,dur){var k=num+"|"+!!fr;if(k!==key){key=k;n=num;wanted=null;last=null;fresh=true}arg=[num,!!fr];cur=eff(num,!!fr,dur);build()};
+var arg=null;
+a.addEventListener("loadedmetadata",function(){if(arg&&D[n]&&(!cur||(arg[1]&&!D[n].f))&&isFinite(a.duration)){cur=eff(arg[0],arg[1],a.duration);build()}});
 function eff(num,fr,dur){
   var b=D[num];if(!b)return null;
   if(fr&&b.f)return{end:b.f.end,p:b.p.map(function(x,i){return[b.f.t[i],x[1],x[2],x[3]]})};
   if(!fr&&!b.rel)return b;
-  var d=dur||a.duration;if(!d)return null;var r=d/b.end;
+  var d=dur||(fresh?0:a.duration);if(!d||!isFinite(d))return null;var r=d/b.end;
   return{end:d,p:b.p.map(function(x){return[Math.round(x[0]*r*10)/10,x[1],x[2],x[3]]})}}
 })();
