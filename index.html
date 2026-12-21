@@ -495,7 +495,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
     if(current===null){$("nowTitle").textContent=tt("now_t");$("nowSub").textContent=tt("now_s");return}
     var s=SOURATES[current];$("nowTitle").textContent=tt("surah")+" "+s[0]+" · "+s[1];$("nowSub").textContent=subtitle(s)+" · "+mmss(duree(s));
     /* les repères des parties sont calés sur l'audio arabe + français */
-    if(window.__svParts)window.__svParts(avecArabe()?s[0]:0);
+    if(window.__svParts)window.__svParts(s[0],!avecArabe(),duree(s));
   }
   function renderNotice(){
     notice.hidden=!noticeState;
