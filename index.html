@@ -49,6 +49,10 @@ a{color:var(--accent)}
 .donmini a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .cta-don{background:linear-gradient(135deg,#e0527a,#f08a4b);color:#fff!important;border-color:transparent!important;font-weight:700}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SawtVox">
 </head>
 <body>
 
@@ -1245,5 +1249,6 @@ document.addEventListener("click",function(ev){if(!pop.hidden&&!pop.contains(ev.
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!pop.hidden){fermer();b.focus()}});
 window.addEventListener("resize",function(){if(!pop.hidden)placer()});window.addEventListener("scroll",function(){if(!pop.hidden)placer()},{passive:true});
 })();</script>
+<script src="/assets/iphone.js"></script>
 </body>
 </html>
