@@ -11,7 +11,7 @@
   var wrap=sec.querySelector(".wrap"),carte=wrap.querySelector(".card:not(#hbox)"),tabs=wrap.querySelector(".htabs"),hbox=document.getElementById("hbox");
   if(!carte||!tabs||!hbox)return;
   var st=document.createElement("style");
-  st.textContent="#saudio{width:100%}#sbox h3{margin:14px 0 6px}#slist{align-content:start;min-height:0!important}";
+  st.textContent="#ecouter .htabs{flex-wrap:wrap}#saudio{width:100%}#sbox h3{margin:14px 0 6px}#slist{align-content:start;min-height:0!important}";
   document.head.appendChild(st);
   var tab=document.createElement("button");tab.type="button";tab.setAttribute("role","tab");tab.setAttribute("aria-selected","false");tabs.appendChild(tab);
   var box=document.createElement("div");box.className="card";box.id="sbox";box.style.display="none";
@@ -45,8 +45,24 @@
     if(cur===null||essais>=2){err=true;stop();peindre();return}
     essais++;tok=null;charger(cur,true,au.currentTime);
   }
+  /* grand lecteur au centre de la page : il pilote aussi la Sîra */
+  var navAutre=null,navPose=false;
+  function brancher(i){
+    if(window.__svSetA&&window.__svA&&window.__svA()!==au)window.__svSetA(au);
+    if(window.__svParts){try{window.__svParts(0)}catch(e){}}
+    var t=document.getElementById("pTitle"),u=document.getElementById("pSub");
+    if(t)t.textContent=(i+1)+". "+C[i][0];if(u)u.textContent=lg()[1];
+    if(!navPose){
+      navPose=true;navAutre=window.__svNav;
+      window.__svNav=function(d){
+        if(window.__svA&&window.__svA()===au){if(cur!==null){essais=0;charger((cur+d+C.length)%C.length,true,0)}return true}
+        return navAutre?navAutre(d):false;
+      };
+    }
+  }
   function charger(i,play,pos){
     cur=i;err=false;peindre();titre.textContent=(i+1)+". "+C[i][0];
+    brancher(i);
     Array.prototype.forEach.call(ul.querySelectorAll("button"),function(b,k){b.setAttribute("aria-current",String(k===i))});
     jeton().then(function(t){
       if(cur!==i)return;
@@ -65,7 +81,7 @@
   au.addEventListener("ended",function(){if(!au.loop&&cur!==null&&cur<C.length-1)charger(cur+1,true,0)});
   loop.addEventListener("click",function(){au.loop=!au.loop;peindre()});
   var autres=["audio","haudio","baudio"].map(function(id){return document.getElementById(id)}).concat([window.__svIA]);
-  au.addEventListener("play",function(){autres.forEach(function(a){if(a)a.pause()})});
+  au.addEventListener("play",function(){autres.concat([window.__svIA]).forEach(function(a){if(a)a.pause()})});
   autres.forEach(function(a){if(a)a.addEventListener("play",function(){au.pause()})});
   function ouvrir(){
     carte.style.display="none";hbox.style.display="none";box.style.display="";

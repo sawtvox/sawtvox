@@ -249,6 +249,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 0
 <script src="/lecture.js"></script>
 <script src="/hadiths.js"></script>
 <script src="/biographie.js"></script>
+<script src="/sira.js"></script>
 <script>
 (function(){
   /* ===== Textes de l'interface, par langue ===== */
@@ -991,8 +992,8 @@ new MutationObserver(l).observe(document.documentElement,{attributes:true,attrib
   var a0=document.getElementById("audio"),$=function(i){return document.getElementById(i)};
   if(!a0)return;
   var a=a0,ah=$("haudio"),ai=window.__svIA=new Audio();ai.preload="none";
-  var ab=$("baudio");function on(e,f){[a0,ah,ai,ab].forEach(function(o){if(o)o.addEventListener(e,function(ev){if(o===a)f(ev)})})}
-  window.__svSetA=function(x){[a0,ah,ai,ab].forEach(function(o){if(o&&o!==x){try{o.pause()}catch(e){}}});a=x;try{a.playbackRate=rates[ri]}catch(e){}starting=false;ui()};
+  var ab=$("baudio"),sa=$("saudio");function on(e,f){[a0,ah,ai,ab,sa].forEach(function(o){if(o)o.addEventListener(e,function(ev){if(o===a)f(ev)})})}
+  window.__svSetA=function(x){[a0,ah,ai,ab,sa].forEach(function(o){if(o&&o!==x){try{o.pause()}catch(e){}}});a=x;try{a.playbackRate=rates[ri]}catch(e){}starting=false;ui()};
   window.__svA=function(){return a};
   var card=$("pcard"),fmt=function(t){if(!isFinite(t))return"0:00";t=Math.max(0,Math.floor(t));var m=Math.floor(t/60),s=t%60;return m+":"+(s<10?"0":"")+s};
   function sync(){var t=$("nowTitle"),u=$("nowSub");if(t&&t.textContent.trim())$("pTitle").textContent=t.textContent;if(u&&u.textContent.trim())$("pSub").textContent=u.textContent}
@@ -1251,6 +1252,5 @@ document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!pop.hidd
 window.addEventListener("resize",function(){if(!pop.hidden)placer()});window.addEventListener("scroll",function(){if(!pop.hidden)placer()},{passive:true});
 })();</script>
 <script src="/assets/iphone.js"></script>
-<script src="/sira.js"></script>
 </body>
 </html>
