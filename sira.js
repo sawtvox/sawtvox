@@ -94,6 +94,9 @@
   loop.addEventListener("click",function(){au.loop=!au.loop;peindre()});
   var autres=["audio","haudio","baudio"].map(function(id){return document.getElementById(id)}).concat([window.__svIA]);
   au.addEventListener("play",function(){autres.concat([window.__svIA]).forEach(function(a){if(a)a.pause()})});
+  /* pendant la Sîra, on cache le choix "Arabe / Français seul" des sourates (la Sîra a ses propres boutons) */
+  var ab=document.getElementById("arabeBox");
+  document.addEventListener("play",function(e){if(ab)ab.style.display=e.target===au?"none":""},true);
   autres.forEach(function(a){if(a)a.addEventListener("play",function(){au.pause()})});
   function ouvrir(){
     carte.style.display="none";hbox.style.display="none";box.style.display="";
