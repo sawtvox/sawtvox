@@ -45,8 +45,24 @@
     if(cur===null||essais>=2){err=true;stop();peindre();return}
     essais++;tok=null;charger(cur,true,au.currentTime);
   }
+  /* grand lecteur au centre de la page : il pilote aussi la biographie */
+  var navAutre=null,navPose=false;
+  function brancher(i){
+    if(window.__svSetA&&window.__svA&&window.__svA()!==au)window.__svSetA(au);
+    if(window.__svParts){try{window.__svParts(0)}catch(e){}}
+    var t=document.getElementById("pTitle"),u=document.getElementById("pSub");
+    if(t)t.textContent=(i+1)+". "+C[i][0];if(u)u.textContent=lg()[1];
+    if(!navPose){
+      navPose=true;navAutre=window.__svNav;
+      window.__svNav=function(d){
+        if(window.__svA&&window.__svA()===au){if(cur!==null){essais=0;charger((cur+d+C.length)%C.length,true,0)}return true}
+        return navAutre?navAutre(d):false;
+      };
+    }
+  }
   function charger(i,play,pos){
     cur=i;err=false;peindre();titre.textContent=(i+1)+". "+C[i][0];
+    brancher(i);
     Array.prototype.forEach.call(ul.querySelectorAll("button"),function(b,k){b.setAttribute("aria-current",String(k===i))});
     jeton().then(function(t){
       if(cur!==i)return;
