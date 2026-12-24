@@ -82,7 +82,7 @@
       var go=function(){if(pos)au.currentTime=pos;if(play){var p=au.play();if(p&&p.catch)p.catch(function(){})}};
       stop();
       if(window.Hls&&Hls.isSupported()){
-        hls=new Hls({maxBufferLength:30,xhrSetup:function(x){x.withCredentials=false}});
+        hls=new Hls({maxBufferLength:1800,maxMaxBufferLength:3600,maxBufferSize:150000000,xhrSetup:function(x){x.withCredentials=false}});
         hls.loadSource(u);hls.attachMedia(au);hls.on(Hls.Events.MANIFEST_PARSED,go);
         hls.on(Hls.Events.ERROR,function(e,d){if(d&&d.fatal)reprendre()});
       }else{au.src=u;au.addEventListener("loadedmetadata",go,{once:true});au.load()}
